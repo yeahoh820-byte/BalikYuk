@@ -1,45 +1,194 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <title>BalikYuk Cashback</title>
-  <link rel="manifest" href="./manifest.json">
-  <style>
-    body {
-      margin: 0;
-      padding: 24px;
-      background: #101827;
-      color: white;
-      font-family: Arial, sans-serif;
-    }
-    .card {
-      background: #1c2a40;
-      padding: 24px;
-      border-radius: 18px;
-      margin-top: 30px;
-    }
-    h1 span { color: #39d49a; }
-    button {
-      background: #39d49a;
-      border: 0;
-      padding: 14px;
-      border-radius: 10px;
-      font-weight: bold;
-      width: 100%;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<link rel="manifest" href="./manifest.json">
+<title>BalikYuk Cashback</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#f5f7fb;font-family:Arial,sans-serif;padding:20px}
+main{max-width:650px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:28px;font-weight:bold}.logo span{color:#39d49a}
+.card{background:#17243a;border:1px solid #2b3b53;border-radius:17px;padding:20px;margin:18px 0}
+h1{font-size:29px}h2{font-size:19px}
+p{color:#aabbd0;line-height:1.5}
+input{width:100%;padding:14px;margin:7px 0 13px;background:#0b1424;border:1px solid #354761;border-radius:10px;color:white}
+button{padding:13px;background:#39d49a;color:#082018;border:0;border-radius:10px;font-weight:bold;cursor:pointer}
+button.secondary{background:#30435d;color:white}
+button.full{width:100%}
+.hidden{display:none!important}
+.money{font-size:32px;font-weight:bold;color:#39d49a}
+.small{font-size:12px;color:#aabbd0}
+.item{padding:12px 0;border-bottom:1px solid #354761}
+.notice{padding:12px;background:#263b50;border-radius:10px;margin:12px 0;white-space:pre-wrap}
+</style>
 </head>
 <body>
-  <h1>Balik<span>Yuk</span></h1>
-  <div class="card">
-    <h2>Belanja, Cashback Kembali!</h2>
-    <p>Selamat datang di BalikYuk.</p>
-    <p>Cashback 20% dari komisi affiliate tervalidasi.</p>
-    <button onclick="alert('BalikYuk segera hadir!')">
-      Mulai Sekarang
-    </button>
-  </div>
+<main>
+<header>
+<div class="logo">Balik<span>Yuk</span></div>
+<div class="small">CASHBACK BETA</div>
+</header>
+
+<section id="welcome" class="card">
+<h1>Belanja, Cashback Kembali!</h1>
+<p>Dapatkan cashback 20% dari komisi affiliate yang sudah tervalidasi.</p>
+<button class="full" onclick="showAuth('login')">Masuk</button>
+<br><br>
+<button class="full secondary" onclick="showAuth('signup')">Daftar akun</button>
+</section>
+
+<section id="auth" class="card hidden">
+<h2 id="authTitle">Masuk BalikYuk</h2>
+<form id="authForm">
+<div id="nameField" class="hidden">
+<label>Nama lengkap</label>
+<input id="name" placeholder="Nama kamu">
+</div>
+<label>Email</label>
+<input id="email" type="email" required>
+<label>Password</label>
+<input id="password" type="password" minlength="8" required>
+<button class="full" id="submitBtn">Masuk</button>
+</form>
+<button class="secondary full" onclick="backHome()" style="margin-top:10px">Kembali</button>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="card">
+<p id="greeting">Halo!</p>
+<div class="small">SALDO CASHBACK</div>
+<div class="money" id="balance">Rp0</div>
+<p class="small">Saldo akan bertambah setelah komisi affiliate tervalidasi.</p>
+<button class="secondary" onclick="logout()">Keluar</button>
+</div>
+
+<div class="card">
+<h2>Program Cashback</h2>
+<p>20% dari komisi affiliate yang tervalidasi menjadi hak buyer.</p>
+<p class="small">Contoh: komisi Rp10.000 = cashback Rp2.000.</p>
+</div>
+
+<div class="card">
+<h2>Riwayat Komisi</h2>
+<div id="commissions">Belum ada transaksi.</div>
+</div>
+
+<div class="card">
+<h2>Belanja melalui Segala Dagang</h2>
+<p>Buka kanal affiliate Shopee kami.</p>
+<a href="https://collshp.com/segaladagang" target="_blank" rel="noopener" style="color:#39d49a">Buka Shopee Affiliate ↗</a>
+</div>
+
+<section id="admin" class="card hidden">
+<h2>Dashboard Admin</h2>
+<p>Panel pemeriksaan data. Belum ada fungsi persetujuan transaksi.</p>
+<div id="adminData">Memuat data...</div>
+</section>
+</section>
+
+<div id="message" class="notice hidden"></div>
+<footer class="small">BalikYuk Beta · Cashback belum dapat dicairkan.</footer>
+</main>
+
+<script>
+const URL="https://fecxlbvomnwksypfgama.supabase.co";
+const KEY="sb_publishable_Map5eXcO5aL2eF9HUMjktw_aev6150q";
+const db=supabase.createClient(URL,KEY);
+let mode="login";
+
+const el=id=>document.getElementById(id);
+function message(t){el("message").textContent=t;el("message").classList.remove("hidden")}
+function showAuth(m){
+mode=m;
+el("welcome").classList.add("hidden");
+el("auth").classList.remove("hidden");
+el("nameField").classList.toggle("hidden",m!=="signup");
+el("authTitle").textContent=m==="signup"?"Daftar BalikYuk":"Masuk BalikYuk";
+el("submitBtn").textContent=m==="signup"?"Daftar":"Masuk";
+}
+function backHome(){
+el("auth").classList.add("hidden");
+el("welcome").classList.remove("hidden");
+}
+function money(n){
+return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(n||0));
+}
+el("authForm").addEventListener("submit",async e=>{
+e.preventDefault();
+el("submitBtn").disabled=true;
+try{
+const email=el("email").value.trim();
+const password=el("password").value;
+let result;
+if(mode==="signup"){
+result=await db.auth.signUp({
+email,password,
+options:{data:{full_name:el("name").value.trim()}}
+});
+if(result.error)throw result.error;
+message("Pendaftaran berhasil. Periksa email jika verifikasi diminta.");
+}else{
+result=await db.auth.signInWithPassword({email,password});
+if(result.error)throw result.error;
+await loadDashboard(result.data.user);
+}
+}catch(err){message(err.message)}
+finally{el("submitBtn").disabled=false}
+});
+
+async function loadDashboard(user){
+el("welcome").classList.add("hidden");
+el("auth").classList.add("hidden");
+el("dashboard").classList.remove("hidden");
+el("greeting").textContent="Halo, "+(user.user_metadata?.full_name||user.email);
+el("balance").textContent="Memuat...";
+const {data:profile,error:pe}=await db.from("profiles")
+.select("role").eq("id",user.id).maybeSingle();
+if(pe){message("Profil: "+pe.message);return}
+const {data:wallet,error:we}=await db.from("wallets")
+.select("balance").eq("user_id",user.id).maybeSingle();
+if(we){message("Wallet: "+we.message);return}
+el("balance").textContent=money(wallet?.balance||0);
+
+const {data:comm,error:ce}=await db.from("affiliate_commissions")
+.select("commission_amount,cashback_amount,status,created_at")
+.eq("user_id",user.id).order("created_at",{ascending:false}).limit(10);
+if(ce){el("commissions").textContent="Gagal memuat riwayat."; }
+else if(!comm?.length){el("commissions").textContent="Belum ada transaksi."}
+else{
+el("commissions").innerHTML=comm.map(x=>
+`<div class="item">${money(x.cashback_amount)} · ${x.status}</div>`
+).join("");
+}
+if(profile?.role==="admin")await loadAdmin();
+}
+
+async function loadAdmin(){
+el("admin").classList.remove("hidden");
+const {count,error}=await db.from("profiles").select("*",{count:"exact",head:true});
+el("adminData").textContent=error?"Tidak dapat memuat data admin.":"Jumlah akun: "+count;
+}
+async function logout(){
+await db.auth.signOut();
+el("dashboard").classList.add("hidden");
+el("admin").classList.add("hidden");
+el("welcome").classList.remove("hidden");
+}
+db.auth.onAuthStateChange((event,session)=>{
+if(event==="SIGNED_IN"&&session?.user)setTimeout(()=>loadDashboard(session.user),0);
+});
+db.auth.getSession().then(({data})=>{
+if(data.session?.user)loadDashboard(data.session.user);
+});
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
 </body>
 </html>
