@@ -99,7 +99,16 @@ button.full{width:100%}
 <script>
 const URL="https://fecxlbvomnwksypfgama.supabase.co";
 const KEY="sb_publishable_Map5eXcO5aL2eF9HUMjktw_aev6150q";
-const db=supabase.createClient(URL,KEY);
+let db = null;
+
+try {
+  if (!window.supabase) {
+    throw new Error("Library Supabase belum berhasil dimuat.");
+  }
+  db = window.supabase.createClient(URL, KEY);
+} catch (error) {
+  console.error("Supabase error:", error);
+} window.showAuth = showAuth;
 let mode="login";
 
 const el=id=>document.getElementById(id);
