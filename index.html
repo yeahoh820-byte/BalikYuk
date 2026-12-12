@@ -7,27 +7,31 @@
 <meta name="theme-color" content="#101827">
 <link rel="manifest" href="./manifest.json">
 <title>BalikYuk Cashback</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#f5f7fb;font-family:Arial,sans-serif;padding:20px}
-main{max-width:650px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:28px;font-weight:bold}.logo span{color:#39d49a}
-.card{background:#17243a;border:1px solid #2b3b53;border-radius:17px;padding:20px;margin:18px 0}
-h1{font-size:29px}h2{font-size:19px}
-p{color:#aabbd0;line-height:1.5}
-input{width:100%;padding:14px;margin:7px 0 13px;background:#0b1424;border:1px solid #354761;border-radius:10px;color:white}
-button{padding:13px;background:#39d49a;color:#082018;border:0;border-radius:10px;font-weight:bold;cursor:pointer}
-button.secondary{background:#30435d;color:white}
-button.full{width:100%}
+body{margin:0;padding:20px;background:#0b1220;color:#fff;font-family:Arial,sans-serif}
+main{max-width:600px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.logo{font-size:28px;font-weight:bold}
+.logo span{color:#39d49a}
+.card{background:#17243a;border:1px solid #30415a;border-radius:16px;padding:20px;margin:16px 0}
+h1{font-size:28px}
+h2{font-size:20px}
+p{color:#b6c4d6;line-height:1.5}
+input{display:block;width:100%;padding:14px;margin:9px 0 16px;background:#0b1424;border:1px solid #40516a;border-radius:10px;color:white;font-size:16px}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#39d49a;color:#092219;font-weight:bold;font-size:15px;margin:5px 0;cursor:pointer}
+.secondary{background:#30435d;color:white}
+button:disabled{opacity:.5}
 .hidden{display:none!important}
-.money{font-size:32px;font-weight:bold;color:#39d49a}
+.money{font-size:32px;color:#39d49a;font-weight:bold}
 .small{font-size:12px;color:#aabbd0}
+.notice{background:#263b50;padding:13px;border-radius:10px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .item{padding:12px 0;border-bottom:1px solid #354761}
-.notice{padding:12px;background:#263b50;border-radius:10px;margin:12px 0;white-space:pre-wrap}
+a{color:#39d49a}
 </style>
 </head>
+
 <body>
 <main>
 <header>
@@ -38,9 +42,8 @@ button.full{width:100%}
 <section id="welcome" class="card">
 <h1>Belanja, Cashback Kembali!</h1>
 <p>Dapatkan cashback 20% dari komisi affiliate yang sudah tervalidasi.</p>
-<button class="full" onclick="showAuth('login')">Masuk</button>
-<br><br>
-<button class="full secondary" onclick="showAuth('signup')">Daftar akun</button>
+<button onclick="showAuth('login')">Masuk</button>
+<button class="secondary" onclick="showAuth('signup')">Daftar akun</button>
 </section>
 
 <section id="auth" class="card hidden">
@@ -51,12 +54,12 @@ button.full{width:100%}
 <input id="name" placeholder="Nama kamu">
 </div>
 <label>Email</label>
-<input id="email" type="email" required>
+<input id="email" type="email" required autocomplete="email">
 <label>Password</label>
-<input id="password" type="password" minlength="8" required>
-<button class="full" id="submitBtn">Masuk</button>
+<input id="password" type="password" minlength="8" required autocomplete="current-password">
+<button id="submitBtn" type="submit">Masuk</button>
 </form>
-<button class="secondary full" onclick="backHome()" style="margin-top:10px">Kembali</button>
+<button class="secondary" onclick="backHome()">Kembali</button>
 </section>
 
 <section id="dashboard" class="hidden">
@@ -64,143 +67,339 @@ button.full{width:100%}
 <p id="greeting">Halo!</p>
 <div class="small">SALDO CASHBACK</div>
 <div class="money" id="balance">Rp0</div>
-<p class="small">Saldo akan bertambah setelah komisi affiliate tervalidasi.</p>
+<p class="small">Saldo dari komisi yang sudah tervalidasi.</p>
 <button class="secondary" onclick="logout()">Keluar</button>
 </div>
 
 <div class="card">
 <h2>Program Cashback</h2>
-<p>20% dari komisi affiliate yang tervalidasi menjadi hak buyer.</p>
-<p class="small">Contoh: komisi Rp10.000 = cashback Rp2.000.</p>
+<p>20% dari komisi affiliate yang sudah tervalidasi menjadi hak buyer.</p>
+<p>Contoh: komisi Rp10.000 menghasilkan cashback Rp2.000.</p>
 </div>
 
 <div class="card">
 <h2>Riwayat Komisi</h2>
-<div id="commissions">Belum ada transaksi.</div>
+<div id="commissions">Memuat...</div>
 </div>
 
 <div class="card">
 <h2>Belanja melalui Segala Dagang</h2>
-<p>Buka kanal affiliate Shopee kami.</p>
-<a href="https://collshp.com/segaladagang" target="_blank" rel="noopener" style="color:#39d49a">Buka Shopee Affiliate ↗</a>
+<p>Silakan kunjungi kanal affiliate kami.</p>
+<a href="https://collshp.com/segaladagang" target="_blank" rel="noopener">Buka Shopee Affiliate</a>
 </div>
 
 <section id="admin" class="card hidden">
 <h2>Dashboard Admin</h2>
-<p>Panel pemeriksaan data. Belum ada fungsi persetujuan transaksi.</p>
-<div id="adminData">Memuat data...</div>
+<p>Informasi akun dan administrasi.</p>
+<div id="adminData">Memuat...</div>
 </section>
 </section>
 
 <div id="message" class="notice hidden"></div>
-<footer class="small">BalikYuk Beta · Cashback belum dapat dicairkan.</footer>
+
+<footer class="small">
+BalikYuk Beta · Sistem masih dalam tahap pengujian.
+</footer>
 </main>
 
 <script>
-const URL="https://fecxlbvomnwksypfgama.supabase.co";
-const KEY="sb_publishable_Map5eXcO5aL2eF9HUMjktw_aev6150q";
+const SUPABASE_URL =
+"https://fecxlbvomnwksypfgama.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_Map5eXcO5aL2eF9HUMjktw_aev6150q";
+
 let db = null;
+let mode = "login";
+let currentUser = null;
 
-try {
+const el = id => document.getElementById(id);
+
+function message(text) {
+  el("message").textContent = text;
+  el("message").classList.remove("hidden");
+}
+
+function clearMessage() {
+  el("message").textContent = "";
+  el("message").classList.add("hidden");
+}
+
+function showAuth(type) {
+  mode = type;
+  clearMessage();
+
+  el("welcome").classList.add("hidden");
+  el("auth").classList.remove("hidden");
+  el("dashboard").classList.add("hidden");
+
+  el("nameField").classList.toggle(
+    "hidden", type !== "signup"
+  );
+
+  el("authTitle").textContent =
+    type === "signup" ? "Daftar BalikYuk" : "Masuk BalikYuk";
+
+  el("submitBtn").textContent =
+    type === "signup" ? "Daftar" : "Masuk";
+}
+
+function backHome() {
+  clearMessage();
+  el("auth").classList.add("hidden");
+  el("welcome").classList.remove("hidden");
+}
+
+function money(value) {
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0
+  }).format(Number(value || 0));
+}
+
+function initSupabase() {
   if (!window.supabase) {
-    throw new Error("Library Supabase belum berhasil dimuat.");
+    message(
+      "Library Supabase belum termuat. Periksa koneksi internet lalu muat ulang halaman."
+    );
+    return false;
   }
-  db = window.supabase.createClient(URL, KEY);
-} catch (error) {
-  console.error("Supabase error:", error);
-}
-let mode="login";
 
-const el=id=>document.getElementById(id);
-function message(t){el("message").textContent=t;el("message").classList.remove("hidden")}
-function showAuth(m){
-mode=m;
-el("welcome").classList.add("hidden");
-el("auth").classList.remove("hidden");
-el("nameField").classList.toggle("hidden",m!=="signup");
-el("authTitle").textContent=m==="signup"?"Daftar BalikYuk":"Masuk BalikYuk";
-el("submitBtn").textContent=m==="signup"?"Daftar":"Masuk";
+  try {
+    db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    if (!db || !db.auth) {
+      throw new Error("Supabase client gagal dibuat.");
+    }
+
+    return true;
+
+  } catch (error) {
+    db = null;
+    message("Koneksi Supabase gagal: " + error.message);
+    return false;
+  }
 }
-  window.showAuth = showAuth;
+
+el("authForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+  clearMessage();
+
+  if (!db) {
+    message("Koneksi Supabase belum siap. Muat ulang website.");
+    return;
+  }
+
+  const email = el("email").value.trim();
+  const password = el("password").value;
+
+  el("submitBtn").disabled = true;
+  el("submitBtn").textContent = "Memproses...";
+
+  try {
+    let result;
+
+    if (mode === "signup") {
+      const fullName = el("name").value.trim();
+
+      if (!fullName) {
+        throw new Error("Nama lengkap wajib diisi.");
+      }
+
+      result = await db.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: fullName
+          }
+        }
+      });
+
+      if (result.error) throw result.error;
+
+      if (result.data.session) {
+        await loadDashboard(result.data.user);
+      } else {
+        message(
+          "Pendaftaran berhasil! Silakan periksa email untuk verifikasi akun sebelum masuk."
+        );
+      }
+
+    } else {
+      result = await db.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (result.error) throw result.error;
+
+      await loadDashboard(result.data.user);
+    }
+
+  } catch (error) {
+    message("Terjadi kesalahan: " + error.message);
+
+  } finally {
+    el("submitBtn").disabled = false;
+    el("submitBtn").textContent =
+      mode === "signup" ? "Daftar" : "Masuk";
+  }
+});
+
+async function loadDashboard(user) {
+  if (!db || !user) return;
+
+  currentUser = user;
+  clearMessage();
+
+  el("welcome").classList.add("hidden");
+  el("auth").classList.add("hidden");
+  el("dashboard").classList.remove("hidden");
+
+  el("greeting").textContent =
+    "Halo, " + (user.user_metadata?.full_name || user.email);
+
+  el("balance").textContent = "Memuat...";
+  el("commissions").textContent = "Memuat...";
+
+  try {
+    const profileResult = await db
+      .from("profiles")
+      .select("role")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (profileResult.error) throw profileResult.error;
+
+    const walletResult = await db
+      .from("wallets")
+      .select("balance")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (walletResult.error) throw walletResult.error;
+
+    el("balance").textContent =
+      money(walletResult.data?.balance || 0);
+
+    const commissionResult = await db
+      .from("affiliate_commissions")
+      .select("commission_amount,cashback_amount,status,created_at")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false })
+      .limit(10);
+
+    if (commissionResult.error) {
+      throw commissionResult.error;
+    }
+
+    const commissions = commissionResult.data || [];
+
+    if (commissions.length === 0) {
+      el("commissions").textContent =
+        "Belum ada transaksi komisi.";
+    } else {
+      el("commissions").innerHTML = commissions.map(item => `
+        <div class="item">
+          <strong>${money(item.cashback_amount)}</strong>
+          <div class="small">Status: ${escapeHTML(item.status)}</div>
+        </div>
+      `).join("");
+    }
+
+    if (profileResult.data?.role === "admin") {
+      el("admin").classList.remove("hidden");
+
+      const adminResult = await db
+        .from("profiles")
+        .select("id", { count: "exact", head: true });
+
+      el("adminData").textContent =
+        adminResult.error
+          ? "Data admin tidak dapat dimuat."
+          : "Jumlah akun terdaftar: " + adminResult.count;
+    }
+
+  } catch (error) {
+    message("Gagal memuat dashboard: " + error.message);
+  }
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+async function logout() {
+  if (!db) return;
+
+  const result = await db.auth.signOut();
+
+  if (result.error) {
+    message(result.error.message);
+    return;
+  }
+
+  currentUser = null;
+
+  el("dashboard").classList.add("hidden");
+  el("admin").classList.add("hidden");
+  el("welcome").classList.remove("hidden");
+
+  clearMessage();
+}
+
+async function startApp() {
+  if (!initSupabase()) return;
+
+  const sessionResult = await db.auth.getSession();
+
+  if (sessionResult.error) {
+    message(sessionResult.error.message);
+    return;
+  }
+
+  if (sessionResult.data.session?.user) {
+    await loadDashboard(sessionResult.data.session.user);
+  }
+
+  db.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_OUT") {
+      currentUser = null;
+    }
+  });
+}
+
+window.showAuth = showAuth;
 window.backHome = backHome;
 window.logout = logout;
-function backHome(){
-el("auth").classList.add("hidden");
-el("welcome").classList.remove("hidden");
-}
-function money(n){
-return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(n||0));
-}
-el("authForm").addEventListener("submit",async e=>{
-e.preventDefault();
-el("submitBtn").disabled=true;
-try{
-const email=el("email").value.trim();
-const password=el("password").value;
-let result;
-if(mode==="signup"){
-result=await db.auth.signUp({
-email,password,
-options:{data:{full_name:el("name").value.trim()}}
-});
-if(result.error)throw result.error;
-message("Pendaftaran berhasil. Periksa email jika verifikasi diminta.");
-}else{
-result=await db.auth.signInWithPassword({email,password});
-if(result.error)throw result.error;
-await loadDashboard(result.data.user);
-}
-}catch(err){message(err.message)}
-finally{el("submitBtn").disabled=false}
-});
 
-async function loadDashboard(user){
-el("welcome").classList.add("hidden");
-el("auth").classList.add("hidden");
-el("dashboard").classList.remove("hidden");
-el("greeting").textContent="Halo, "+(user.user_metadata?.full_name||user.email);
-el("balance").textContent="Memuat...";
-const {data:profile,error:pe}=await db.from("profiles")
-.select("role").eq("id",user.id).maybeSingle();
-if(pe){message("Profil: "+pe.message);return}
-const {data:wallet,error:we}=await db.from("wallets")
-.select("balance").eq("user_id",user.id).maybeSingle();
-if(we){message("Wallet: "+we.message);return}
-el("balance").textContent=money(wallet?.balance||0);
-
-const {data:comm,error:ce}=await db.from("affiliate_commissions")
-.select("commission_amount,cashback_amount,status,created_at")
-.eq("user_id",user.id).order("created_at",{ascending:false}).limit(10);
-if(ce){el("commissions").textContent="Gagal memuat riwayat."; }
-else if(!comm?.length){el("commissions").textContent="Belum ada transaksi."}
-else{
-el("commissions").innerHTML=comm.map(x=>
-`<div class="item">${money(x.cashback_amount)} · ${x.status}</div>`
-).join("");
-}
-if(profile?.role==="admin")await loadAdmin();
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(error => {
+      console.warn("Service worker:", error);
+    });
+  });
 }
 
-async function loadAdmin(){
-el("admin").classList.remove("hidden");
-const {count,error}=await db.from("profiles").select("*",{count:"exact",head:true});
-el("adminData").textContent=error?"Tidak dapat memuat data admin.":"Jumlah akun: "+count;
-}
-async function logout(){
-await db.auth.signOut();
-el("dashboard").classList.add("hidden");
-el("admin").classList.add("hidden");
-el("welcome").classList.remove("hidden");
-}
-db.auth.onAuthStateChange((event,session)=>{
-if(event==="SIGNED_IN"&&session?.user)setTimeout(()=>loadDashboard(session.user),0);
-});
-db.auth.getSession().then(({data})=>{
-if(data.session?.user)loadDashboard(data.session.user);
-});
-if("serviceWorker" in navigator){
-window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-}
+const supabaseScript = document.createElement("script");
+supabaseScript.src =
+  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+supabaseScript.onload = startApp;
+supabaseScript.onerror = () => {
+  message("Gagal memuat library Supabase. Periksa internet dan coba lagi.");
+};
+document.head.appendChild(supabaseScript);
 </script>
 </body>
 </html>
