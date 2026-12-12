@@ -7,7 +7,6 @@
 <meta name="theme-color" content="#101827">
 <link rel="manifest" href="./manifest.json">
 <title>BalikYuk Cashback</title>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:20px;background:#0b1220;color:#fff;font-family:Arial,sans-serif}
@@ -27,13 +26,14 @@ button:disabled{opacity:.5}
 .money{font-size:32px;color:#39d49a;font-weight:bold}
 .small{font-size:12px;color:#aabbd0}
 .notice{background:#263b50;padding:13px;border-radius:10px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.item{padding:12px 0;border-bottom:1px solid #354761}
+.item{padding:12px 0;border-bottom:1px solid #354761;overflow-wrap:anywhere}
 a{color:#39d49a}
+.status{display:inline-block;padding:5px 9px;border-radius:7px;background:#30435d;font-size:12px;margin-top:7px}
 </style>
 </head>
-
 <body>
 <main>
+
 <header>
 <div class="logo">Balik<span>Yuk</span></div>
 <div class="small">CASHBACK BETA</div>
@@ -63,6 +63,7 @@ a{color:#39d49a}
 </section>
 
 <section id="dashboard" class="hidden">
+
 <div class="card">
 <p id="greeting">Halo!</p>
 <div class="small">SALDO CASHBACK</div>
@@ -77,22 +78,53 @@ a{color:#39d49a}
 <p>Contoh: komisi Rp10.000 menghasilkan cashback Rp2.000.</p>
 </div>
 
+<!-- FITUR PENGAJUAN PRODUK -->
 <div class="card">
-<h2>Riwayat Komisi</h2>
+<h2>Ajukan Produk Pilihanmu</h2>
+<p>Temukan produk sendiri di Shopee, lalu tempelkan link produknya di sini.</p>
+
+<form id="productForm">
+<label>Link produk Shopee</label>
+<input
+id="productUrl"
+type="url"
+placeholder="https://shopee.co.id/..."
+required
+>
+<button id="productBtn" type="submit">Ajukan Produk</button>
+</form>
+
+<div class="notice">
+Link akan diperiksa oleh admin.
+Pengajuan belum menjamin cashback.
+Cashback hanya diberikan jika komisi affiliate berhasil diverifikasi.
+</div>
+</div>
+
+<div class="card">
+<h2>Produk yang Kamu Ajukan</h2>
+<div id="productList">Memuat pengajuan...</div>
+</div>
+
+<div class="card">
+<h2>Riwayat Cashback</h2>
 <div id="commissions">Memuat...</div>
 </div>
 
 <div class="card">
 <h2>Belanja melalui Segala Dagang</h2>
-<p>Silakan kunjungi kanal affiliate kami.</p>
-<a href="https://collshp.com/segaladagang" target="_blank" rel="noopener">Buka Shopee Affiliate</a>
+<p>Atau kunjungi kanal affiliate kami.</p>
+<a href="https://collshp.com/segaladagang" target="_blank" rel="noopener">
+Buka Shopee Affiliate ↗
+</a>
 </div>
 
 <section id="admin" class="card hidden">
 <h2>Dashboard Admin</h2>
-<p>Informasi akun dan administrasi.</p>
+<p>Informasi administrasi.</p>
 <div id="adminData">Memuat...</div>
 </section>
+
 </section>
 
 <div id="message" class="notice hidden"></div>
@@ -100,6 +132,7 @@ a{color:#39d49a}
 <footer class="small">
 BalikYuk Beta · Sistem masih dalam tahap pengujian.
 </footer>
+
 </main>
 
 <script>
@@ -160,9 +193,7 @@ function money(value) {
 
 function initSupabase() {
   if (!window.supabase) {
-    message(
-      "Library Supabase belum termuat. Periksa koneksi internet lalu muat ulang halaman."
-    );
+    message("Library Supabase belum termuat. Periksa internet.");
     return false;
   }
 
@@ -171,13 +202,7 @@ function initSupabase() {
       SUPABASE_URL,
       SUPABASE_KEY
     );
-
-    if (!db || !db.auth) {
-      throw new Error("Supabase client gagal dibuat.");
-    }
-
     return true;
-
   } catch (error) {
     db = null;
     message("Koneksi Supabase gagal: " + error.message);
@@ -185,12 +210,12 @@ function initSupabase() {
   }
 }
 
-el("authForm").addEventListener("submit", async function(event) {
+el("authForm").addEventListener("submit", async event => {
   event.preventDefault();
   clearMessage();
 
   if (!db) {
-    message("Koneksi Supabase belum siap. Muat ulang website.");
+    message("Supabase belum tersambung. Muat ulang website.");
     return;
   }
 
@@ -206,17 +231,13 @@ el("authForm").addEventListener("submit", async function(event) {
     if (mode === "signup") {
       const fullName = el("name").value.trim();
 
-      if (!fullName) {
-        throw new Error("Nama lengkap wajib diisi.");
-      }
+      if (!fullName) throw new Error("Nama wajib diisi.");
 
       result = await db.auth.signUp({
         email,
         password,
         options: {
-          data: {
-            full_name: fullName
-          }
+          data: { full_name: fullName }
         }
       });
 
@@ -225,9 +246,7 @@ el("authForm").addEventListener("submit", async function(event) {
       if (result.data.session) {
         await loadDashboard(result.data.user);
       } else {
-        message(
-          "Pendaftaran berhasil! Silakan periksa email untuk verifikasi akun sebelum masuk."
-        );
+        message("Pendaftaran berhasil! Silakan verifikasi email.");
       }
 
     } else {
@@ -243,13 +262,133 @@ el("authForm").addEventListener("submit", async function(event) {
 
   } catch (error) {
     message("Terjadi kesalahan: " + error.message);
-
   } finally {
     el("submitBtn").disabled = false;
     el("submitBtn").textContent =
       mode === "signup" ? "Daftar" : "Masuk";
   }
 });
+
+// Memeriksa link Shopee
+function validateShopeeUrl(value) {
+  try {
+    const url = new URL(value.trim());
+
+    const allowedHosts = [
+      "shopee.co.id",
+      "www.shopee.co.id",
+      "shope.ee",
+      "shopee.com"
+    ];
+
+    if (url.protocol !== "https:") return false;
+
+    return allowedHosts.includes(
+      url.hostname.toLowerCase()
+    );
+  } catch {
+    return false;
+  }
+}
+
+// Mengirim pengajuan produk
+el("productForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearMessage();
+
+  if (!db || !currentUser) {
+    message("Silakan login terlebih dahulu.");
+    return;
+  }
+
+  const productUrl = el("productUrl").value.trim();
+
+  if (!validateShopeeUrl(productUrl)) {
+    message("Link tidak valid. Gunakan link HTTPS produk Shopee.");
+    return;
+  }
+
+  el("productBtn").disabled = true;
+  el("productBtn").textContent = "Mengirim...";
+
+  try {
+    const { error } = await db
+      .from("product_submissions")
+      .insert({
+        user_id: currentUser.id,
+        product_url: productUrl,
+        platform: "shopee",
+        status: "pending"
+      });
+
+    if (error) throw error;
+
+    el("productUrl").value = "";
+
+    message("Berhasil! Link produk sudah diajukan ke BalikYuk.");
+
+    await loadProducts();
+
+  } catch (error) {
+    message("Pengajuan gagal: " + error.message);
+  } finally {
+    el("productBtn").disabled = false;
+    el("productBtn").textContent = "Ajukan Produk";
+  }
+});
+
+// Memuat daftar produk milik buyer
+async function loadProducts() {
+  if (!db || !currentUser) return;
+
+  el("productList").textContent = "Memuat pengajuan...";
+
+  try {
+    const { data, error } = await db
+      .from("product_submissions")
+      .select("id,product_url,status,admin_note,created_at")
+      .eq("user_id", currentUser.id)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      el("productList").textContent =
+        "Belum ada produk yang diajukan.";
+      return;
+    }
+
+    el("productList").innerHTML = data.map(item => {
+      const statusLabels = {
+        pending: "Menunggu Verifikasi",
+        approved: "Disetujui",
+        rejected: "Ditolak"
+      };
+
+      return `
+        <div class="item">
+          <a href="${escapeHTML(item.product_url)}"
+             target="_blank" rel="noopener noreferrer">
+            Lihat Produk ↗
+          </a>
+          <div class="small">
+            ${new Date(item.created_at).toLocaleString("id-ID")}
+          </div>
+          <div class="status">
+            ${statusLabels[item.status] || "Dalam Pemeriksaan"}
+          </div>
+          ${item.admin_note
+            ? `<p>${escapeHTML(item.admin_note)}</p>`
+            : ""}
+        </div>
+      `;
+    }).join("");
+
+  } catch (error) {
+    el("productList").textContent =
+      "Gagal memuat pengajuan: " + error.message;
+  }
+}
 
 async function loadDashboard(user) {
   if (!db || !user) return;
@@ -294,15 +433,12 @@ async function loadDashboard(user) {
       .order("created_at", { ascending: false })
       .limit(10);
 
-    if (commissionResult.error) {
-      throw commissionResult.error;
-    }
+    if (commissionResult.error) throw commissionResult.error;
 
     const commissions = commissionResult.data || [];
 
-    if (commissions.length === 0) {
-      el("commissions").textContent =
-        "Belum ada transaksi komisi.";
+    if (!commissions.length) {
+      el("commissions").textContent = "Belum ada transaksi komisi.";
     } else {
       el("commissions").innerHTML = commissions.map(item => `
         <div class="item">
@@ -311,6 +447,8 @@ async function loadDashboard(user) {
         </div>
       `).join("");
     }
+
+    await loadProducts();
 
     if (profileResult.data?.role === "admin") {
       el("admin").classList.remove("hidden");
@@ -321,8 +459,10 @@ async function loadDashboard(user) {
 
       el("adminData").textContent =
         adminResult.error
-          ? "Data admin tidak dapat dimuat."
+          ? "Tidak dapat memuat data admin."
           : "Jumlah akun terdaftar: " + adminResult.count;
+    } else {
+      el("admin").classList.add("hidden");
     }
 
   } catch (error) {
@@ -343,10 +483,10 @@ function escapeHTML(value) {
 async function logout() {
   if (!db) return;
 
-  const result = await db.auth.signOut();
+  const { error } = await db.auth.signOut();
 
-  if (result.error) {
-    message(result.error.message);
+  if (error) {
+    message(error.message);
     return;
   }
 
@@ -362,22 +502,16 @@ async function logout() {
 async function startApp() {
   if (!initSupabase()) return;
 
-  const sessionResult = await db.auth.getSession();
+  const { data, error } = await db.auth.getSession();
 
-  if (sessionResult.error) {
-    message(sessionResult.error.message);
+  if (error) {
+    message(error.message);
     return;
   }
 
-  if (sessionResult.data.session?.user) {
-    await loadDashboard(sessionResult.data.session.user);
+  if (data.session?.user) {
+    await loadDashboard(data.session.user);
   }
-
-  db.auth.onAuthStateChange((event, session) => {
-    if (event === "SIGNED_OUT") {
-      currentUser = null;
-    }
-  });
 }
 
 window.showAuth = showAuth;
@@ -386,19 +520,21 @@ window.logout = logout;
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(error => {
-      console.warn("Service worker:", error);
-    });
+    navigator.serviceWorker.register("./sw.js").catch(console.warn);
   });
 }
 
+// Memuat Supabase sebelum aplikasi dijalankan
 const supabaseScript = document.createElement("script");
 supabaseScript.src =
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+
 supabaseScript.onload = startApp;
+
 supabaseScript.onerror = () => {
-  message("Gagal memuat library Supabase. Periksa internet dan coba lagi.");
+  message("Gagal memuat Supabase. Periksa koneksi internet.");
 };
+
 document.head.appendChild(supabaseScript);
 </script>
 </body>
