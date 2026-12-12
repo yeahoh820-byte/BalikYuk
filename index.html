@@ -108,7 +108,7 @@ try {
   db = window.supabase.createClient(URL, KEY);
 } catch (error) {
   console.error("Supabase error:", error);
-} window.showAuth = showAuth;
+}
 let mode="login";
 
 const el=id=>document.getElementById(id);
@@ -121,6 +121,9 @@ el("nameField").classList.toggle("hidden",m!=="signup");
 el("authTitle").textContent=m==="signup"?"Daftar BalikYuk":"Masuk BalikYuk";
 el("submitBtn").textContent=m==="signup"?"Daftar":"Masuk";
 }
+  window.showAuth = showAuth;
+window.backHome = backHome;
+window.logout = logout;
 function backHome(){
 el("auth").classList.add("hidden");
 el("welcome").classList.remove("hidden");
