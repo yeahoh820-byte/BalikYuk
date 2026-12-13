@@ -120,9 +120,17 @@ Buka Shopee Affiliate ↗
 </div>
 
 <section id="admin" class="card hidden">
-<h2>Dashboard Admin</h2>
-<p>Informasi administrasi.</p>
-<div id="adminData">Memuat...</div>
+  <h2>Dashboard Admin</h2>
+  <p>Kelola pengajuan produk buyer BalikYuk.</p>
+
+  <div id="adminStats"></div>
+
+  <h3>Daftar Pengajuan</h3>
+  <button class="secondary" onclick="loadAdminSubmissions()">
+    Muat Ulang
+  </button>
+
+  <div id="adminData">Memuat pengajuan...</div>
 </section>
 
 </section>
@@ -453,24 +461,140 @@ async function loadDashboard(user) {
     await loadProducts();
 
     if (profileResult.data?.role === "admin") {
-      el("admin").classList.remove("hidden");
-
-      const adminResult = await db
-        .from("profiles")
-        .select("id", { count: "exact", head: true });
-
-      el("adminData").textContent =
-        adminResult.error
-          ? "Tidak dapat memuat data admin."
-          : "Jumlah akun terdaftar: " + adminResult.count;
-    } else {
-      el("admin").classList.add("hidden");
+  el("admin").classList.remove("hidden");
+  await loadAdminSubmissions();
+} else {
+  el("admin").classList.add("hidden");
     }
 
   } catch (error) {
     message("Gagal memuat dashboard: " + error.message);
   }
 }
+
+async function loadAdminSubmissions() {
+  if (!db || !currentUser) return;
+
+  const adminData = el("adminData");
+  adminData.textContent = "Memuat pengajuan...";
+
+  try {
+    const { data, error } = await db
+      .from("product_submissions")
+      .select("id,user_id,product_url,product_name,status,admin_note,created_at")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    const submissions = data || [];
+
+    const pending = submissions.filter(
+      item => item.status === "pending"
+    ).length;
+
+    const approved = submissions.filter(
+      item => item.status === "approved"
+    ).length;
+
+    el("adminStats").innerHTML = `
+      <div class="notice">
+        Total: ${submissions.length}
+        | Menunggu: ${pending}
+        | Disetujui: ${approved}
+      </div>
+    `;
+
+    if (!submissions.length) {
+      adminData.textContent = "Belum ada pengajuan produk.";
+      return;
+    }
+
+    adminData.innerHTML = submissions.map(item => `
+      <div class="item">
+        <strong>${escapeHTML(item.product_name || "Produk Shopee")}</strong>
+
+        <div class="small">
+          ID Buyer: ${escapeHTML(item.user_id)}
+        </div>
+
+        <div class="small">
+          ${new Date(item.created_at).toLocaleString("id-ID")}
+        </div>
+
+        <p>
+          <a href="${escapeHTML(item.product_url)}"
+             target="_blank"
+             rel="noopener noreferrer">
+            Buka Produk ↗
+          </a>
+        </p>
+
+        <div class="status">
+          ${escapeHTML(item.status)}
+        </div>
+
+        ${item.admin_note
+          ? `<p>Catatan: ${escapeHTML(item.admin_note)}</p>`
+          : ""}
+
+        ${item.status === "pending" ? `
+          <button onclick="updateSubmission('${item.id}','approved')">
+            Setujui
+          </button>
+
+          <button class="secondary"
+            onclick="updateSubmission('${item.id}','rejected')">
+            Tolak
+          </button>
+        ` : ""}
+      </div>
+    `).join("");
+
+  } catch (error) {
+    adminData.textContent =
+      "Gagal memuat pengajuan: " + error.message;
+  }
+}
+
+async function updateSubmission(id, status) {
+  if (!db || !currentUser) return;
+
+  const label = status === "approved"
+    ? "menyetujui"
+    : "menolak";
+
+  if (!confirm("Yakin ingin " + label + " pengajuan ini?")) {
+    return;
+  }
+
+  const note = prompt("Catatan untuk buyer (boleh dikosongkan):");
+
+  if (note === null) return;
+
+  try {
+    const { error } = await db
+      .from("product_submissions")
+      .update({
+        status: status,
+        admin_note: note.trim()
+      })
+      .eq("id", id);
+
+    if (error) throw error;
+
+    message("Pengajuan berhasil diperbarui!");
+
+    await loadAdminSubmissions();
+
+    await loadProducts();
+
+  } catch (error) {
+    message("Gagal memperbarui: " + error.message);
+  }
+}
+
+window.loadAdminSubmissions = loadAdminSubmissions;
+window.updateSubmission = updateSubmission;
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
