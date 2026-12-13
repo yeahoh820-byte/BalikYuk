@@ -244,15 +244,17 @@ el("authForm").addEventListener("submit", async event => {
   }
 });
 
+
 function validateShopeeUrl(value) {
   try {
     const url = new URL(value.trim());
+
     const allowedHosts = [
       "shopee.co.id",
       "www.shopee.co.id",
       "s.shopee.co.id",
       "shope.ee",
-      "s.shopee.com"
+      "s.shopee.com",
       "id.shp.ee"
     ];
 
@@ -262,6 +264,7 @@ function validateShopeeUrl(value) {
     return false;
   }
 }
+
 
 // Validasi link affiliate yang dimasukkan admin
 function validateAffiliateUrl(value) {
