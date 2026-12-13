@@ -601,10 +601,13 @@ async function saveAffiliateLink(id) {
 }
 
 // Admin menyetujui atau menolak pengajuan
+
 async function updateSubmission(id, status) {
   if (!db || !currentUser) return;
 
-  const label = status === "approved" ? "menyetujui" : "menolak";
+  const label = status === "approved"
+    ? "menyetujui"
+    : "menolak";
 
   if (!confirm("Yakin ingin " + label + " pengajuan ini?")) {
     return;
@@ -614,22 +617,55 @@ async function updateSubmission(id, status) {
   if (note === null) return;
 
   try {
-    const { error } = await db
-      .from("product_submissions")
-      .update({
-        status: status,
-        admin_note: note.trim()
-      })
-      .eq("id", id);
+    if (status === "approved") {
+      // Simpan catatan admin terlebih dahulu
+      const { error: noteError } = await db
+        .from("product_submissions")
+        .update({ admin_note: note.trim() })
+        .eq("id", id);
 
-    if (error) throw error;
+      if (noteError) throw noteError;
 
-    message("Pengajuan berhasil diperbarui!");
+      // Panggil Edge Function untuk membuat link affiliate
+      const { data, error } = await db.functions.invoke(
+        "generate-affiliate-link",
+        {
+          body: {
+            submissionId: id
+          }
+        }
+      );
+
+      if (error) throw error;
+
+      if (!data || !data.success) {
+        throw new Error(
+          data?.error || "Gagal membuat link affiliate."
+        );
+      }
+
+      message("Produk disetujui dan link affiliate berhasil dibuat!");
+
+    } else {
+      // Penolakan tetap melalui database
+      const { error } = await db
+        .from("product_submissions")
+        .update({
+          status: "rejected",
+          admin_note: note.trim()
+        })
+        .eq("id", id);
+
+      if (error) throw error;
+
+      message("Pengajuan berhasil ditolak.");
+    }
+
     await loadAdminSubmissions();
     await loadProducts();
 
   } catch (error) {
-    message("Gagal memperbarui: " + error.message);
+    message("Gagal memproses: " + error.message);
   }
 }
 
