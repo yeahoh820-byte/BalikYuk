@@ -896,10 +896,17 @@ async function saveAffiliateLink(id) {
 
 
 // ADMIN MENYETUJUI ATAU MENOLAK PENGAJUAN PRODUK
+
 async function updateSubmission(id, status) {
   if (!db || !currentUser) return;
 
-  const label = status === "approved" ? "menyetujui" : "menolak";
+  if (!["approved", "rejected"].includes(status)) {
+    message("Status pengajuan tidak valid.");
+    return;
+  }
+
+  const label =
+    status === "approved" ? "menyetujui" : "menolak";
 
   if (!confirm("Yakin ingin " + label + " pengajuan ini?")) {
     return;
@@ -910,13 +917,16 @@ async function updateSubmission(id, status) {
 
   try {
     if (status === "approved") {
+      // Simpan catatan admin terlebih dahulu.
       const { error: noteError } = await db
         .from("product_submissions")
-        .update({ admin_note: note.trim() })
-        .eq("id", id);
+        .update({ admin_note: note.trim() || null })
+        .eq("id", id)
+        .eq("status", "pending");
 
       if (noteError) throw noteError;
 
+      // Persetujuan dilakukan oleh Edge Function.
       const { data, error } = await db.functions.invoke(
         "generate-affiliate-link",
         {
@@ -929,21 +939,30 @@ async function updateSubmission(id, status) {
       if (error) throw error;
 
       if (!data || !data.success) {
-        throw new Error(data?.error || "Gagal membuat link affiliate.");
+        throw new Error(
+          data?.error || "Gagal membuat link affiliate."
+        );
       }
 
-      message("Produk disetujui dan link affiliate berhasil dibuat!");
+      message(
+        "Produk disetujui dan berhasil masuk katalog BalikYuk!"
+      );
 
     } else {
-      const { error } = await db
-        .from("product_submissions")
-        .update({
-          status: "rejected",
-          admin_note: note.trim()
-        })
-        .eq("id", id);
+      // Penolakan dilakukan melalui RPC SECURITY DEFINER.
+      const { data, error } = await db.rpc(
+        "reject_product_submission",
+        {
+          p_submission_id: id,
+          p_admin_note: note.trim() || null
+        }
+      );
 
       if (error) throw error;
+
+      if (!data || !data.success) {
+        throw new Error("Penolakan produk gagal diproses.");
+      }
 
       message("Pengajuan berhasil ditolak.");
     }
