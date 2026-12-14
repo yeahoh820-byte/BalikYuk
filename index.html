@@ -876,15 +876,26 @@ async function saveAffiliateLink(id) {
     return;
   }
 
+  if (!confirm("Yakin ingin memperbarui link affiliate produk ini?")) {
+    return;
+  }
+
   try {
-    const { error } = await db
-      .from("product_submissions")
-      .update({ affiliate_url: affiliateUrl })
-      .eq("id", id);
+    const { data, error } = await db.rpc(
+      "admin_update_affiliate_link",
+      {
+        p_submission_id: id,
+        p_affiliate_url: affiliateUrl
+      }
+    );
 
     if (error) throw error;
 
-    message("Link affiliate berhasil disimpan. Buyer sekarang bisa melihat tombol belanja.");
+    if (!data || !data.success) {
+      throw new Error("Link affiliate gagal diperbarui.");
+    }
+
+    message("Link affiliate berhasil diperbarui di katalog dan pengajuan.");
 
     await loadAdminSubmissions();
     await loadProducts();
@@ -893,7 +904,6 @@ async function saveAffiliateLink(id) {
     message("Gagal menyimpan link affiliate: " + error.message);
   }
 }
-
 
 // ADMIN MENYETUJUI ATAU MENOLAK PENGAJUAN PRODUK
 
