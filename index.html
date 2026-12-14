@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -6,6 +7,7 @@
 <meta name="theme-color" content="#101827">
 <link rel="manifest" href="./manifest.json">
 <title>BalikYuk Cashback</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:20px;background:#0b1220;color:#fff;font-family:Arial,sans-serif}
@@ -17,10 +19,11 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 h1{font-size:28px}
 h2{font-size:20px}
 p{color:#b6c4d6;line-height:1.5}
-input{display:block;width:100%;padding:14px;margin:9px 0 16px;background:#0b1424;border:1px solid #40516a;border-radius:10px;color:white;font-size:16px}
+input,select{display:block;width:100%;padding:14px;margin:9px 0 16px;background:#0b1424;border:1px solid #40516a;border-radius:10px;color:white;font-size:16px}
 button{width:100%;padding:14px;border:0;border-radius:10px;background:#39d49a;color:#092219;font-weight:bold;font-size:15px;margin:5px 0;cursor:pointer}
 .secondary{background:#30435d;color:white}
-button:disabled{opacity:.5}
+.danger{background:#a94452;color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
 .hidden{display:none!important}
 .money{font-size:32px;color:#39d49a;font-weight:bold}
 .small{font-size:12px;color:#aabbd0}
@@ -29,99 +32,172 @@ button:disabled{opacity:.5}
 a{color:#39d49a}
 .status{display:inline-block;padding:5px 9px;border-radius:7px;background:#30435d;font-size:12px;margin-top:7px}
 .buy-button{display:block;text-align:center;text-decoration:none;background:#39d49a;color:#092219;font-weight:bold;padding:14px;border-radius:10px;margin-top:12px}
+footer{padding:15px 0}
 </style>
 </head>
+
 <body>
 <main>
 
 <header>
-<div class="logo">Balik<span>Yuk</span></div>
-<div class="small">CASHBACK BETA</div>
+  <div class="logo">Balik<span>Yuk</span></div>
+  <div class="small">CASHBACK BETA</div>
 </header>
 
 <section id="welcome" class="card">
-<h1>Belanja, Cashback Kembali!</h1>
-<p>Dapatkan cashback 20% dari komisi affiliate yang sudah tervalidasi.</p>
-<button onclick="showAuth('login')">Masuk</button>
-<button class="secondary" onclick="showAuth('signup')">Daftar akun</button>
+  <h1>Belanja, Cashback Kembali!</h1>
+  <p>Dapatkan cashback 20% dari komisi affiliate yang sudah tervalidasi.</p>
+  <button onclick="showAuth('login')">Masuk</button>
+  <button class="secondary" onclick="showAuth('signup')">Daftar akun</button>
 </section>
 
 <section id="auth" class="card hidden">
-<h2 id="authTitle">Masuk BalikYuk</h2>
-<form id="authForm">
-<div id="nameField" class="hidden">
-<label>Nama lengkap</label>
-<input id="name" placeholder="Nama kamu">
-</div>
-<label>Email</label>
-<input id="email" type="email" required autocomplete="email">
-<label>Password</label>
-<input id="password" type="password" minlength="8" required autocomplete="current-password">
-<button id="submitBtn" type="submit">Masuk</button>
-</form>
-<button class="secondary" onclick="backHome()">Kembali</button>
+  <h2 id="authTitle">Masuk BalikYuk</h2>
+
+  <form id="authForm">
+    <div id="nameField" class="hidden">
+      <label>Nama lengkap</label>
+      <input id="name" placeholder="Nama kamu">
+    </div>
+
+    <label>Email</label>
+    <input id="email" type="email" required autocomplete="email">
+
+    <label>Password</label>
+    <input id="password" type="password" minlength="8" required autocomplete="current-password">
+
+    <button id="submitBtn" type="submit">Masuk</button>
+  </form>
+
+  <button class="secondary" onclick="backHome()">Kembali</button>
 </section>
 
 <section id="dashboard" class="hidden">
 
-<div class="card">
-<p id="greeting">Halo!</p>
-<div class="small">SALDO CASHBACK</div>
-<div class="money" id="balance">Rp0</div>
-<p class="small">Saldo dari komisi yang sudah tervalidasi.</p>
-<button class="secondary" onclick="logout()">Keluar</button>
-</div>
+  <div class="card">
+    <p id="greeting">Halo!</p>
+    <div class="small">SALDO CASHBACK</div>
+    <div class="money" id="balance">Rp0</div>
+    <p class="small">Saldo dari komisi yang sudah tervalidasi.</p>
+    <button class="secondary" onclick="logout()">Keluar</button>
+  </div>
 
-<div class="card">
-<h2>Program Cashback</h2>
-<p>20% dari komisi affiliate yang sudah tervalidasi menjadi hak buyer.</p>
-<p>Contoh: komisi Rp10.000 menghasilkan cashback Rp2.000.</p>
-</div>
+  <div class="card">
+    <h2>Program Cashback</h2>
+    <p>20% dari komisi affiliate yang sudah tervalidasi menjadi hak buyer.</p>
+    <p>Contoh: komisi Rp10.000 menghasilkan cashback Rp2.000.</p>
+  </div>
 
-<div class="card">
-<h2>Ajukan Produk Pilihanmu</h2>
-<p>Temukan produk sendiri di Shopee, lalu tempelkan link produknya di sini.</p>
+  <div class="card">
+    <h2>Ajukan Produk Pilihanmu</h2>
+    <p>Temukan produk sendiri di Shopee, lalu tempelkan link produknya di sini.</p>
 
-<form id="productForm">
-<label>Link produk Shopee</label>
-<input id="productUrl" type="url" placeholder="https://shopee.co.id/..." required>
-<button id="productBtn" type="submit">Ajukan Produk</button>
-</form>
+    <form id="productForm">
+      <label>Link produk Shopee</label>
+      <input id="productUrl" type="url" placeholder="https://shopee.co.id/..." required>
+      <button id="productBtn" type="submit">Ajukan Produk</button>
+    </form>
 
-<div class="notice">
+    <div class="notice">
 Link akan diperiksa oleh admin.
 Pengajuan belum menjamin cashback.
 Cashback hanya diberikan jika komisi affiliate berhasil diverifikasi.
-</div>
-</div>
+    </div>
+  </div>
 
-<div class="card">
-<h2>Produk yang Kamu Ajukan</h2>
-<div id="productList">Memuat pengajuan...</div>
-</div>
+  <div class="card">
+    <h2>Produk yang Kamu Ajukan</h2>
+    <div id="productList">Memuat pengajuan...</div>
+  </div>
 
-<div class="card">
-<h2>Riwayat Cashback</h2>
-<div id="commissions">Memuat...</div>
-</div>
+  <div class="card">
+    <h2>Riwayat Cashback</h2>
+    <div id="commissions">Memuat...</div>
+  </div>
 
-<section id="admin" class="card hidden">
-<h2>Dashboard Admin</h2>
-<p>Kelola pengajuan produk buyer BalikYuk.</p>
+  <!-- PENARIKAN USER -->
+  <div class="card">
+    <h2>Tarik Saldo Cashback</h2>
+    <p>Minimal penarikan Rp25.000. Penarikan diproses manual oleh admin.</p>
 
-<div id="adminStats"></div>
+    <form id="withdrawalForm">
+      <label>Nominal penarikan (Rp)</label>
+      <input
+        id="withdrawalAmount"
+        type="number"
+        min="25000"
+        step="1"
+        placeholder="Contoh: 50000"
+        required
+      >
 
-<h3>Daftar Pengajuan</h3>
-<button class="secondary" onclick="loadAdminSubmissions()">Muat Ulang</button>
-<div id="adminData">Memuat pengajuan...</div>
-</section>
+      <label>Metode penarikan</label>
+      <select id="withdrawalMethod" required>
+        <option value="">Pilih metode</option>
+        <option value="dana">DANA</option>
+        <option value="gopay">GoPay</option>
+        <option value="shopeepay">ShopeePay</option>
+        <option value="bank">Transfer Bank</option>
+      </select>
+
+      <label>Nama pemilik rekening / akun</label>
+      <input
+        id="withdrawalName"
+        type="text"
+        maxlength="120"
+        placeholder="Nama sesuai akun"
+        required
+      >
+
+      <label>Nomor rekening / nomor HP</label>
+      <input
+        id="withdrawalNumber"
+        type="text"
+        maxlength="100"
+        placeholder="Nomor tujuan pencairan"
+        required
+      >
+
+      <button id="withdrawalBtn" type="submit">
+        Ajukan Penarikan
+      </button>
+    </form>
+
+    <div class="notice">
+Saldo akan langsung dikurangi ketika pengajuan berhasil.
+Jika pengajuan ditolak, saldo akan dikembalikan.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Riwayat Penarikan</h2>
+    <div id="withdrawalHistory">Memuat...</div>
+  </div>
+
+  <!-- DASHBOARD ADMIN -->
+  <section id="admin" class="card hidden">
+    <h2>Dashboard Admin</h2>
+    <p>Kelola pengajuan produk dan penarikan saldo buyer BalikYuk.</p>
+
+    <div id="adminStats"></div>
+
+    <h3>Daftar Pengajuan Produk</h3>
+    <button class="secondary" onclick="loadAdminSubmissions()">Muat Ulang Produk</button>
+    <div id="adminData">Memuat pengajuan...</div>
+
+    <hr style="border-color:#354761;margin:25px 0">
+
+    <h3>Daftar Penarikan Saldo</h3>
+    <button class="secondary" onclick="loadAdminWithdrawals()">Muat Ulang Penarikan</button>
+    <div id="adminWithdrawals">Memuat penarikan...</div>
+  </section>
 
 </section>
 
 <div id="message" class="notice hidden"></div>
 
 <footer class="small">
-BalikYuk Beta · Sistem masih dalam tahap pengujian.
+  BalikYuk Beta · Sistem masih dalam tahap pengujian.
 </footer>
 
 </main>
@@ -136,6 +212,9 @@ const SUPABASE_KEY =
 let db = null;
 let mode = "login";
 let currentUser = null;
+
+let withdrawalRequestKey = null;
+let withdrawalRequestFingerprint = null;
 
 const el = id => document.getElementById(id);
 
@@ -196,54 +275,15 @@ function initSupabase() {
   }
 }
 
-el("authForm").addEventListener("submit", async event => {
-  event.preventDefault();
-  clearMessage();
-
-  if (!db) {
-    message("Supabase belum tersambung. Muat ulang website.");
-    return;
-  }
-
-  const email = el("email").value.trim();
-  const password = el("password").value;
-
-  el("submitBtn").disabled = true;
-  el("submitBtn").textContent = "Memproses...";
-
-  try {
-    let result;
-
-    if (mode === "signup") {
-      const fullName = el("name").value.trim();
-      if (!fullName) throw new Error("Nama wajib diisi.");
-
-      result = await db.auth.signUp({
-        email,
-        password,
-        options: { data: { full_name: fullName } }
-      });
-
-      if (result.error) throw result.error;
-
-      if (result.data.session) {
-        await loadDashboard(result.data.user);
-      } else {
-        message("Pendaftaran berhasil! Silakan verifikasi email.");
-      }
-    } else {
-      result = await db.auth.signInWithPassword({ email, password });
-      if (result.error) throw result.error;
-      await loadDashboard(result.data.user);
-    }
-  } catch (error) {
-    message("Terjadi kesalahan: " + error.message);
-  } finally {
-    el("submitBtn").disabled = false;
-    el("submitBtn").textContent = mode === "signup" ? "Daftar" : "Masuk";
-  }
-});
-
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
 
 function validateShopeeUrl(value) {
   try {
@@ -265,11 +305,10 @@ function validateShopeeUrl(value) {
   }
 }
 
-
-// Validasi link affiliate yang dimasukkan admin
 function validateAffiliateUrl(value) {
   try {
     const url = new URL(value.trim());
+
     const allowedHosts = [
       "shopee.co.id",
       "www.shopee.co.id",
@@ -287,7 +326,105 @@ function validateAffiliateUrl(value) {
   }
 }
 
-// Pengajuan produk oleh buyer
+function withdrawalStatusLabel(status) {
+  const labels = {
+    pending: "Menunggu diproses",
+    approved: "Disetujui",
+    paid: "Sudah dibayar",
+    rejected: "Ditolak"
+  };
+
+  return labels[status] || status;
+}
+
+function withdrawalMethodLabel(method) {
+  const labels = {
+    dana: "DANA",
+    gopay: "GoPay",
+    shopeepay: "ShopeePay",
+    bank: "Transfer Bank"
+  };
+
+  return labels[method] || method;
+}
+
+function createRequestKey() {
+  if (crypto.randomUUID) {
+    return crypto.randomUUID();
+  }
+
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+
+  const hex = [...bytes].map(b => b.toString(16).padStart(2, "0")).join("");
+
+  return [
+    hex.slice(0, 8),
+    hex.slice(8, 12),
+    hex.slice(12, 16),
+    hex.slice(16, 20),
+    hex.slice(20)
+  ].join("-");
+}
+
+
+// LOGIN DAN PENDAFTARAN
+el("authForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearMessage();
+
+  if (!db) {
+    message("Supabase belum tersambung. Muat ulang website.");
+    return;
+  }
+
+  const email = el("email").value.trim();
+  const password = el("password").value;
+
+  el("submitBtn").disabled = true;
+  el("submitBtn").textContent = "Memproses...";
+
+  try {
+    let result;
+
+    if (mode === "signup") {
+      const fullName = el("name").value.trim();
+
+      if (!fullName) throw new Error("Nama wajib diisi.");
+
+      result = await db.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name: fullName } }
+      });
+
+      if (result.error) throw result.error;
+
+      if (result.data.session) {
+        await loadDashboard(result.data.user);
+      } else {
+        message("Pendaftaran berhasil! Silakan verifikasi email.");
+      }
+    } else {
+      result = await db.auth.signInWithPassword({ email, password });
+
+      if (result.error) throw result.error;
+
+      await loadDashboard(result.data.user);
+    }
+  } catch (error) {
+    message("Terjadi kesalahan: " + error.message);
+  } finally {
+    el("submitBtn").disabled = false;
+    el("submitBtn").textContent = mode === "signup" ? "Daftar" : "Masuk";
+  }
+});
+
+
+// PENGAJUAN PRODUK USER
 el("productForm").addEventListener("submit", async event => {
   event.preventDefault();
   clearMessage();
@@ -321,6 +458,7 @@ el("productForm").addEventListener("submit", async event => {
 
     el("productUrl").value = "";
     message("Berhasil! Link produk sudah diajukan ke BalikYuk.");
+
     await loadProducts();
   } catch (error) {
     message("Pengajuan gagal: " + error.message);
@@ -330,7 +468,8 @@ el("productForm").addEventListener("submit", async event => {
   }
 });
 
-// Memuat produk milik buyer, termasuk link affiliate
+
+// MEMUAT PRODUK MILIK BUYER
 async function loadProducts() {
   if (!db || !currentUser) return;
 
@@ -401,6 +540,8 @@ async function loadProducts() {
   }
 }
 
+
+// MEMUAT DASHBOARD USER
 async function loadDashboard(user) {
   if (!db || !user) return;
 
@@ -426,16 +567,7 @@ async function loadDashboard(user) {
 
     if (profileResult.error) throw profileResult.error;
 
-    const walletResult = await db
-      .from("wallets")
-      .select("balance")
-      .eq("user_id", user.id)
-      .maybeSingle();
-
-    if (walletResult.error) throw walletResult.error;
-
-    el("balance").textContent =
-      money(walletResult.data?.balance || 0);
+    await loadWalletBalance();
 
     const commissionResult = await db
       .from("affiliate_commissions")
@@ -460,10 +592,12 @@ async function loadDashboard(user) {
     }
 
     await loadProducts();
+    await loadWithdrawalHistory();
 
     if (profileResult.data?.role === "admin") {
       el("admin").classList.remove("hidden");
       await loadAdminSubmissions();
+      await loadAdminWithdrawals();
     } else {
       el("admin").classList.add("hidden");
     }
@@ -473,7 +607,161 @@ async function loadDashboard(user) {
   }
 }
 
-// Dashboard admin
+
+// MEMUAT SALDO USER
+async function loadWalletBalance() {
+  if (!db || !currentUser) return;
+
+  const { data, error } = await db
+    .from("wallets")
+    .select("balance")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  if (error) throw error;
+
+  el("balance").textContent = money(data?.balance || 0);
+}
+
+
+// PENGAJUAN PENARIKAN USER
+el("withdrawalForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearMessage();
+
+  if (!db || !currentUser) {
+    message("Silakan login terlebih dahulu.");
+    return;
+  }
+
+  const amount = Number(el("withdrawalAmount").value);
+  const method = el("withdrawalMethod").value;
+  const accountName = el("withdrawalName").value.trim();
+  const accountNumber = el("withdrawalNumber").value.trim();
+
+  if (!Number.isSafeInteger(amount) || amount < 25000) {
+    message("Minimal penarikan Rp25.000 dan harus berupa bilangan bulat.");
+    return;
+  }
+
+  if (!method || !accountName || !accountNumber) {
+    message("Lengkapi semua data penarikan.");
+    return;
+  }
+
+  if (accountName.length > 120 || accountNumber.length > 100) {
+    message("Data penerima terlalu panjang.");
+    return;
+  }
+
+  const fingerprint = JSON.stringify({
+    amount,
+    method,
+    accountName,
+    accountNumber
+  });
+
+  if (
+    !withdrawalRequestKey ||
+    withdrawalRequestFingerprint !== fingerprint
+  ) {
+    withdrawalRequestKey = createRequestKey();
+    withdrawalRequestFingerprint = fingerprint;
+  }
+
+  el("withdrawalBtn").disabled = true;
+  el("withdrawalBtn").textContent = "Mengirim pengajuan...";
+
+  try {
+    const { data, error } = await db.rpc("request_withdrawal", {
+      p_amount: amount,
+      p_method: method,
+      p_account_name: accountName,
+      p_account_number: accountNumber,
+      p_request_key: withdrawalRequestKey
+    });
+
+    if (error) throw error;
+
+    withdrawalRequestKey = null;
+    withdrawalRequestFingerprint = null;
+
+    el("withdrawalForm").reset();
+
+    message(
+      "Pengajuan penarikan berhasil dibuat.\n" +
+      "ID pengajuan: " + data
+    );
+
+    await loadWalletBalance();
+    await loadWithdrawalHistory();
+
+  } catch (error) {
+    message(
+      "Pengajuan penarikan gagal: " + error.message +
+      "\nJika terjadi gangguan koneksi, coba kirim ulang data yang sama."
+    );
+  } finally {
+    el("withdrawalBtn").disabled = false;
+    el("withdrawalBtn").textContent = "Ajukan Penarikan";
+  }
+});
+
+
+// RIWAYAT PENARIKAN USER
+async function loadWithdrawalHistory() {
+  if (!db || !currentUser) return;
+
+  el("withdrawalHistory").textContent = "Memuat riwayat...";
+
+  try {
+    const { data, error } = await db
+      .from("withdrawals")
+      .select("id,amount,method,account_name,account_number,status,created_at,processed_at")
+      .eq("user_id", currentUser.id)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      el("withdrawalHistory").textContent = "Belum ada riwayat penarikan.";
+      return;
+    }
+
+    el("withdrawalHistory").innerHTML = data.map(item => `
+      <div class="item">
+        <strong>${money(item.amount)}</strong>
+        <div class="small">
+          ${escapeHTML(withdrawalMethodLabel(item.method))}
+        </div>
+        <div class="small">
+          Penerima: ${escapeHTML(item.account_name)}
+        </div>
+        <div class="small">
+          Nomor: ${escapeHTML(item.account_number)}
+        </div>
+        <div class="small">
+          Tanggal: ${new Date(item.created_at).toLocaleString("id-ID")}
+        </div>
+        <div class="status">
+          ${escapeHTML(withdrawalStatusLabel(item.status))}
+        </div>
+        ${item.processed_at ? `
+          <div class="small">
+            Diproses: ${new Date(item.processed_at).toLocaleString("id-ID")}
+          </div>
+        ` : ""}
+      </div>
+    `).join("");
+
+  } catch (error) {
+    el("withdrawalHistory").textContent =
+      "Gagal memuat riwayat: " + error.message;
+  }
+}
+
+
+// DASHBOARD ADMIN - PENGAJUAN PRODUK
 async function loadAdminSubmissions() {
   if (!db || !currentUser) return;
 
@@ -500,7 +788,7 @@ async function loadAdminSubmissions() {
 
     el("adminStats").innerHTML = `
       <div class="notice">
-        Total: ${submissions.length}
+        Total pengajuan produk: ${submissions.length}
         | Menunggu: ${pending}
         | Disetujui: ${approved}
       </div>
@@ -573,7 +861,8 @@ async function loadAdminSubmissions() {
   }
 }
 
-// Admin menyimpan link affiliate
+
+// ADMIN MENYIMPAN LINK AFFILIATE
 async function saveAffiliateLink(id) {
   if (!db || !currentUser) return;
 
@@ -596,6 +885,7 @@ async function saveAffiliateLink(id) {
     if (error) throw error;
 
     message("Link affiliate berhasil disimpan. Buyer sekarang bisa melihat tombol belanja.");
+
     await loadAdminSubmissions();
     await loadProducts();
 
@@ -604,14 +894,12 @@ async function saveAffiliateLink(id) {
   }
 }
 
-// Admin menyetujui atau menolak pengajuan
 
+// ADMIN MENYETUJUI ATAU MENOLAK PENGAJUAN PRODUK
 async function updateSubmission(id, status) {
   if (!db || !currentUser) return;
 
-  const label = status === "approved"
-    ? "menyetujui"
-    : "menolak";
+  const label = status === "approved" ? "menyetujui" : "menolak";
 
   if (!confirm("Yakin ingin " + label + " pengajuan ini?")) {
     return;
@@ -622,7 +910,6 @@ async function updateSubmission(id, status) {
 
   try {
     if (status === "approved") {
-      // Simpan catatan admin terlebih dahulu
       const { error: noteError } = await db
         .from("product_submissions")
         .update({ admin_note: note.trim() })
@@ -630,7 +917,6 @@ async function updateSubmission(id, status) {
 
       if (noteError) throw noteError;
 
-      // Panggil Edge Function untuk membuat link affiliate
       const { data, error } = await db.functions.invoke(
         "generate-affiliate-link",
         {
@@ -643,15 +929,12 @@ async function updateSubmission(id, status) {
       if (error) throw error;
 
       if (!data || !data.success) {
-        throw new Error(
-          data?.error || "Gagal membuat link affiliate."
-        );
+        throw new Error(data?.error || "Gagal membuat link affiliate.");
       }
 
       message("Produk disetujui dan link affiliate berhasil dibuat!");
 
     } else {
-      // Penolakan tetap melalui database
       const { error } = await db
         .from("product_submissions")
         .update({
@@ -673,16 +956,140 @@ async function updateSubmission(id, status) {
   }
 }
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
+
+// ADMIN MEMUAT DAFTAR PENARIKAN
+async function loadAdminWithdrawals() {
+  if (!db || !currentUser) return;
+
+  const container = el("adminWithdrawals");
+  container.textContent = "Memuat penarikan...";
+
+  try {
+    const { data, error } = await db
+      .from("withdrawals")
+      .select("id,user_id,amount,method,account_name,account_number,status,created_at,processed_at")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    const withdrawals = data || [];
+
+    if (!withdrawals.length) {
+      container.textContent = "Belum ada pengajuan penarikan.";
+      return;
+    }
+
+    const pending = withdrawals.filter(x => x.status === "pending").length;
+    const approved = withdrawals.filter(x => x.status === "approved").length;
+    const paid = withdrawals.filter(x => x.status === "paid").length;
+    const rejected = withdrawals.filter(x => x.status === "rejected").length;
+
+    container.innerHTML = `
+      <div class="notice">
+        Total: ${withdrawals.length}
+        | Menunggu: ${pending}
+        | Disetujui: ${approved}
+        | Dibayar: ${paid}
+        | Ditolak: ${rejected}
+      </div>
+    ` + withdrawals.map(item => `
+      <div class="item">
+        <strong>${money(item.amount)}</strong>
+
+        <div class="small">
+          ID Pengajuan: ${escapeHTML(item.id)}
+        </div>
+
+        <div class="small">
+          ID User: ${escapeHTML(item.user_id)}
+        </div>
+
+        <div class="small">
+          Metode: ${escapeHTML(withdrawalMethodLabel(item.method))}
+        </div>
+
+        <div class="small">
+          Nama penerima: ${escapeHTML(item.account_name)}
+        </div>
+
+        <div class="small">
+          Nomor tujuan: ${escapeHTML(item.account_number)}
+        </div>
+
+        <div class="small">
+          Tanggal: ${new Date(item.created_at).toLocaleString("id-ID")}
+        </div>
+
+        <div class="status">
+          ${escapeHTML(withdrawalStatusLabel(item.status))}
+        </div>
+
+        ${item.status === "pending" ? `
+          <button onclick="processWithdrawal('${item.id}','approve')">
+            Setujui Penarikan
+          </button>
+          <button class="danger" onclick="processWithdrawal('${item.id}','reject')">
+            Tolak dan Kembalikan Saldo
+          </button>
+        ` : ""}
+
+        ${item.status === "approved" ? `
+          <button onclick="processWithdrawal('${item.id}','paid')">
+            Tandai Sudah Dibayar
+          </button>
+          <button class="danger" onclick="processWithdrawal('${item.id}','reject')">
+            Tolak dan Kembalikan Saldo
+          </button>
+        ` : ""}
+
+        ${item.processed_at ? `
+          <div class="small">
+            Waktu diproses: ${new Date(item.processed_at).toLocaleString("id-ID")}
+          </div>
+        ` : ""}
+      </div>
+    `).join("");
+
+  } catch (error) {
+    container.textContent =
+      "Gagal memuat penarikan: " + error.message;
+  }
 }
 
+
+// ADMIN MEMPROSES PENARIKAN MELALUI RPC
+async function processWithdrawal(id, action) {
+  if (!db || !currentUser) return;
+
+  const messages = {
+    approve: "menyetujui pengajuan penarikan ini?",
+    paid: "menandai penarikan ini sudah dibayar?",
+    reject: "menolak pengajuan ini dan mengembalikan saldo user?"
+  };
+
+  if (!confirm("Yakin ingin " + messages[action])) {
+    return;
+  }
+
+  try {
+    const { data, error } = await db.rpc("process_withdrawal", {
+      p_withdrawal_id: id,
+      p_action: action
+    });
+
+    if (error) throw error;
+
+    message(data || "Penarikan berhasil diproses.");
+
+    await loadAdminWithdrawals();
+
+  } catch (error) {
+    message("Gagal memproses penarikan: " + error.message);
+  }
+}
+
+
+// LOGOUT
 async function logout() {
   if (!db) return;
 
@@ -694,6 +1101,8 @@ async function logout() {
   }
 
   currentUser = null;
+  withdrawalRequestKey = null;
+  withdrawalRequestFingerprint = null;
 
   el("dashboard").classList.add("hidden");
   el("admin").classList.add("hidden");
@@ -702,6 +1111,42 @@ async function logout() {
   clearMessage();
 }
 
+
+// FUNGSI GLOBAL UNTUK TOMBOL HTML
+window.showAuth = showAuth;
+window.backHome = backHome;
+window.logout = logout;
+window.loadAdminSubmissions = loadAdminSubmissions;
+window.loadAdminWithdrawals = loadAdminWithdrawals;
+window.updateSubmission = updateSubmission;
+window.saveAffiliateLink = saveAffiliateLink;
+window.processWithdrawal = processWithdrawal;
+
+
+// SERVICE WORKER
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(console.warn);
+  });
+}
+
+
+// MEMUAT SUPABASE JS
+const supabaseScript = document.createElement("script");
+
+supabaseScript.src =
+  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+
+supabaseScript.onload = startApp;
+
+supabaseScript.onerror = () => {
+  message("Gagal memuat Supabase. Periksa koneksi internet.");
+};
+
+document.head.appendChild(supabaseScript);
+
+
+// MEMULAI APLIKASI
 async function startApp() {
   if (!initSupabase()) return;
 
@@ -716,30 +1161,7 @@ async function startApp() {
     await loadDashboard(data.session.user);
   }
 }
-
-window.showAuth = showAuth;
-window.backHome = backHome;
-window.logout = logout;
-window.loadAdminSubmissions = loadAdminSubmissions;
-window.updateSubmission = updateSubmission;
-window.saveAffiliateLink = saveAffiliateLink;
-
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(console.warn);
-  });
-}
-
-const supabaseScript = document.createElement("script");
-supabaseScript.src =
-  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
-
-supabaseScript.onload = startApp;
-supabaseScript.onerror = () => {
-  message("Gagal memuat Supabase. Periksa koneksi internet.");
-};
-
-document.head.appendChild(supabaseScript);
 </script>
+
 </body>
 </html>
