@@ -137,6 +137,22 @@ footer{padding-bottom:20px}
 @media(min-width:700px){main{padding-top:22px}.welcome-shell{min-height:calc(100vh - 150px)}.feature-button{min-height:88px}}
 @media(max-width:390px){.feature-menu{gap:8px}.feature-button{padding:11px 9px;gap:8px}.feature-button small{font-size:9px}.nav-item{min-width:52px;padding:7px 6px}}
 
+
+/* Signed-in welcome card: match the public green welcome hero */
+#walletCard{background:linear-gradient(145deg,#0e7650,#1aa873);border:0;color:#fff;position:relative;overflow:hidden;padding:24px 22px;box-shadow:0 14px 34px rgba(14,118,80,.18)}
+#walletCard:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:#ffffff12;right:-86px;top:-100px;pointer-events:none}
+#walletCard>*{position:relative;z-index:1}
+#walletCard #greeting{color:#fff;font-size:21px;font-weight:800;letter-spacing:-.45px;margin-bottom:18px}
+#walletCard .small{color:#e0f5e9}
+#walletCard .money{font-size:38px;color:#fff}
+#walletCard button.secondary{background:#ffffff20;color:#fff;border:1px solid #ffffff38}
+#walletCard button.secondary:hover{background:#ffffff30}
+#programCard .cashback-rate{display:flex;flex-direction:column;align-items:flex-start;gap:3px;background:#e9f8f0;border:1px solid #d7efdf;border-radius:17px;padding:16px 18px;margin:14px 0}
+#programCard .cashback-rate span{font-size:10px;letter-spacing:1px;font-weight:800;color:#397456}
+#programCard .cashback-rate strong{font-size:34px;line-height:1.1;letter-spacing:-1px;color:#0d8054}
+#programCard .cashback-rate small{font-size:12px;color:#527260}
+#programCard .cashback-footnote{font-size:11px;line-height:1.5;color:#718078;margin:0}
+
 </style>
 </head>
 <body>
@@ -204,9 +220,14 @@ footer{padding-bottom:20px}
     <button class="secondary" onclick="logout()">Keluar akun</button>
   </div>
   <div class="card" id="programCard">
-    <h2>Program Cashback BalikYuk</h2>
-    <p>Cashback dihitung dari komisi affiliate yang berhasil diterima dan divalidasi. Sebanyak 30% dari komisi menjadi hak buyer, sedangkan 70% menjadi pendapatan BalikYuk.</p>
-    <div class="notice">Contoh: jika komisi affiliate yang diterima Rp10.000, cashback buyer Rp3.000 dan pendapatan BalikYuk Rp7.000. Jika komisi Rp0, cashback juga Rp0.</div>
+    <h2>Cashback BalikYuk</h2>
+    <p>Belanja lewat BalikYuk dan nikmati cashback untuk transaksi yang memenuhi syarat.</p>
+    <div class="cashback-rate">
+      <span>ESTIMASI CASHBACK</span>
+      <strong>1,5%–3%</strong>
+      <small>dari harga produk*</small>
+    </div>
+    <p class="cashback-footnote">*Estimasi ilustrasi. Persentase dan nominal akhir dapat berbeda mengikuti produk, promo, serta transaksi yang berhasil diverifikasi.</p>
   </div>
   </section>
   <section class="app-page hidden" id="page-products">
