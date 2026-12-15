@@ -3,7 +3,7 @@
   "short_name": "BalikYuk",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#101827",
-  "theme_color": "#101827",
-  "description": "Belanja nyaman, cashback kembali"
+  "background_color": "#f5faf7",
+  "theme_color": "#159b67",
+  "description": "Belanja lewat BalikYuk dan dapatkan cashback dari komisi affiliate yang tervalidasi."
 }
