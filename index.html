@@ -46,7 +46,7 @@ footer{padding:15px 0}
 
 <section id="welcome" class="card">
   <h1>Belanja, Cashback Kembali!</h1>
-  <p>Dapatkan cashback 70% dari komisi affiliate yang sudah tervalidasi.</p>
+  <p>Dapatkan cashback 30% dari komisi affiliate yang berhasil kami terima dan validasi. Cashback dihitung dari komisi, bukan dari harga produk.</p>
   <button onclick="showAuth('login')">Masuk</button>
   <button class="secondary" onclick="showAuth('signup')">Daftar akun</button>
 </section>
@@ -84,8 +84,8 @@ footer{padding:15px 0}
 
   <div class="card">
     <h2>Program Cashback</h2>
-    <p>70% dari komisi affiliate tervalidasi menjadi hak buyer.</p>
-    <p>Contoh: komisi Rp10.000 menghasilkan cashback Rp7.000.</p>
+    <p>30% dari komisi affiliate tervalidasi menjadi hak buyer. 70% menjadi pendapatan BalikYuk.</p>
+    <p>Contoh: komisi Rp10.000 menghasilkan cashback Rp3.000 untuk buyer dan Rp7.000 untuk BalikYuk.</p>
   </div>
 
   <div class="card">
@@ -205,7 +205,7 @@ Jika pengajuan ditolak, saldo akan dikembalikan.
     </form>
 
     <div class="notice">
-      Pembagian: 70% untuk cashback buyer dan 30% untuk pendapatan platform.
+      Pembagian: 30% untuk cashback buyer dan 70% untuk pendapatan platform (BalikYuk).
       Perhitungan dilakukan server saat komisi divalidasi.
     </div>
 
@@ -1143,7 +1143,7 @@ async function reviewAffiliateCommission(id, action) {
   if (!db || !currentUser) return;
   if (!["validate", "reject"].includes(action)) return message("Aksi review tidak valid.");
   const promptText = action === "validate"
-    ? "Validasi komisi ini? Cashback 70% akan dikreditkan ke saldo buyer dan 30% dicatat sebagai pendapatan platform."
+    ? "Validasi komisi ini? Cashback 30% akan dikreditkan ke saldo buyer dan 70% dicatat sebagai pendapatan platform (BalikYuk)."
     : "Tolak komisi ini? Tidak ada cashback yang diberikan.";
   if (!confirm(promptText)) return;
   try {
