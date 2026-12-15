@@ -625,7 +625,7 @@ async function loadProducts() {
   try {
     const { data, error } = await db
       .from("product_submissions")
-      .select("id,product_url,affiliate_url,status,admin_note,created_at,archived_at")
+      .select("id,product_url,affiliate_url,status,admin_note,created_at,archived_at,hidden_at")
       .eq("user_id", currentUser.id)
       .order("created_at", { ascending: false });
 
@@ -633,7 +633,7 @@ async function loadProducts() {
 
     const allItems = data || [];
     const items = allItems.filter(item =>
-      productView === "archived" ? Boolean(item.archived_at) : !item.archived_at
+      !item.hidden_at && (productView === "archived" ? Boolean(item.archived_at) : !item.archived_at)
     );
 
     const activeTab = el("productActiveTab");
@@ -663,10 +663,10 @@ async function loadProducts() {
         validateAffiliateUrl(item.affiliate_url);
 
       const actionButton = item.archived_at
-        ? `<button class="secondary product-action" onclick="archiveProduct('${item.id}', false)">Kembalikan ke daftar aktif</button>`
-        : item.status === "pending"
-          ? `<button class="danger product-action" onclick="deletePendingProduct('${item.id}')">Hapus pengajuan</button>`
-          : `<button class="secondary product-action" onclick="archiveProduct('${item.id}', true)">Arsipkan</button>`;
+        ? `<button class="secondary product-action" onclick="archiveProduct('${item.id}', false)">Kembalikan ke daftar aktif</button>
+           <button class="danger product-action" onclick="hideProduct('${item.id}')">Hapus dari daftar</button>`
+        : `<button class="secondary product-action" onclick="archiveProduct('${item.id}', true)">Arsipkan</button>
+           <button class="danger product-action" onclick="hideProduct('${item.id}')">Hapus dari daftar</button>`;
 
       let statusNotice = "";
       if (item.status === "pending") {
@@ -729,27 +729,27 @@ async function archiveProduct(id, shouldArchive) {
 }
 window.archiveProduct = archiveProduct;
 
-// HAPUS HANYA PENGAJUAN YANG MASIH MENUNGGU
-async function deletePendingProduct(id) {
+// SEMBUNYIKAN PRODUK DARI TAMPILAN BUYER TANPA MENGHAPUS CATATAN ADMIN
+async function hideProduct(id) {
   if (!db || !currentUser) return;
-  if (!confirm("Hapus pengajuan yang masih menunggu ini? Tindakan ini tidak bisa dibatalkan.")) return;
+  if (!confirm("Hapus produk ini dari daftar kamu? Catatan tetap tersimpan untuk admin dan pemeriksaan cashback.")) return;
 
   try {
     const { error } = await db
       .from("product_submissions")
-      .delete()
+      .update({ hidden_at: new Date().toISOString() })
       .eq("id", id)
       .eq("user_id", currentUser.id)
-      .eq("status", "pending");
+      .is("hidden_at", null);
 
     if (error) throw error;
-    message("Pengajuan yang masih menunggu berhasil dihapus.");
+    message("Produk dihapus dari tampilan daftar kamu.");
     await loadProducts();
   } catch (error) {
-    message("Gagal menghapus pengajuan: " + error.message);
+    message("Gagal menghapus dari daftar: " + error.message);
   }
 }
-window.deletePendingProduct = deletePendingProduct;
+window.hideProduct = hideProduct;
 
 
 // MEMUAT DASHBOARD USER
