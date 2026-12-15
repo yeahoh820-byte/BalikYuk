@@ -153,6 +153,18 @@ footer{padding-bottom:20px}
 #programCard .cashback-rate small{font-size:12px;color:#527260}
 #programCard .cashback-footnote{font-size:11px;line-height:1.5;color:#718078;margin:0}
 
+
+/* Product list filters and safe archive actions */
+.product-filters{display:flex;gap:8px;padding:4px;background:#f1f7f3;border-radius:14px;margin:14px 0 10px}
+.product-filter{flex:1;background:transparent;color:#62756a;box-shadow:none;padding:10px 12px;border-radius:10px;font-size:13px}
+.product-filter:hover{background:#e5f3e9;color:#245b40;transform:none;box-shadow:none}
+.product-filter.active{background:#fff;color:#0d8054;box-shadow:0 2px 8px rgba(20,65,45,.08)}
+.product-action{display:block;width:100%;margin-top:10px;padding:11px 14px;font-size:12px}
+.product-entry .buy-button{margin:12px 0}
+.product-entry .product-admin-note{margin:10px 0 0;padding:10px 12px;background:#f7faf8;border-radius:10px;font-size:12px}
+.product-entry .archive-label{margin-top:10px;color:#75857b}
+.rejected-notice{background:#fff4f3;border-color:#f3d9d6;color:#8b4843}
+
 </style>
 </head>
 <body>
@@ -237,7 +249,14 @@ footer{padding-bottom:20px}
     <form id="productForm"><label>Link produk Shopee</label><input id="productUrl" type="url" placeholder="https://shopee.co.id/..." required><button id="productBtn" type="submit">Kirim pengajuan produk</button></form>
     <div class="notice">Pengajuan belum menjamin cashback. Cashback hanya diberikan jika komisi affiliate berhasil diverifikasi.</div>
   </div>
-  <div class="card" id="myProductsCard"><h2>Produk yang kamu ajukan</h2><div id="productList">Memuat pengajuan...</div></div>
+  <div class="card" id="myProductsCard">
+    <h2>Produk yang kamu ajukan</h2>
+    <div class="product-filters" role="group" aria-label="Filter produk">
+      <button type="button" id="productActiveTab" class="product-filter active" onclick="setProductView('active')">Aktif</button>
+      <button type="button" id="productArchivedTab" class="product-filter" onclick="setProductView('archived')">Arsip</button>
+    </div>
+    <div id="productList">Memuat pengajuan...</div>
+  </div>
   </section>
   <section class="app-page hidden" id="page-history">
   <div class="card" id="cashbackCard"><h2>Riwayat cashback</h2><div id="commissions">Memuat...</div></div>
@@ -586,6 +605,17 @@ el("productForm").addEventListener("submit", async event => {
 });
 
 
+// FILTER PRODUK AKTIF / ARSIP
+let productView = "active";
+
+function setProductView(view) {
+  productView = view === "archived" ? "archived" : "active";
+  el("productActiveTab").classList.toggle("active", productView === "active");
+  el("productArchivedTab").classList.toggle("active", productView === "archived");
+  loadProducts();
+}
+window.setProductView = setProductView;
+
 // MEMUAT PRODUK MILIK BUYER
 async function loadProducts() {
   if (!db || !currentUser) return;
@@ -595,14 +625,28 @@ async function loadProducts() {
   try {
     const { data, error } = await db
       .from("product_submissions")
-      .select("id,product_url,affiliate_url,status,admin_note,created_at")
+      .select("id,product_url,affiliate_url,status,admin_note,created_at,archived_at")
       .eq("user_id", currentUser.id)
       .order("created_at", { ascending: false });
 
     if (error) throw error;
 
-    if (!data || data.length === 0) {
-      el("productList").textContent = "Belum ada produk yang diajukan.";
+    const allItems = data || [];
+    const items = allItems.filter(item =>
+      productView === "archived" ? Boolean(item.archived_at) : !item.archived_at
+    );
+
+    const activeTab = el("productActiveTab");
+    const archivedTab = el("productArchivedTab");
+    if (activeTab && archivedTab) {
+      activeTab.classList.toggle("active", productView === "active");
+      archivedTab.classList.toggle("active", productView === "archived");
+    }
+
+    if (!items.length) {
+      el("productList").textContent = productView === "archived"
+        ? "Arsip masih kosong."
+        : "Belum ada produk aktif. Ajukan link produk Shopee pilihanmu.";
       return;
     }
 
@@ -612,41 +656,44 @@ async function loadProducts() {
       rejected: "Ditolak"
     };
 
-    el("productList").innerHTML = data.map(item => {
+    el("productList").innerHTML = items.map(item => {
       const hasAffiliateLink =
-        item.affiliate_url && validateAffiliateUrl(item.affiliate_url);
+        item.status === "approved" &&
+        item.affiliate_url &&
+        validateAffiliateUrl(item.affiliate_url);
+
+      const actionButton = item.archived_at
+        ? `<button class="secondary product-action" onclick="archiveProduct('${item.id}', false)">Kembalikan ke daftar aktif</button>`
+        : item.status === "pending"
+          ? `<button class="danger product-action" onclick="deletePendingProduct('${item.id}')">Hapus pengajuan</button>`
+          : `<button class="secondary product-action" onclick="archiveProduct('${item.id}', true)">Arsipkan</button>`;
+
+      let statusNotice = "";
+      if (item.status === "pending") {
+        statusNotice = '<div class="notice">Pengajuan sedang diperiksa admin. Link belanja belum tersedia.</div>';
+      } else if (item.status === "rejected") {
+        statusNotice = '<div class="notice rejected-notice">Pengajuan ini ditolak dan tidak dapat digunakan untuk belanja cashback.</div>';
+      } else if (item.status === "approved" && !hasAffiliateLink) {
+        statusNotice = '<div class="notice">Produk disetujui. Link belanja sedang disiapkan admin.</div>';
+      }
 
       return `
-        <div class="item">
+        <div class="item product-entry">
           <a href="${escapeHTML(item.product_url)}"
              target="_blank" rel="noopener noreferrer">
             Lihat Produk Asli ↗
           </a>
-
-          <div class="small">
-            ${new Date(item.created_at).toLocaleString("id-ID")}
-          </div>
-
-          <div class="status">
-            ${statusLabels[item.status] || "Dalam Pemeriksaan"}
-          </div>
-
+          <div class="small">${new Date(item.created_at).toLocaleString("id-ID")}</div>
+          <div class="status">${statusLabels[item.status] || "Dalam Pemeriksaan"}</div>
           ${hasAffiliateLink ? `
-            <a class="buy-button"
-               href="${escapeHTML(item.affiliate_url)}"
-               target="_blank"
-               rel="noopener noreferrer">
+            <a class="buy-button" href="${escapeHTML(item.affiliate_url)}"
+               target="_blank" rel="noopener noreferrer">
               BELANJA SEKARANG ↗
             </a>
-          ` : `
-            <div class="notice">
-              Link belanja sedang disiapkan admin.
-            </div>
-          `}
-
-          ${item.admin_note
-            ? `<p>${escapeHTML(item.admin_note)}</p>`
-            : ""}
+          ` : statusNotice}
+          ${item.admin_note ? `<p class="product-admin-note">${escapeHTML(item.admin_note)}</p>` : ""}
+          ${item.archived_at ? '<div class="small archive-label">Tersimpan di arsip</div>' : ""}
+          ${actionButton}
         </div>
       `;
     }).join("");
@@ -656,6 +703,53 @@ async function loadProducts() {
       "Gagal memuat pengajuan: " + error.message;
   }
 }
+
+// ARSIPKAN / KEMBALIKAN PRODUK TANPA MENGHAPUS RIWAYAT
+async function archiveProduct(id, shouldArchive) {
+  if (!db || !currentUser) return;
+  const promptText = shouldArchive
+    ? "Arsipkan produk ini? Data pengajuan tetap tersimpan dan bisa dikembalikan kapan saja."
+    : "Kembalikan produk ini ke daftar aktif?";
+  if (!confirm(promptText)) return;
+
+  try {
+    const { error } = await db
+      .from("product_submissions")
+      .update({ archived_at: shouldArchive ? new Date().toISOString() : null })
+      .eq("id", id)
+      .eq("user_id", currentUser.id)
+      .in("status", ["approved", "rejected"]);
+
+    if (error) throw error;
+    message(shouldArchive ? "Produk dipindahkan ke arsip." : "Produk dikembalikan ke daftar aktif.");
+    await loadProducts();
+  } catch (error) {
+    message("Gagal memperbarui arsip: " + error.message);
+  }
+}
+window.archiveProduct = archiveProduct;
+
+// HAPUS HANYA PENGAJUAN YANG MASIH MENUNGGU
+async function deletePendingProduct(id) {
+  if (!db || !currentUser) return;
+  if (!confirm("Hapus pengajuan yang masih menunggu ini? Tindakan ini tidak bisa dibatalkan.")) return;
+
+  try {
+    const { error } = await db
+      .from("product_submissions")
+      .delete()
+      .eq("id", id)
+      .eq("user_id", currentUser.id)
+      .eq("status", "pending");
+
+    if (error) throw error;
+    message("Pengajuan yang masih menunggu berhasil dihapus.");
+    await loadProducts();
+  } catch (error) {
+    message("Gagal menghapus pengajuan: " + error.message);
+  }
+}
+window.deletePendingProduct = deletePendingProduct;
 
 
 // MEMUAT DASHBOARD USER
