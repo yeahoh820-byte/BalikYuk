@@ -46,7 +46,7 @@ footer{padding:15px 0}
 
 <section id="welcome" class="card">
   <h1>Belanja, Cashback Kembali!</h1>
-  <p>Dapatkan cashback 20% dari komisi affiliate yang sudah tervalidasi.</p>
+  <p>Dapatkan cashback 70% dari komisi affiliate yang sudah tervalidasi.</p>
   <button onclick="showAuth('login')">Masuk</button>
   <button class="secondary" onclick="showAuth('signup')">Daftar akun</button>
 </section>
@@ -84,8 +84,8 @@ footer{padding:15px 0}
 
   <div class="card">
     <h2>Program Cashback</h2>
-    <p>20% dari komisi affiliate yang sudah tervalidasi menjadi hak buyer.</p>
-    <p>Contoh: komisi Rp10.000 menghasilkan cashback Rp2.000.</p>
+    <p>70% dari komisi affiliate tervalidasi menjadi hak buyer.</p>
+    <p>Contoh: komisi Rp10.000 menghasilkan cashback Rp7.000.</p>
   </div>
 
   <div class="card">
@@ -180,6 +180,38 @@ Jika pengajuan ditolak, saldo akan dikembalikan.
     <p>Kelola pengajuan produk dan penarikan saldo buyer BalikYuk.</p>
 
     <div id="adminStats"></div>
+
+    
+    <hr style="border-color:#354761;margin:25px 0">
+
+    <h3>Input Komisi Affiliate</h3>
+    <p>Masukkan komisi dari laporan affiliate yang sudah diverifikasi. Cashback belum diberikan sampai admin melakukan validasi.</p>
+    <form id="commissionForm">
+      <label>Buyer</label>
+      <select id="commissionUser" required>
+        <option value="">Memuat daftar buyer...</option>
+      </select>
+      <label>Nomor pesanan (opsional)</label>
+      <input id="commissionOrder" type="text" maxlength="180" placeholder="Nomor order dari laporan">
+      <label>Kunci item sumber (wajib unik)</label>
+      <input id="commissionSourceKey" type="text" maxlength="220" placeholder="Contoh: shopee-20261215-order123-item1" required>
+      <label>Nominal komisi (Rupiah)</label>
+      <input id="commissionAmount" type="number" min="10" step="1" placeholder="Contoh: 10000" required>
+      <label>ID komisi eksternal (opsional)</label>
+      <input id="commissionExternalId" type="text" maxlength="180" placeholder="ID dari jaringan affiliate jika tersedia">
+      <label>Referensi laporan (opsional)</label>
+      <input id="commissionReportRef" type="text" maxlength="220" placeholder="Nama file / batch laporan">
+      <button id="commissionBtn" type="submit">Simpan Komisi Pending</button>
+    </form>
+
+    <div class="notice">
+      Pembagian: 70% untuk cashback buyer dan 30% untuk pendapatan platform.
+      Perhitungan dilakukan server saat komisi divalidasi.
+    </div>
+
+    <h3>Review Komisi Affiliate</h3>
+    <button class="secondary" onclick="loadAdminCommissions()">Muat Ulang Komisi</button>
+    <div id="adminCommissions">Memuat komisi...</div>
 
     <h3>Daftar Pengajuan Produk</h3>
     <button class="secondary" onclick="loadAdminSubmissions()">Muat Ulang Produk</button>
@@ -596,8 +628,10 @@ async function loadDashboard(user) {
 
     if (profileResult.data?.role === "admin") {
       el("admin").classList.remove("hidden");
+      await loadAdminUsers();
       await loadAdminSubmissions();
       await loadAdminWithdrawals();
+      await loadAdminCommissions();
     } else {
       el("admin").classList.add("hidden");
     }
@@ -986,6 +1020,149 @@ async function updateSubmission(id, status) {
 }
 
 
+
+// ADMIN MEMUAT DAFTAR BUYER UNTUK INPUT KOMISI
+async function loadAdminUsers() {
+  if (!db || !currentUser) return;
+  const select = el("commissionUser");
+  if (!select) return;
+  select.innerHTML = '<option value="">Memuat buyer...</option>';
+  try {
+    const { data, error } = await db
+      .from("profiles")
+      .select("id,full_name")
+      .order("created_at", { ascending: false });
+    if (error) throw error;
+    const users = (data || []).filter(user => user.id !== currentUser.id || true);
+    if (!users.length) {
+      select.innerHTML = '<option value="">Belum ada buyer</option>';
+      return;
+    }
+    select.innerHTML = '<option value="">Pilih buyer</option>' + users.map(user =>
+      '<option value="' + escapeHTML(user.id) + '">' +
+      escapeHTML(user.full_name || ("Buyer " + user.id.slice(0, 8))) +
+      ' · ' + escapeHTML(user.id.slice(0, 8)) + '</option>'
+    ).join("");
+  } catch (error) {
+    select.innerHTML = '<option value="">Gagal memuat buyer</option>';
+    message("Gagal memuat daftar buyer: " + error.message);
+  }
+}
+
+// ADMIN INPUT KOMISI DARI LAPORAN AFFILIATE
+el("commissionForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearMessage();
+  if (!db || !currentUser) return message("Silakan login sebagai admin.");
+  const userId = el("commissionUser").value;
+  const sourceKey = el("commissionSourceKey").value.trim();
+  const amount = Number(el("commissionAmount").value);
+  if (!userId) return message("Pilih buyer terlebih dahulu.");
+  if (!sourceKey || sourceKey.length > 220) return message("Kunci item sumber wajib diisi (maksimal 220 karakter).");
+  if (!Number.isSafeInteger(amount) || amount < 10) return message("Komisi minimal Rp10 dan harus bilangan bulat.");
+  const button = el("commissionBtn");
+  button.disabled = true;
+  button.textContent = "Menyimpan...";
+  try {
+    const { data, error } = await db.rpc("admin_create_affiliate_commission", {
+      p_user_id: userId,
+      p_order_reference: el("commissionOrder").value.trim() || null,
+      p_source_item_key: sourceKey,
+      p_commission_amount: amount,
+      p_product_id: null,
+      p_provider_code: "shopee_direct",
+      p_external_commission_id: el("commissionExternalId").value.trim() || null,
+      p_source_report_reference: el("commissionReportRef").value.trim() || null
+    });
+    if (error) throw error;
+    if (!data || !data.success) throw new Error(data?.error || "Komisi gagal disimpan.");
+    el("commissionForm").reset();
+    message("Komisi berhasil dicatat dengan status pending. Belum ada cashback yang dikreditkan.");
+    await loadAdminCommissions();
+  } catch (error) {
+    message("Gagal menyimpan komisi: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Simpan Komisi Pending";
+  }
+});
+
+// ADMIN REVIEW KOMISI; KREDIT WALLET DILAKUKAN ATOMIK OLEH RPC
+async function loadAdminCommissions() {
+  if (!db || !currentUser) return;
+  const container = el("adminCommissions");
+  if (!container) return;
+  container.textContent = "Memuat komisi...";
+  try {
+    const { data, error } = await db
+      .from("affiliate_commissions")
+      .select("id,user_id,provider_code,order_reference,source_item_key,external_commission_id,source_report_reference,commission_amount,cashback_amount,status,created_at")
+      .order("created_at", { ascending: false })
+      .limit(50);
+    if (error) throw error;
+    const rows = data || [];
+    if (!rows.length) {
+      container.textContent = "Belum ada komisi affiliate yang dicatat.";
+      return;
+    }
+    const ids = rows.map(row => row.id);
+    const userIds = [...new Set(rows.map(row => row.user_id))];
+    const [revenueResult, profilesResult] = await Promise.all([
+      db.from("platform_revenue").select("commission_id,amount").in("commission_id", ids),
+      db.from("profiles").select("id,full_name").in("id", userIds)
+    ]);
+    if (revenueResult.error) throw revenueResult.error;
+    if (profilesResult.error) throw profilesResult.error;
+    const revenues = new Map((revenueResult.data || []).map(row => [row.commission_id, row.amount]));
+    const names = new Map((profilesResult.data || []).map(row => [row.id, row.full_name || row.id.slice(0, 8)]));
+    container.innerHTML = rows.map(item => {
+      const pending = item.status === "pending";
+      return '<div class="item">' +
+        '<strong>' + money(item.commission_amount) + '</strong>' +
+        '<div class="small">Buyer: ' + escapeHTML(names.get(item.user_id) || item.user_id) + '</div>' +
+        '<div class="small">Provider: ' + escapeHTML(item.provider_code) + ' · Status: ' + escapeHTML(item.status) + '</div>' +
+        '<div class="small">Order: ' + escapeHTML(item.order_reference || "-") + '</div>' +
+        '<div class="small">Source key: ' + escapeHTML(item.source_item_key) + '</div>' +
+        '<div class="small">External ID: ' + escapeHTML(item.external_commission_id || "-") + '</div>' +
+        '<div class="small">Laporan: ' + escapeHTML(item.source_report_reference || "-") + '</div>' +
+        '<div class="small">Tanggal: ' + new Date(item.created_at).toLocaleString("id-ID") + '</div>' +
+        '<div class="notice">Cashback buyer: ' + money(item.cashback_amount) +
+        '<br>Pendapatan platform: ' + money(revenues.get(item.id) || 0) + '</div>' +
+        (pending ?
+          '<button onclick="reviewAffiliateCommission(\'' + item.id + '\',\'validate\')">Validasi & Kredit Cashback</button>' +
+          '<button class="danger" onclick="reviewAffiliateCommission(\'' + item.id + '\',\'reject\')">Tolak Komisi</button>'
+          : '') +
+        '</div>';
+    }).join("");
+  } catch (error) {
+    container.textContent = "Gagal memuat komisi: " + error.message;
+  }
+}
+
+async function reviewAffiliateCommission(id, action) {
+  if (!db || !currentUser) return;
+  if (!["validate", "reject"].includes(action)) return message("Aksi review tidak valid.");
+  const promptText = action === "validate"
+    ? "Validasi komisi ini? Cashback 70% akan dikreditkan ke saldo buyer dan 30% dicatat sebagai pendapatan platform."
+    : "Tolak komisi ini? Tidak ada cashback yang diberikan.";
+  if (!confirm(promptText)) return;
+  try {
+    const { data, error } = await db.rpc("admin_review_affiliate_commission", {
+      p_commission_id: id,
+      p_action: action
+    });
+    if (error) throw error;
+    if (!data || !data.success) throw new Error(data?.error || "Review komisi gagal.");
+    message(action === "validate"
+      ? "Komisi tervalidasi. Cashback " + money(data.cashback_amount) + " berhasil dikreditkan."
+      : "Komisi ditolak. Tidak ada cashback yang dikreditkan.");
+    await loadAdminCommissions();
+  } catch (error) {
+    message("Gagal mereview komisi: " + error.message);
+  }
+}
+
+
 // ADMIN MEMUAT DAFTAR PENARIKAN
 async function loadAdminWithdrawals() {
   if (!db || !currentUser) return;
@@ -1150,6 +1327,8 @@ window.loadAdminWithdrawals = loadAdminWithdrawals;
 window.updateSubmission = updateSubmission;
 window.saveAffiliateLink = saveAffiliateLink;
 window.processWithdrawal = processWithdrawal;
+window.loadAdminCommissions = loadAdminCommissions;
+window.reviewAffiliateCommission = reviewAffiliateCommission;
 
 
 // SERVICE WORKER
