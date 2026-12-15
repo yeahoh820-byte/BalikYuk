@@ -89,6 +89,54 @@ footer{padding:28px 4px;color:#87958d}
 @media(min-width:850px){#dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}#dashboard>.card:first-child,#dashboard>.dashboard-nav,#dashboard>#admin{grid-column:1/-1}#dashboard>.card{align-self:start}}
 @media(max-width:700px){main{padding:14px 14px 90px}header{padding-bottom:16px}.card{padding:19px;border-radius:19px}.landing-grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.hero{border-radius:24px}.hero p{font-size:15px}.section-head{margin-top:28px}}
 @media(max-width:390px){.steps{grid-template-columns:1fr}.logo{font-size:25px}}
+
+/* Compact app navigation refresh */
+html,body{min-height:100%;overscroll-behavior-y:contain}
+main{max-width:720px;padding:14px 16px 100px}
+header{padding:5px 2px 14px}
+.welcome-shell{min-height:calc(100dvh - 105px);display:flex;flex-direction:column;gap:18px}
+.welcome-hero{background:linear-gradient(145deg,#0e7650,#1aa873);border-radius:26px;padding:24px 22px;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.welcome-hero:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:#ffffff12;right:-80px;top:-90px}
+.welcome-hero>*{position:relative;z-index:1}
+.welcome-hero .pill{background:#ffffff20;color:#e8fff2;margin-bottom:14px}
+.welcome-hero h1{font-size:clamp(30px,8vw,42px);line-height:1.04;letter-spacing:-1.5px;margin-bottom:10px;color:#fff}
+.welcome-hero p{color:#e0f5e9;font-size:14px;line-height:1.55;margin:0;max-width:470px}
+.welcome-hero .hero-actions{margin-top:18px;gap:9px}
+.welcome-hero .hero-actions button{min-width:0;padding:12px 16px}
+.welcome-hero .hero-actions .secondary{background:#ffffff20;color:#fff;border:1px solid #ffffff38}
+.welcome-footnote{font-size:11px;color:#d9f5e5;margin-top:14px}
+.feature-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.feature-heading strong{font-size:15px}
+.feature-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.feature-button{display:flex;align-items:center;gap:11px;text-align:left;padding:14px 12px;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none;border-radius:17px;min-height:78px}
+.feature-button:hover{background:#fafffc;border-color:#c9e8d5;color:var(--ink)}
+.feature-button>span:nth-child(2){display:flex;flex-direction:column;gap:4px;flex:1}
+.feature-button strong{font-size:13px}
+.feature-button small{font-size:10px;color:var(--muted);font-weight:500}
+.feature-button>b{color:var(--green);font-size:20px}
+.feature-symbol{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--mint);color:var(--green);font-size:20px;flex:none}
+.guest-feature{margin-top:12px}
+.text-back{margin-bottom:18px}
+#dashboard{padding-bottom:80px}
+#dashboard>.app-topline{display:flex;align-items:center;justify-content:space-between;padding:7px 2px 12px}
+#pageHeading{font-size:20px;letter-spacing:-.5px}
+.compact-logout{padding:9px 12px;font-size:12px}
+.dashboard-nav{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:30;display:flex;justify-content:space-around;gap:2px;padding:8px max(8px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(18px);box-shadow:0 -8px 24px rgba(15,50,34,.07);overflow-x:auto}
+.nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:58px;padding:7px 9px;background:transparent;color:#74837a;box-shadow:none;border-radius:12px;font-size:10px}
+.nav-item span{font-size:19px;line-height:1}
+.nav-item.active{background:var(--mint);color:var(--green2);box-shadow:none}
+.nav-item:hover{transform:none;background:var(--mint);color:var(--green2)}
+.app-page{animation:fadeUp .2s ease}
+.app-page.hidden{display:none!important}
+#page-home .card:first-child{margin-top:4px}
+#page-home #programCard{margin-top:12px}
+#page-products .card,#page-history .card,#page-wallet .card{margin-top:8px}
+#page-admin #admin{margin-top:8px}
+#message{bottom:76px}
+footer{padding-bottom:20px}
+@media(min-width:700px){main{padding-top:22px}.welcome-shell{min-height:calc(100vh - 150px)}.feature-button{min-height:88px}}
+@media(max-width:390px){.feature-menu{gap:8px}.feature-button{padding:11px 9px;gap:8px}.feature-button small{font-size:9px}.nav-item{min-width:52px;padding:7px 6px}}
+
 </style>
 </head>
 <body>
@@ -98,33 +146,32 @@ footer{padding:28px 4px;color:#87958d}
   <div class="small"><strong>● CASHBACK BETA</strong></div>
 </header>
 
-<section id="welcome" class="hero">
-  <div class="pill">CARA BARU BELANJA ONLINE</div>
-  <h1>Belanja seperti biasa. Cashback-nya balik ke kamu.</h1>
-  <p>Belanja melalui BalikYuk dan dapatkan uang kembali dari komisi affiliate yang berhasil kami terima dan validasi. Nominal cashback mengikuti transaksi, bukan persentase tetap dari harga produk.</p>
-  <div class="hero-actions">
-    <button onclick="showAuth('signup')">Mulai sekarang <span aria-hidden="true">→</span></button>
-    <button class="secondary" onclick="document.getElementById('howItWorks').scrollIntoView({behavior:'smooth'})">Pelajari cara kerja</button>
-    <button class="secondary" onclick="showAuth('login')">Masuk akun</button>
+<section id="welcome" class="welcome-shell">
+  <div class="welcome-hero">
+    <div class="pill">CASHBACK DARI KOMISI AFFILIATE</div>
+    <h1>Belanja nyaman,<br>cashback kembali.</h1>
+    <p>Belanja lewat BalikYuk. Cashback diberikan dari komisi affiliate yang berhasil diterima dan divalidasi.</p>
+    <div class="hero-actions">
+      <button onclick="showAuth('signup')">Buat akun <span aria-hidden="true">→</span></button>
+      <button class="secondary" onclick="showAuth('login')">Masuk</button>
+    </div>
+    <div class="welcome-footnote">Transparan · Tanpa janji cashback tetap</div>
   </div>
-  <div class="hero-note"><span>✓</span> Transparan · Cashback berdasarkan komisi aktual · Tanpa janji persentase tetap</div>
-</section>
-
-<section class="landing-grid" aria-label="Keunggulan BalikYuk">
-  <article class="info-tile"><div class="tile-icon">↩</div><strong>Belanja, dapat kembali</strong><p>Sebagian komisi affiliate dibagikan kembali kepada buyer sebagai cashback.</p></article>
-  <article class="info-tile"><div class="tile-icon">◷</div><strong>Status yang jelas</strong><p>Pantau transaksi yang masih menunggu hingga cashback tervalidasi.</p></article>
-  <article class="info-tile"><div class="tile-icon">⌁</div><strong>Nominal transparan</strong><p>Cashback dihitung dari komisi yang benar-benar diterima BalikYuk.</p></article>
-</section>
-
-<section id="howItWorks">
-  <div class="section-head"><div><div class="pill">MUDAH DIPAHAMI</div><h2>Gimana cara kerjanya?</h2></div><span class="small">4 langkah sederhana</span></div>
-  <div class="steps">
-    <article class="step"><b>1</b><strong>Pilih produk</strong><p>Temukan produk Shopee yang ingin kamu beli.</p></article>
-    <article class="step"><b>2</b><strong>Belanja lewat link</strong><p>Gunakan link belanja yang disediakan BalikYuk.</p></article>
-    <article class="step"><b>3</b><strong>Tunggu validasi</strong><p>Komisi affiliate perlu terlacak dan dikonfirmasi.</p></article>
-    <article class="step"><b>4</b><strong>Cashback masuk</strong><p>Bagian cashback masuk ke saldo setelah komisi tervalidasi.</p></article>
+  <div class="feature-heading"><strong>Jelajahi BalikYuk</strong><span class="small">Pilih fitur untuk melihat detail</span></div>
+  <div class="feature-menu">
+    <button class="feature-button" onclick="showGuestFeature('products')"><span class="feature-symbol">⌕</span><span><strong>Produk</strong><small>Temukan barang pilihan</small></span><b>›</b></button>
+    <button class="feature-button" onclick="showGuestFeature('cashback')"><span class="feature-symbol">↩</span><span><strong>Cashback</strong><small>Lihat cara saldo bertambah</small></span><b>›</b></button>
+    <button class="feature-button" onclick="showGuestFeature('wallet')"><span class="feature-symbol">▣</span><span><strong>Dompet</strong><small>Saldo dan penarikan</small></span><b>›</b></button>
+    <button class="feature-button" onclick="showGuestFeature('how')"><span class="feature-symbol">ⓘ</span><span><strong>Cara kerja</strong><small>4 langkah sederhana</small></span><b>›</b></button>
   </div>
-  <div class="notice">Catatan: tidak semua produk atau transaksi menghasilkan komisi. Jika komisi affiliate Rp0 atau tidak disetujui, transaksi tersebut tidak menghasilkan cashback.</div>
+</section>
+<section id="guestFeature" class="card hidden guest-feature">
+  <button class="text-back secondary" onclick="backGuestFeature()">← Kembali</button>
+  <div class="pill">FITUR BALIKYUK</div>
+  <h2 id="guestFeatureTitle">Fitur BalikYuk</h2>
+  <p id="guestFeatureText"></p>
+  <div id="guestFeatureDetail" class="notice"></div>
+  <button onclick="showAuth('signup')">Mulai sekarang</button>
 </section>
 
 <section id="auth" class="card hidden">
@@ -139,9 +186,15 @@ footer{padding:28px 4px;color:#87958d}
 </section>
 
 <section id="dashboard" class="hidden">
-  <nav class="dashboard-nav">
-    <a href="#walletCard">Ringkasan</a><a href="#productCard">Ajukan Produk</a><a href="#myProductsCard">Produk Saya</a><a href="#cashbackCard">Cashback</a><a href="#withdrawalCard">Penarikan</a>
+  <div class="app-topline"><div><div class="small">BALIKYUK MEMBER</div><strong id="pageHeading">Ringkasan</strong></div><button class="secondary compact-logout" onclick="logout()">Keluar</button></div>
+  <nav class="dashboard-nav" aria-label="Navigasi utama">
+    <button class="nav-item active" data-page="home" onclick="showDashboardPage('home')"><span>⌂</span>Beranda</button>
+    <button class="nav-item" data-page="products" onclick="showDashboardPage('products')"><span>⌕</span>Produk</button>
+    <button class="nav-item" data-page="history" onclick="showDashboardPage('history')"><span>↩</span>Cashback</button>
+    <button class="nav-item" data-page="wallet" onclick="showDashboardPage('wallet')"><span>▣</span>Dompet</button>
+    <button class="nav-item hidden" id="adminNavBtn" data-page="admin" onclick="showDashboardPage('admin')"><span>⚙</span>Admin</button>
   </nav>
+  <section class="app-page" id="page-home">
   <div class="card" id="walletCard">
     <p id="greeting">Halo!</p>
     <div class="small">SALDO CASHBACK TERSEDIA</div>
@@ -155,6 +208,8 @@ footer{padding:28px 4px;color:#87958d}
     <p>Cashback dihitung dari komisi affiliate yang berhasil diterima dan divalidasi. Sebanyak 30% dari komisi menjadi hak buyer, sedangkan 70% menjadi pendapatan BalikYuk.</p>
     <div class="notice">Contoh: jika komisi affiliate yang diterima Rp10.000, cashback buyer Rp3.000 dan pendapatan BalikYuk Rp7.000. Jika komisi Rp0, cashback juga Rp0.</div>
   </div>
+  </section>
+  <section class="app-page hidden" id="page-products">
   <div class="card" id="productCard">
     <h2>Ajukan produk pilihanmu</h2>
     <p>Temukan produk di Shopee, lalu kirim link-nya. Admin akan memeriksa dan menyiapkan link belanja.</p>
@@ -162,7 +217,11 @@ footer{padding:28px 4px;color:#87958d}
     <div class="notice">Pengajuan belum menjamin cashback. Cashback hanya diberikan jika komisi affiliate berhasil diverifikasi.</div>
   </div>
   <div class="card" id="myProductsCard"><h2>Produk yang kamu ajukan</h2><div id="productList">Memuat pengajuan...</div></div>
+  </section>
+  <section class="app-page hidden" id="page-history">
   <div class="card" id="cashbackCard"><h2>Riwayat cashback</h2><div id="commissions">Memuat...</div></div>
+  </section>
+  <section class="app-page hidden" id="page-wallet">
   <div class="card" id="withdrawalCard">
     <h2>Tarik saldo cashback</h2><p>Minimal penarikan Rp25.000. Penarikan diproses manual oleh admin.</p>
     <form id="withdrawalForm">
@@ -176,6 +235,8 @@ footer{padding:28px 4px;color:#87958d}
   </div>
   <div class="card" id="withdrawalHistoryCard"><h2>Riwayat penarikan</h2><div id="withdrawalHistory">Memuat...</div></div>
 
+  </section>
+  <section class="app-page hidden" id="page-admin">
   <section id="admin" class="card hidden">
     <h2>Dashboard Admin</h2><p>Kelola pengajuan produk, komisi affiliate dan penarikan saldo buyer.</p>
     <div id="adminStats"></div>
@@ -195,6 +256,7 @@ footer{padding:28px 4px;color:#87958d}
     <h3>Daftar pengajuan produk</h3><button class="secondary" onclick="loadAdminSubmissions()">Muat ulang produk</button><div id="adminData">Memuat pengajuan...</div>
     <hr style="border-color:#e5eee9;margin:25px 0">
     <h3>Daftar penarikan saldo</h3><button class="secondary" onclick="loadAdminWithdrawals()">Muat ulang penarikan</button><div id="adminWithdrawals">Memuat penarikan...</div>
+  </section>
   </section>
 </section>
 
@@ -226,6 +288,41 @@ function clearMessage() {
   el("message").textContent = "";
   el("message").classList.add("hidden");
 }
+
+
+function showGuestFeature(key) {
+  const items = {
+    products: ["Produk pilihan", "Ajukan produk Shopee yang ingin kamu beli. Admin akan memeriksa dan menyiapkan link belanja jika tersedia.", "Produk yang diajukan tidak otomatis menghasilkan cashback. Cashback hanya muncul jika transaksi terlacak dan komisi affiliate tervalidasi."],
+    cashback: ["Cashback transparan", "Cashback buyer dihitung sebesar 30% dari komisi affiliate yang benar-benar diterima dan divalidasi BalikYuk.", "Contoh: komisi Rp10.000 menghasilkan cashback Rp3.000. Jika komisi Rp0 atau ditolak, cashback juga Rp0."],
+    wallet: ["Dompet cashback", "Saldo menampilkan cashback yang sudah tervalidasi. Saldo dapat diajukan untuk penarikan sesuai ketentuan.", "Minimal penarikan Rp25.000. Proses penarikan dilakukan manual oleh admin."],
+    how: ["Cara kerja", "Pilih produk, ajukan link, belanja melalui link affiliate yang disediakan, lalu tunggu validasi komisi.", "Setelah komisi diterima dan disetujui, cashback masuk ke saldo akunmu."]
+  };
+  const item = items[key] || items.how;
+  el("welcome").classList.add("hidden");
+  el("guestFeature").classList.remove("hidden");
+  el("guestFeatureTitle").textContent = item[0];
+  el("guestFeatureText").textContent = item[1];
+  el("guestFeatureDetail").textContent = item[2];
+}
+function backGuestFeature() {
+  el("guestFeature").classList.add("hidden");
+  el("welcome").classList.remove("hidden");
+}
+function showDashboardPage(page) {
+  const allowed = ["home","products","history","wallet","admin"];
+  if (!allowed.includes(page)) page = "home";
+  if (page === "admin" && el("admin").classList.contains("hidden")) page = "home";
+  document.querySelectorAll("#dashboard .app-page").forEach(node => node.classList.add("hidden"));
+  const target = el("page-" + page);
+  if (target) target.classList.remove("hidden");
+  document.querySelectorAll(".nav-item").forEach(node => node.classList.toggle("active",node.dataset.page === page));
+  const titles = {home:"Ringkasan",products:"Produk",history:"Riwayat Cashback",wallet:"Dompet",admin:"Dashboard Admin"};
+  el("pageHeading").textContent = titles[page] || "BalikYuk";
+  window.scrollTo({top:0,behavior:"instant"});
+}
+window.showGuestFeature = showGuestFeature;
+window.backGuestFeature = backGuestFeature;
+window.showDashboardPage = showDashboardPage;
 
 function showAuth(type) {
   mode = type;
@@ -595,13 +692,16 @@ async function loadDashboard(user) {
 
     if (profileResult.data?.role === "admin") {
       el("admin").classList.remove("hidden");
+      el("adminNavBtn").classList.remove("hidden");
       await loadAdminUsers();
       await loadAdminSubmissions();
       await loadAdminWithdrawals();
       await loadAdminCommissions();
     } else {
       el("admin").classList.add("hidden");
+      el("adminNavBtn").classList.add("hidden");
     }
+    showDashboardPage("home");
 
   } catch (error) {
     message("Gagal memuat dashboard: " + error.message);
@@ -1279,6 +1379,8 @@ async function logout() {
 
   el("dashboard").classList.add("hidden");
   el("admin").classList.add("hidden");
+  el("adminNavBtn").classList.add("hidden");
+  el("guestFeature").classList.add("hidden");
   el("welcome").classList.remove("hidden");
 
   clearMessage();
