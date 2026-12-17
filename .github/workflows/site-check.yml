@@ -1,0 +1,25 @@
+name: FixKembalian site checks
+
+on:
+  push:
+    branches:
+      - feature/fixkembalian-catalog-demo
+  pull_request:
+    branches:
+      - feature/balikyuk-public-polish-password-recovery
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run static site smoke tests
+        run: node --test tests/site-smoke.test.mjs
