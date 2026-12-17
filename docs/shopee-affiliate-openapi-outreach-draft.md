@@ -1,7 +1,7 @@
 # Shopee — application email draft
 
-**To:** Shopee Affiliate / Open API partnership team (use only an official contact or form provided by Shopee)  
-**Subject:** Permohonan Review Website Publisher Individu & Akses Shopee Affiliate Open API — FixKembalian
+**To:** affiliates.id@shopee.com (official Shopee Affiliate contact published in Shopee Help Center; request routing to the Affiliate Open API team if this inbox is not the correct channel)  
+**Subject:** Permohonan Review Website Publisher Individu & Arahan Akses Shopee Affiliate Open API — FixKembalian
 
 Yth. Tim Shopee Affiliate / Open API,
 
@@ -10,9 +10,9 @@ Perkenalkan, kami sedang mengembangkan **FixKembalian**, sebuah platform indepen
 Kami ingin mengajukan peninjauan FixKembalian sebagai media website/publisher melalui jalur **individu**, sekaligus meminta arahan mengenai kelayakan dan proses memperoleh akses **Shopee Affiliate Open API Indonesia** untuk integrasi yang sesuai ketentuan.
 
 **Preview produk:**
-- Website preview: https://920aaa95.fixkembalian.pages.dev/
-- Demo katalog produk: https://920aaa95.fixkembalian.pages.dev/catalog-demo.html
-- Konsep hub hemat: https://920aaa95.fixkembalian.pages.dev/berburu-hemat.html
+- Website preview: https://feature-fixkembalian-catalog.fixkembalian.pages.dev/
+- Demo katalog produk: https://feature-fixkembalian-catalog.fixkembalian.pages.dev/catalog-demo.html
+- Konsep hub hemat: https://feature-fixkembalian-catalog.fixkembalian.pages.dev/berburu-hemat.html
 - Repository dan dokumen teknis: https://github.com/yeahoh820-byte/BalikYuk
 
 Untuk tahap awal, kami ingin mengajukan pilot terbatas yang hanya menggunakan data dan fitur yang secara resmi diizinkan, khususnya:
@@ -32,9 +32,8 @@ Kami tidak mengasumsikan bahwa keikutsertaan dalam ShopeeFood Affiliate otomatis
 - Tipe pemohon: individu.
 - PIC / label operator: RakitTeam.
 - Email kontak: RakitLabs@gmail.com.
-- NIB: pemohon memiliki NIB; data pemegang dan klasifikasi pada dokumen NIB dapat disampaikan jika relevan dengan proses verifikasi.
 - Nama legal pemohon: ERLAN MAULANA (sesuai nama pada NIB yang diberikan; pastikan cocok dengan identitas resmi). Nomor telepon akan diisi hanya jika diwajibkan oleh Shopee.
-- NIB: terdaftar atas nama ERLAN MAULANA, skala Usaha Mikro, KBLI 47739. Nomor NIB dan data alamat/kontak pribadi tidak dicantumkan dalam email awal; dokumen lengkap hanya diberikan melalui kanal verifikasi resmi bila diminta.
+- NIB: tersedia atas nama ERLAN MAULANA, skala Usaha Mikro, KBLI 47739. Nomor NIB dan data alamat/kontak pribadi tidak dicantumkan dalam email awal; dokumen lengkap hanya diberikan melalui kanal verifikasi resmi bila diminta. Jenis Pelaku Usaha pada profil OSS masih perlu dikonfirmasi.
 
 Kami tidak akan melakukan scraping, mengakses endpoint privat, memproses pesanan atau pembayaran Shopee, maupun menampilkan data di luar izin yang diberikan. Kredensial API akan disimpan di sisi server dan penggunaan data akan mengikuti batas permintaan, kebijakan cache, atribusi, serta ketentuan materi promosi Shopee. Konten demo/ilustratif akan diberi label dan tidak akan ditampilkan sebagai harga atau inventaris live.
 
@@ -55,3 +54,6 @@ Hormat kami,
 PIC: RakitTeam  
 Email: RakitLabs@gmail.com  
 Telepon: akan dilengkapi jika diperlukan
+
+
+**Catatan kanal pengiriman:** Shopee Help Center mencantumkan `affiliates.id@shopee.com` sebagai alamat email resmi Shopee Affiliate. Email ini dipakai untuk meminta arahan dan penerusan ke tim Open API, bukan dengan asumsi bahwa inbox tersebut adalah meja penerbitan kredensial API. Jangan kirim OTP, PIN, password, atau secret API melalui email.
