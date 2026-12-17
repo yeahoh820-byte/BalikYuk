@@ -69,3 +69,40 @@ Adapters must document the actual permission, rate limits, attribution window, a
 ## Prototype boundary
 
 `catalog-demo.html` is an isolated, static UI demonstration with hard-coded sample offers. It does not call a marketplace, calculate live shipping, issue affiliate links, authenticate users, or create cashback balances. The labels and sample amounts must not be represented as live data.
+
+
+## Marketplace onboarding and activation gate
+
+Keep marketplace enrollment, affiliate approval, API access, and live catalog activation as separate states. An account being registered does not by itself prove that affiliate promotion, a particular media property, product feeds, or API use has been approved.
+
+Track each marketplace with these fields outside public product data:
+- `account_registered`: seller/publisher account registration has been completed.
+- `affiliate_program_approved`: affiliate participation is explicitly approved.
+- `media_property_approved`: the FixKembalian website/property is accepted for promotion, where the program requires media review.
+- `api_access_approved`: official API/feed access has been granted for the intended use.
+- `terms_reviewed_at`: date the current program terms and disclosure requirements were reviewed.
+- `catalog_sync_enabled`: internal feature flag; keep false until the required approvals, official data source, and compliance checks are confirmed.
+- `affiliate_link_tested_at`: date a product-specific tracked destination was tested and its attribution behavior verified.
+
+### Initial onboarding snapshot (owner-reported; not independently verified)
+
+| Marketplace | Account registration | Affiliate approval | Media/API approval | Live catalog |
+|---|---|---|---|---|
+| Shopee | Account exists | Do not infer media/API approval | Verify each permission separately | Disabled |
+| Lazada | Account exists | Do not infer media/API approval | Verify each permission separately | Disabled |
+| Blibli | Owner reports registration completed | Not confirmed | Not confirmed | Disabled |
+
+Update this snapshot only when the owner supplies confirmation from the relevant partner dashboard or official communication. Never store passwords, OTPs, API secrets, or access tokens in this document or in client-side code.
+
+### Activation checklist per marketplace
+
+1. Confirm affiliate enrollment status and any pending identity/business verification.
+2. Confirm FixKembalian is registered and approved as a promotional media property, if required.
+3. Read current program terms: permitted traffic sources, prohibited promotion methods, attribution window, commission exclusions, reversal rules, and disclosure wording.
+4. Obtain official API/feed documentation and explicit access approval before implementing a connector. Do not scrape pages or reverse-engineer private endpoints.
+5. Confirm the official source returns product-level identifiers, current price, stock/availability, and canonical product URLs with freshness metadata.
+6. Generate a tracked link for one exact product offer; verify it lands on that product and preserves affiliate attribution.
+7. Test attribution and commission reporting using the partner's approved test process before enabling customer cashback.
+8. Enable catalog sync only after all required gates pass; otherwise keep the marketplace visible as an onboarding target, not as a live source.
+
+Cashback remains unavailable for an offer until a credible commission estimate is available. A successful click or a registered affiliate account is not proof of a validated commission.
