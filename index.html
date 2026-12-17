@@ -1048,13 +1048,12 @@ async function loadDashboard(user) {
           ? money(item.cashback_amount)
           : pending ? "Belum dikreditkan" : "Tidak diberikan";
         const cashbackLabel = validated
-          ? "Cashback buyer (30%)"
-          : "Perkiraan cashback buyer (30%)";
+          ? "Cashback diterima"
+          : "Estimasi cashback";
         return `
           <div class="item">
             <strong>${cashbackValue}</strong>
             <div class="small">${cashbackLabel}</div>
-            <div class="small">Dasar komisi affiliate: ${money(item.commission_amount)}</div>
             <div class="small">Status: ${escapeHTML(statusLabels[item.status] || item.status)}</div>
             <div class="small">Tanggal: ${new Date(item.created_at).toLocaleString("id-ID")}</div>
           </div>
