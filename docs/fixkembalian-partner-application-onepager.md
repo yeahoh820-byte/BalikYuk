@@ -1,6 +1,6 @@
 # FixKembalian — Partner & Open API Application Snapshot
 
-**Version:** 1.1  
+**Version:** 1.2  
 **Status:** Early-stage prototype seeking website/media review and an approved pilot  
 **Website preview:** https://920aaa95.fixkembalian.pages.dev/  
 **Shopping catalog demo:** https://920aaa95.fixkembalian.pages.dev/catalog-demo.html  
@@ -38,7 +38,7 @@ We are **not** requesting seller order-management, buyer personal data, private 
 
 ## 3. Pilot scope
 
-1. Review and approve FixKembalian as a website/media property and confirm the correct applicant registration route.
+1. Review and approve FixKembalian as a website/media property under the **individual publisher** route.
 2. Pilot Shopee product offers using only approved fields and official affiliate links.
 3. Present source attribution and freshness information where supplied.
 4. Keep ShopeeFood as a separate, clearly labeled demo until website promotion and data rights are confirmed.
@@ -66,24 +66,26 @@ We do not claim current traffic, sales volume, conversion rate, or an existing S
 
 ## 6. Specific guidance requested from Shopee
 
-1. Is the applicant eligible as an individual publisher, registered business, or another publisher type? The applicant type is currently **undecided**; we request guidance on the correct eligible route before selecting or claiming a legal status.
+1. Please confirm the eligibility of the **individual publisher** route for FixKembalian and whether that route can be considered for Shopee Affiliate Open API access.
 2. Which registration path is required to approve a website as an affiliate media property?
-3. What is the current process to obtain an Affiliate Open API App ID and Secret for Indonesia?
-4. Which API scopes/operations are available to an approved website publisher (product offers, shop offers, short-link generation, conversion and validated reports)?
-5. Are there minimum traffic, legal-entity, content, or performance requirements?
+3. What is the current process to obtain an Affiliate Open API App ID and Secret for Indonesia for an individual publisher?
+4. Which API scopes/operations are available to an approved individual website publisher (product offers, shop offers, short-link generation, conversion and validated reports)?
+5. Are there minimum traffic, identity, content, or performance requirements?
 6. What are the rules for product images, titles, price display, caching, refresh frequency, and comparison websites?
 7. Does ShopeeFood Affiliate permit independent website promotion, and is an official feed/API or another approved data method available?
 8. What technical/compliance review is required before the pilot?
 
 ## 7. Applicant contact details
 
-- Applicant / operator legal identity: **To be confirmed with Shopee's guidance; no company status is claimed**
-- Applicant type: **Undecided — request eligibility guidance**
+- Applicant type: **Individual publisher**
+- Applicant legal name: **To be entered exactly as shown on the applicant's identity document**
 - PIC / operator label: **RakitTeam**
 - Contact email: **RakitLabs@gmail.com**
+- NIB: **Applicant states that an NIB is held; its registered holder and business classification must be checked. It is not being used to claim that the applicant is a PT or CV.**
 - Mobile number: **To be supplied if required**
-- Registered business details: **Not claimed / pending applicant-route clarification**
 - Approved affiliate account / publisher ID: **To be supplied if required**
 - Website/media property proposed for review: **https://fixkembalian.pages.dev/** (intended production domain; prototype preview is currently available)
+
+**Important:** Shopee's individual affiliate terms state that an applicant who registers as an individual and not on behalf of a company/legal entity cannot change that declaration after the application is submitted and the participant is confirmed. The applicant must review the selected route before submitting.
 
 Do not submit invented company details, traffic figures, registrations, or credentials. If a field is not applicable, state that clearly and ask Shopee what alternative is accepted.
