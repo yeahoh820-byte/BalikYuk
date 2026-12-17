@@ -121,3 +121,13 @@ test('financial ledger gap analysis documents idempotency, reversals, and wallet
   assert.match(audit, /wallet balance.*ledger/i);
   assert.match(audit, /no live migration/i);
 });
+
+
+test('catalog supports listing-price and estimated effective-price sorting', () => {
+  const html = read('catalog-demo.html');
+  assert.match(html, /value="price">Harga barang termurah/);
+  assert.match(html, /value="effective">Harga efektif terendah/);
+  assert.match(html, /const effectivePrice=p=>/);
+  assert.match(html, /sort==='effective'/);
+  assert.match(html, /if\(pa===null\)return 1/);
+});
