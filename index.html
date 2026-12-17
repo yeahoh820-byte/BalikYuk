@@ -481,8 +481,7 @@ function showPasswordReset() {
 }
 
 function clearRecoveryUrl() {
-  const cleanUrl = window.location.pathname + window.location.hash.replace(/access_token=[^&]+&?/g, "").replace(/type=recovery&?/g, "");
-  window.history.replaceState({}, document.title, cleanUrl || "/");
+  window.history.replaceState({}, document.title, window.location.pathname);
 }
 
 window.showForgotPassword = showForgotPassword;
