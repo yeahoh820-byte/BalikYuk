@@ -13,6 +13,7 @@ FixKembalian is an independent product discovery and comparison platform concept
 - Terms: https://fixkembalian.pages.dev/syarat-ketentuan.html
 - Affiliate disclosure: https://fixkembalian.pages.dev/disclosure-affiliate.html
 - Contact: https://fixkembalian.pages.dev/kontak.html
+- Partner/API information: https://fixkembalian.pages.dev/mitra.html
 
 ## Current product status
 
