@@ -34,7 +34,7 @@ Shopee's individual affiliate terms expressly recognize websites as eligible med
 - [ ] Phone number supplied if required.
 - [x] NIB excerpt reviewed: named holder, micro-business scale, and KBLI recorded.
 - [ ] Confirm the exact OSS “Jenis Pelaku Usaha” field and whether Shopee needs the NIB for individual registration.
-- [x] Cloudflare Pages preview deployment completed successfully for commit `5e8234247bc092195427eff35d32bb860ea41619`; use the stable branch preview URL in the application. External access should still be manually opened once before sending.
+- [x] Cloudflare Pages preview deployment completed successfully for latest reviewed commit `3ee108983fda3a718effc5e3eca6325313118f2a`; stable branch preview URL is `https://feature-fixkembalian-catalog.fixkembalian.pages.dev`. External access should still be manually opened once before sending.
 - [ ] Website preview is reviewed in a normal browser and does not impersonate Shopee.
 - [ ] Production domain status is accurately described.
 - [x] One-page product / use-case summary prepared.
