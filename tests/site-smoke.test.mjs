@@ -33,7 +33,8 @@ test('local page and asset links resolve inside the repository', () => {
     const html = read(file);
     for (const match of html.matchAll(/\b(?:href|src)=["']([^"'#]+)["']/gi)) {
       const target = match[1].trim();
-      if (/^(?:https?:|mailto:|tel:|data:|javascript:|\/\/)/i.test(target)) continue;
+      // Ignore runtime template placeholders; only literal source links can be checked here.
+      if (target.includes('${') || /^(?:https?:|mailto:|tel:|data:|javascript:|\/\/)/i.test(target)) continue;
       const pathname = decodeURIComponent(target.split(/[?#]/, 1)[0]);
       if (!pathname || pathname.startsWith('#')) continue;
       const resolved = path.resolve(root, path.dirname(file), pathname);
