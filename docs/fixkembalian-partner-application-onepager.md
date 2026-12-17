@@ -78,10 +78,10 @@ We do not claim current traffic, sales volume, conversion rate, or an existing S
 ## 7. Applicant contact details
 
 - Applicant type: **Individual publisher**
-- Applicant legal name: **To be entered exactly as shown on the applicant's identity document**
+- Applicant legal name: **ERLAN MAULANA** (as shown on the supplied NIB excerpt; confirm exact match to identity document before submission)
 - PIC / operator label: **RakitTeam**
 - Contact email: **RakitLabs@gmail.com**
-- NIB: **Applicant states that an NIB is held; its registered holder and business classification must be checked. It is not being used to claim that the applicant is a PT or CV.**
+- NIB: **A supplied NIB excerpt names ERLAN MAULANA as the business actor, lists the scale as Usaha Mikro, and shows KBLI 47739 (retail trade in other new goods). The NIB number and personal contact/address details are intentionally omitted from this public application pack. The excerpt does not explicitly show the OSS “Jenis Pelaku Usaha” field, so confirm that field in OSS before submission. This NIB is not evidence of PT/CV status.**
 - Mobile number: **To be supplied if required**
 - Approved affiliate account / publisher ID: **To be supplied if required**
 - Website/media property proposed for review: **https://fixkembalian.pages.dev/** (intended production domain; prototype preview is currently available)
