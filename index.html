@@ -1320,14 +1320,19 @@ async function updateSubmission(id, status) {
 
   try {
     if (status === "approved") {
-      // Simpan catatan admin terlebih dahulu.
-      const { error: noteError } = await db
-        .from("product_submissions")
-        .update({ admin_note: note.trim() || null })
-        .eq("id", id)
-        .eq("status", "pending");
+      // Catatan admin hanya bisa diubah lewat RPC yang memeriksa role admin.
+      const { data: noteData, error: noteError } = await db.rpc(
+        "admin_update_product_submission_note",
+        {
+          p_submission_id: id,
+          p_admin_note: note.trim() || null
+        }
+      );
 
       if (noteError) throw noteError;
+      if (!noteData || !noteData.success) {
+        throw new Error("Catatan admin gagal disimpan.");
+      }
 
       // Persetujuan dilakukan oleh Edge Function.
       const { data, error } = await db.functions.invoke(
