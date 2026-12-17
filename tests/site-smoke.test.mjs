@@ -180,8 +180,16 @@ test('catalog demo spans major shopping categories with category filters', () =>
   }
   assert.match(html, /data-category="fashion"/);
   assert.match(html, /data-category="automotive"/);
-  assert.match(html, /el\('category'\)\.addEventListener\('change',render\)/);
+  assert.match(html, /id="subcategory" aria-label="Filter subkategori"/);
+  assert.match(html, /const subcategoryLabels=/);
+  assert.match(html, /const subcategoryByGroup=/);
+  assert.match(html, /function syncSubcategories\(\)/);
+  assert.match(html, /el\('category'\)\.addEventListener\('change',\(\)=>\{syncSubcategories\(\);render\(\);\}\)/);
+  assert.match(html, /el\('subcategory'\)\.addEventListener\('change',render\)/);
+  assert.match(html, /syncSubcategories\(\);\s*render\(\);/);
   assert.match(html, /p\.category===el\('category'\)\.value/);
+  assert.match(html, /p\.subcategory===el\('subcategory'\)\.value/);
+  assert.match(html, /p\.subcategoryLabel/);
   assert.match(html, /categoryNames/);
   assert.match(html, /sourceType:'illustrative'/);
 });
