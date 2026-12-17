@@ -140,7 +140,7 @@ test('catalog compares only exact normalized product model and variant identity'
   assert.match(html, /Object\.entries\(p\.identity\.attributes\)\.sort/);
   assert.match(html, /const sameVariant=\(a,b\)=>/);
   assert.match(html, /products\.filter\(p=>sameVariant\(p,selected\)\)/);
-  assert.match(html, /identityConfidence:'verified'/);
+  assert.match(html, /identityConfidence:'verified'/);\n  assert.match(html, /p\.identityConfidence==='verified'/);
   assert.match(html, /Varian cocok:/);
   assert.match(html, /Identitas model atau varian belum cukup lengkap/);
 });
