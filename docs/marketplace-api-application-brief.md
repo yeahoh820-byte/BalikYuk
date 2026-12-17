@@ -34,7 +34,7 @@ Only fields and uses expressly authorized by the partner will be implemented. If
 
 ## Prototype evidence
 
-The current review preview includes a catalog prototype at https://feature-fixkembalian-catalog.fixkembalian.pages.dev/catalog-demo.html and partner information at https://feature-fixkembalian-catalog.fixkembalian.pages.dev/mitra.html. These pages are explicitly labeled as demo/prototype content and do not claim live marketplace access or an existing partnership. The intended production domain is https://fixkembalian.pages.dev/, but production has not been deployed.
+The current review preview includes a catalog prototype at https://920aaa95.fixkembalian.pages.dev/catalog-demo.html and partner information at https://920aaa95.fixkembalian.pages.dev/mitra.html. These pages are explicitly labeled as demo/prototype content and do not claim live marketplace access or an existing partnership. The intended production domain is https://fixkembalian.pages.dev/, but production has not been deployed.
 
 ## Approval requested
 
@@ -64,3 +64,17 @@ A draft OpenAPI 3.1 contract and partner integration demo pack are available in:
 These documents demonstrate the proposed partner feed contract, vertical normalization, idempotent updates, signed attribution/refund events, and server-side credential safeguards. They are draft evidence only: the proposed API host is not provisioned and no partner credentials or live feeds are active.
 
 The requested access is a limited, approved read/feed and affiliate attribution integration for FixKembalian's website property. Please identify the correct developer/affiliate program, app category, scopes, sandbox process, media-property approval, and commercial requirements for this use case.
+
+
+## Application focus and first pilot
+
+To keep partner review focused and reduce approval friction, the first requested integration is **Shopee Affiliate Open API Indonesia for the FixKembalian website publisher property**. Food, travel, and digital top-ups remain future roadmap items and are not required for this first approval.
+
+The official Shopee Affiliate Open API Explorer currently lists operations including `productOfferV2`, `shopOfferV2`, `generateShortLink`, `conversionReport`, and `validatedReport`. FixKembalian requests guidance on publisher eligibility, website property approval, App ID/Secret issuance, and which of these scopes may be granted. The presence of an operation in the explorer is not a guarantee that it is available to this applicant.
+
+Supporting application materials:
+- `docs/fixkembalian-partner-application-onepager.md`
+- `docs/shopee-affiliate-openapi-outreach-draft.md`
+- `docs/partner-application-checklist.md`
+
+The applicant's legal identity/type, PIC, email, phone, and publisher approval status must be completed truthfully before submission. No partner application has been sent from this repository.
