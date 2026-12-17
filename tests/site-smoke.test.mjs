@@ -93,7 +93,7 @@ test('security test and operational runbook are present and scoped to isolated d
     'process_withdrawal'
   ]) assert.ok(securityTest.includes(fn), `Missing RPC authorization assertion: ${fn}`);
   assert.match(securityTest, /set local role authenticated/i);
-  assert.match(runbook, /ONLY against an isolated Supabase development database/i);
+  assert.match(runbook, /only in an isolated Supabase development database/i);
   assert.match(runbook, /has \*\*not\*\* been executed against the live database/i);
   assert.match(audit, /affiliate_id=11393331057/);
 });
