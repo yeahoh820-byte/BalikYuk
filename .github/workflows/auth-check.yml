@@ -1,0 +1,25 @@
+name: FixKembalian auth regression checks
+
+on:
+  push:
+    branches:
+      - feature/fixkembalian-login-preview
+  pull_request:
+    branches:
+      - feature/balikyuk-public-polish-password-recovery
+
+permissions:
+  contents: read
+
+jobs:
+  auth-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run authentication regression tests
+        run: node --test tests/auth-flow.test.mjs
