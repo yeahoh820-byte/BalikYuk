@@ -48,8 +48,8 @@ const products=[
 {id:'tw2',group:'tws53',identity:{brand:'Generic',model:'TWS',variant:'Bluetooth 5.3 earbuds',attributes:{bluetooth:'5.3',form:'in-ear',bundle:'single pair'}},identityConfidence:'verified',name:'TWS Bluetooth 5.3 Earbuds Bass Stereo Low Latency',category:'tws',aliases:['tws','earbuds','earphone bluetooth','headset bluetooth'],price:94000,commission:19330,market:'Blibli',rating:4.9,relevance:86,popular:82,icon:'🎧'}
 ];
 // Strict product identity: title similarity is for search only, never proof that two offers are the same item.
-const identityFor=p=>p.identity&&p.identity.brand&&p.identity.model&&p.identity.variant&&p.identity.attributes&&Object.keys(p.identity.attributes).length
- ? JSON.stringify([p.identity.brand.trim().toLowerCase(),p.identity.model.trim().toLowerCase(),p.identity.variant.trim().toLowerCase(),Object.entries(p.identity.attributes).sort(([a],[b])=>a.localeCompare(b))])
+const identityFor=p=>p.identityConfidence==='verified'&&p.identity&&p.identity.brand&&p.identity.model&&p.identity.variant&&p.identity.attributes&&Object.keys(p.identity.attributes).length
+ ? JSON.stringify([p.identity.brand.trim().toLowerCase(),p.identity.model.trim().toLowerCase(),p.identity.variant.trim().toLowerCase(),Object.entries(p.identity.attributes).map(([k,v])=>[k.trim().toLowerCase(),String(v).trim().toLowerCase()]).sort(([a],[b])=>a.localeCompare(b))])
  : null;
 const sameVariant=(a,b)=>{const ka=identityFor(a),kb=identityFor(b);return Boolean(ka&&kb&&ka===kb);};
 const cashbackRate=0.30;
