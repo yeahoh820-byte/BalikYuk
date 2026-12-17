@@ -34,7 +34,7 @@ Only fields and uses expressly authorized by the partner will be implemented. If
 
 ## Prototype evidence
 
-The public website includes a catalog prototype at https://fixkembalian.pages.dev/catalog-demo.html. It is explicitly labeled as demo data and does not claim live marketplace access or an existing partnership.
+The current review preview includes a catalog prototype at https://feature-fixkembalian-catalog.fixkembalian.pages.dev/catalog-demo.html and partner information at https://feature-fixkembalian-catalog.fixkembalian.pages.dev/mitra.html. These pages are explicitly labeled as demo/prototype content and do not claim live marketplace access or an existing partnership. The intended production domain is https://fixkembalian.pages.dev/, but production has not been deployed.
 
 ## Approval requested
 
