@@ -88,14 +88,14 @@ Reference: https://supabase.com/docs/guides/auth/password-security
 ### 5. Affiliate account identifier is hard-coded in product approval RPC
 
 **Severity:** Configuration / attribution risk  
-**Evidence:** The inspected `approve_product_submission` function constructs a Shopee affiliate redirect URL using a literal `affiliate_id=11393331057`.
+**Evidence:** The inspected `approve_product_submission` function constructs a Shopee affiliate redirect URL using a literal `affiliate_id=11393331057`. The owner has now explicitly confirmed `11393331057` as the intended Shopee affiliate identifier for FixKembalian.
 
-**Action:** Confirm with the owner that this identifier belongs to the intended approved FixKembalian affiliate account and is still valid. Before enabling public product approval, move provider-specific affiliate identifiers into an admin-managed provider configuration or a server-side secret/configuration source, with validation and audit logging. Do not replace the value with a guessed ID and do not expose private partner credentials in frontend code.
+**Action:** Confirmation is complete, but the database implementation is not. Move the identifier into validated provider configuration, ensure the approval RPC fails closed when the provider is missing/inactive or the ID is invalid, and record configuration changes in an audit trail. The proposed implementation is documented in `docs/affiliate-provider-configuration.md`. Do not expose private partner credentials in frontend code.
 
 ### 6. Privileged RPC negative tests have been added but are not yet run
 
 **Severity:** Verification pending  
-**Evidence:** `supabase/tests/security_rpc_authorization.test.sql` contains 15 pgTAP assertions covering an ordinary authenticated user's access to six admin-only RPCs, the `is_admin()` result, anonymous execution denial, and expected authenticated access for the user-facing helper functions.
+**Evidence:** `supabase/tests/security_rpc_authorization.test.sql` contains 16 pgTAP assertions covering an ordinary authenticated user's access to six admin-only RPCs, the `is_admin()` result, anonymous execution denial, and expected authenticated access for the user-facing helper functions.
 
 **Action:** Run these tests only against an isolated development database after the current schema is safely reproduced and pgTAP is enabled. The test file has not been executed against production. Add positive-path admin tests and financial-ledger invariants before enabling withdrawals or cashback payouts.
 
