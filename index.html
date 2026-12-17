@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#159b67">
 <link rel="manifest" href="./manifest.json">
-<title>BalikYuk — Belanja, Cashback Kembali!</title>
+<title>FixKembalian — Belanja, Cashback Kembali!</title>
 <style>
 :root{--green:#159b67;--green2:#0d8054;--mint:#e9f8f0;--ink:#172b25;--muted:#718078;--line:#e5eee9;--surface:#fff;--bg:#f5faf7;--navy:#102b22;--shadow:0 14px 40px rgba(20,65,45,.08)}
 *{box-sizing:border-box}
@@ -211,19 +211,19 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
   <div class="welcome-hero">
     <div class="pill">CASHBACK DARI KOMISI AFFILIATE</div>
     <h1>Belanja nyaman,<br>cashback kembali.</h1>
-    <p>Belanja lewat BalikYuk. Cashback diberikan dari komisi affiliate yang berhasil diterima dan divalidasi.</p>
+    <p>Belanja lewat FixKembalian. Cashback diberikan dari komisi affiliate yang berhasil diterima dan divalidasi.</p>
     <div class="hero-actions">
       <button onclick="showAuth('signup')">Buat akun <span aria-hidden="true">→</span></button>
       <button class="secondary" onclick="showAuth('login')">Masuk</button>
     </div>
     <div class="welcome-footnote">Transparan · Tanpa janji cashback tetap</div>
   </div>
-  <div class="public-trust" aria-label="Prinsip BalikYuk">
+  <div class="public-trust" aria-label="Prinsip FixKembalian">
     <article><strong>Berbasis komisi aktual</strong><p>Cashback berasal dari komisi affiliate yang benar-benar diterima.</p></article>
     <article><strong>Melalui proses validasi</strong><p>Saldo baru bertambah setelah transaksi dan komisi diperiksa.</p></article>
     <article><strong>Tanpa janji berlebihan</strong><p>Nominal dapat berbeda sesuai produk, promo, dan hasil transaksi.</p></article>
   </div>
-  <div class="feature-heading"><strong>Jelajahi BalikYuk</strong><span class="small">Pilih fitur untuk melihat detail</span></div>
+  <div class="feature-heading"><strong>Jelajahi FixKembalian</strong><span class="small">Pilih fitur untuk melihat detail</span></div>
   <div class="feature-menu">
     <button class="feature-button" onclick="showGuestFeature('products')"><span class="feature-symbol">⌕</span><span><strong>Produk</strong><small>Temukan barang pilihan</small></span><b>›</b></button>
     <button class="feature-button" onclick="showGuestFeature('cashback')"><span class="feature-symbol">↩</span><span><strong>Cashback</strong><small>Lihat cara saldo bertambah</small></span><b>›</b></button>
@@ -233,15 +233,15 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
 </section>
 <section id="guestFeature" class="card hidden guest-feature">
   <button class="text-back secondary" onclick="backGuestFeature()">← Kembali</button>
-  <div class="pill">FITUR BALIKYUK</div>
-  <h2 id="guestFeatureTitle">Fitur BalikYuk</h2>
+  <div class="pill">FITUR FIXKEMBALIAN</div>
+  <h2 id="guestFeatureTitle">Fitur FixKembalian</h2>
   <p id="guestFeatureText"></p>
   <div id="guestFeatureDetail" class="notice"></div>
   <button onclick="showAuth('signup')">Mulai sekarang</button>
 </section>
 
 <section id="auth" class="card hidden">
-  <h2 id="authTitle">Masuk BalikYuk</h2>
+  <h2 id="authTitle">Masuk FixKembalian</h2>
   <form id="authForm">
     <div id="nameField" class="hidden"><label for="name">Nama lengkap</label><input id="name" placeholder="Nama kamu" autocomplete="name"></div>
     <label for="email">Email</label><input id="email" type="email" required autocomplete="email" placeholder="nama@email.com">
@@ -278,7 +278,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
 </section>
 
 <section id="dashboard" class="hidden">
-  <div class="app-topline"><div><div class="small">BALIKYUK MEMBER</div><strong id="pageHeading">Ringkasan</strong></div><button class="secondary compact-logout" onclick="logout()">Keluar</button></div>
+  <div class="app-topline"><div><div class="small">FIXKEMBALIAN MEMBER</div><strong id="pageHeading">Ringkasan</strong></div><button class="secondary compact-logout" onclick="logout()">Keluar</button></div>
   <nav class="dashboard-nav" aria-label="Navigasi utama">
     <button class="nav-item active" data-page="home" onclick="showDashboardPage('home')"><span>⌂</span>Beranda</button>
     <button class="nav-item" data-page="products" onclick="showDashboardPage('products')"><span>⌕</span>Produk</button>
@@ -296,8 +296,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
     <button class="secondary" onclick="logout()">Keluar akun</button>
   </div>
   <div class="card" id="programCard">
-    <h2>Cashback BalikYuk</h2>
-    <p>Belanja lewat BalikYuk dan nikmati cashback untuk transaksi yang memenuhi syarat.</p>
+    <h2>Cashback FixKembalian</h2>
+    <p>Belanja lewat FixKembalian dan nikmati cashback untuk transaksi yang memenuhi syarat.</p>
     <div class="cashback-rate">
       <span>ESTIMASI CASHBACK</span>
       <strong>1,5%–3%</strong>
@@ -365,7 +365,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
 </section>
 
 <div id="message" class="notice hidden"></div>
-<footer class="small">BalikYuk Beta · Cashback dihitung dari komisi affiliate aktual · Sistem masih dalam tahap pengujian.</footer>
+<footer class="small">FixKembalian Beta · Cashback dihitung dari komisi affiliate aktual · Sistem masih dalam tahap pengujian.</footer>
 </main>
 <script>
 const SUPABASE_URL =
@@ -398,7 +398,7 @@ function clearMessage() {
 function showGuestFeature(key) {
   const items = {
     products: ["Produk pilihan", "Ajukan produk Shopee yang ingin kamu beli. Admin akan memeriksa dan menyiapkan link belanja jika tersedia.", "Produk yang diajukan tidak otomatis menghasilkan cashback. Cashback hanya muncul jika transaksi terlacak dan komisi affiliate tervalidasi."],
-    cashback: ["Cashback transparan", "Cashback buyer dihitung sebesar 30% dari komisi affiliate yang benar-benar diterima dan divalidasi BalikYuk.", "Contoh: komisi Rp10.000 menghasilkan cashback Rp3.000. Jika komisi Rp0 atau ditolak, cashback juga Rp0."],
+    cashback: ["Cashback transparan", "Cashback buyer dihitung sebesar 30% dari komisi affiliate yang benar-benar diterima dan divalidasi FixKembalian.", "Contoh: komisi Rp10.000 menghasilkan cashback Rp3.000. Jika komisi Rp0 atau ditolak, cashback juga Rp0."],
     wallet: ["Dompet cashback", "Saldo menampilkan cashback yang sudah tervalidasi. Saldo dapat diajukan untuk penarikan sesuai ketentuan.", "Minimal penarikan Rp25.000. Proses penarikan dilakukan manual oleh admin."],
     how: ["Cara kerja", "Pilih produk, ajukan link, belanja melalui link affiliate yang disediakan, lalu tunggu validasi komisi.", "Setelah komisi diterima dan disetujui, cashback masuk ke saldo akunmu."]
   };
@@ -422,7 +422,7 @@ function showDashboardPage(page) {
   if (target) target.classList.remove("hidden");
   document.querySelectorAll(".nav-item").forEach(node => node.classList.toggle("active",node.dataset.page === page));
   const titles = {home:"Ringkasan",products:"Produk",history:"Riwayat Cashback",wallet:"Dompet",admin:"Dashboard Admin"};
-  el("pageHeading").textContent = titles[page] || "BalikYuk";
+  el("pageHeading").textContent = titles[page] || "FixKembalian";
   window.scrollTo({top:0,behavior:"instant"});
 }
 window.showGuestFeature = showGuestFeature;
@@ -444,7 +444,7 @@ function showAuth(type) {
   el("forgotLink").classList.toggle("hidden", type !== "login");
 
   el("authTitle").textContent =
-    type === "signup" ? "Daftar BalikYuk" : "Masuk BalikYuk";
+    type === "signup" ? "Daftar FixKembalian" : "Masuk FixKembalian";
 
   el("submitBtn").textContent =
     type === "signup" ? "Daftar" : "Masuk";
@@ -746,7 +746,7 @@ el("productForm").addEventListener("submit", async event => {
     if (error) throw error;
 
     el("productUrl").value = "";
-    message("Berhasil! Link produk sudah diajukan ke BalikYuk.");
+    message("Berhasil! Link produk sudah diajukan ke FixKembalian.");
 
     await loadProducts();
   } catch (error) {
@@ -1324,7 +1324,7 @@ async function updateSubmission(id, status) {
       }
 
       message(
-        "Produk disetujui dan berhasil masuk katalog BalikYuk!"
+        "Produk disetujui dan berhasil masuk katalog FixKembalian!"
       );
 
     } else {
@@ -1478,7 +1478,7 @@ async function reviewAffiliateCommission(id, action) {
   if (!db || !currentUser) return;
   if (!["validate", "reject"].includes(action)) return message("Aksi review tidak valid.");
   const promptText = action === "validate"
-    ? "Validasi komisi ini? Cashback 30% akan dikreditkan ke saldo buyer dan 70% dicatat sebagai pendapatan platform (BalikYuk)."
+    ? "Validasi komisi ini? Cashback 30% akan dikreditkan ke saldo buyer dan 70% dicatat sebagai pendapatan platform (FixKembalian)."
     : "Tolak komisi ini? Tidak ada cashback yang diberikan.";
   if (!confirm(promptText)) return;
   try {
