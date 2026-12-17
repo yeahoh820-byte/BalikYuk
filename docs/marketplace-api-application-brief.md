@@ -2,7 +2,7 @@
 
 ## Platform overview
 
-FixKembalian is an independent product discovery and comparison platform. A user searches once, reviews offers from participating marketplaces, compares equivalent product models/variants, and may follow a product-specific affiliate destination to the relevant marketplace.
+FixKembalian is an independent, multi-platform product discovery and comparison platform. A user searches once, reviews authorized offers from participating marketplaces, compares equivalent product models/variants, and may follow a product-specific affiliate destination to the relevant marketplace. The initial target ecosystem includes Shopee, Tokopedia/TikTok Shop, Lazada, Blibli and additional partners subject to approval.
 
 ## Intended use of partner data
 
@@ -72,7 +72,7 @@ The requested access is a limited, approved read/feed and affiliate attribution 
 
 ## Application focus and first pilot
 
-The first requested integration is **Shopee Affiliate Open API Indonesia for an individual FixKembalian website publisher**, focused on product discovery and affiliate tracking. The official Shopee Affiliate Open API Explorer lists operations including `productOfferV2`, `shopOfferV2`, `generateShortLink`, `conversionReport`, and `validatedReport`. FixKembalian requests confirmation whether individual publishers are eligible for App ID/Secret and which of these scopes may be granted. The presence of an operation in the explorer is not a guarantee that it is available to this applicant.
+The first technical application is **Shopee Affiliate Open API Indonesia for an individual FixKembalian website publisher**, focused on product discovery and affiliate tracking. In parallel, FixKembalian intends to request website-publisher onboarding and approved data-access documentation from Lazada and Blibli, and publisher-specific guidance from TikTok Shop/Tokopedia. Each partner receives a separate application and data-use review; no access is presumed. The official Shopee Affiliate Open API Explorer lists operations including `productOfferV2`, `shopOfferV2`, `generateShortLink`, `conversionReport`, and `validatedReport`. FixKembalian requests confirmation whether individual publishers are eligible for App ID/Secret and which of these scopes may be granted. The presence of an operation in the explorer is not a guarantee that it is available to this applicant.
 
 ### ShopeeFood secondary pilot question
 
@@ -101,3 +101,15 @@ Supporting application materials:
 - `docs/partner-application-checklist.md`
 
 No partner application has been sent from this repository.
+
+
+## Multi-marketplace partner access requests
+
+The platform's long-term scope is not limited to Shopee. The initial partner discovery list is:
+- **Shopee:** Affiliate Open API eligibility, product/shop offers, approved short links, conversion and validated reports.
+- **Lazada:** website publisher approval, affiliate link generation, approved product feed/API, product image/price display rights, caching and reporting.
+- **Blibli:** approved website media registration, affiliate deep links, product feed/API availability and reporting rights.
+- **TikTok Shop / Tokopedia:** publisher-specific affiliate link and catalog/data access process for independent comparison websites. Seller-side API access is not assumed to authorize a consumer-facing comparison feed.
+- **Other partners:** evaluated only when official program rules and a permitted technical access route can be established.
+
+Each partner's data remains isolated by source, terms, refresh rules and attribution. No cross-platform catalog is populated through scraping, private endpoints or reuse of seller-only APIs.
