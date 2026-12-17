@@ -19,8 +19,9 @@ Shopee's individual affiliate terms expressly recognize websites as eligible med
 - Applicant type: **Individual publisher**.
 - PIC / operator label: **RakitTeam**.
 - Contact email: **RakitLabs@gmail.com**.
-- NIB: applicant states they hold an NIB; confirm the registered holder and business classification. Do not use the NIB to claim PT/CV status unless the actual legal record supports that.
-- Applicant legal name: enter exactly as shown on the applicant's identity document.
+- NIB excerpt reviewed: holder ERLAN MAULANA; scale Usaha Mikro; KBLI 47739. NIB number and personal address/phone are excluded from this working/public checklist.
+- The excerpt does not explicitly display OSS “Jenis Pelaku Usaha”; verify the exact field in OSS before submission. Do not use the NIB to claim PT/CV status.
+- Applicant legal name: ERLAN MAULANA per supplied NIB; verify exact match to identity document before submission.
 - Phone number: still to be supplied if required.
 - Affiliate account / publisher ID and website approval status: still to be confirmed.
 
