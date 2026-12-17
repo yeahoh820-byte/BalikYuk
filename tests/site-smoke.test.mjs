@@ -131,3 +131,16 @@ test('catalog supports listing-price and estimated effective-price sorting', () 
   assert.match(html, /sort==='effective'/);
   assert.match(html, /if\(pa===null\)return 1/);
 });
+
+
+test('catalog compares only exact normalized product model and variant identity', () => {
+  const html = read('catalog-demo.html');
+  assert.match(html, /const identityFor=p=>/);
+  assert.match(html, /p\.identity\.brand&&p\.identity\.model&&p\.identity\.variant/);
+  assert.match(html, /Object\.entries\(p\.identity\.attributes\)\.sort/);
+  assert.match(html, /const sameVariant=\(a,b\)=>/);
+  assert.match(html, /products\.filter\(p=>sameVariant\(p,selected\)\)/);
+  assert.match(html, /identityConfidence:'verified'/);
+  assert.match(html, /Varian cocok:/);
+  assert.match(html, /Identitas model atau varian belum cukup lengkap/);
+});
