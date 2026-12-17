@@ -103,3 +103,13 @@ test('security test and operational runbook are present and scoped to isolated d
   assert.match(providerConfig, /append-only provider-configuration audit/i);
   assert.match(providerConfig, /not applied to Supabase/i);
 });
+
+
+test('comparison detail distinguishes lowest listing price from estimated effective item price', () => {
+  const html = read('catalog-demo.html');
+  assert.match(html, /Harga listing terendah/);
+  assert.match(html, /Harga efektif terendah/);
+  assert.match(html, /belum termasuk ongkir/i);
+  assert.match(html, /p\.price-cashbackFor\(p\)/);
+  assert.match(html, /cashback berasal dari estimasi komisi affiliate/i);
+});
