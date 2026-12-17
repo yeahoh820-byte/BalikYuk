@@ -4,16 +4,20 @@
 
 FixKembalian is an independent product discovery and comparison platform concept. It is designed to help users search for products across participating marketplaces, compare offers for equivalent models and variants, and understand estimated affiliate cashback where commission information is available.
 
-## Public website
+## Review preview
 
-- Home: https://fixkembalian.pages.dev/
-- Catalog prototype: https://fixkembalian.pages.dev/catalog-demo.html
-- About: https://fixkembalian.pages.dev/tentang-kami.html
-- Privacy: https://fixkembalian.pages.dev/kebijakan-privasi.html
-- Terms: https://fixkembalian.pages.dev/syarat-ketentuan.html
-- Affiliate disclosure: https://fixkembalian.pages.dev/disclosure-affiliate.html
-- Contact: https://fixkembalian.pages.dev/kontak.html
-- Partner/API information: https://fixkembalian.pages.dev/mitra.html
+The current branch preview is available at:
+
+- Preview home: https://feature-fixkembalian-catalog.fixkembalian.pages.dev/
+- Catalog prototype: https://feature-fixkembalian-catalog.fixkembalian.pages.dev/catalog-demo.html
+- Partner/API information: https://feature-fixkembalian-catalog.fixkembalian.pages.dev/mitra.html
+- About: https://feature-fixkembalian-catalog.fixkembalian.pages.dev/tentang-kami.html
+- Privacy: https://feature-fixkembalian-catalog.fixkembalian.pages.dev/kebijakan-privasi.html
+- Terms: https://feature-fixkembalian-catalog.fixkembalian.pages.dev/syarat-ketentuan.html
+- Affiliate disclosure: https://feature-fixkembalian-catalog.fixkembalian.pages.dev/disclosure-affiliate.html
+- Contact: https://feature-fixkembalian-catalog.fixkembalian.pages.dev/kontak.html
+
+The intended public domain is https://fixkembalian.pages.dev/; production has not been deployed.
 
 ## Current product status
 
