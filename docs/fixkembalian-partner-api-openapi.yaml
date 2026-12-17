@@ -1,0 +1,171 @@
+openapi: 3.1.0
+info:
+  title: FixKembalian Partner Integration API
+  version: 0.1.0
+  description: >
+    Draft contract demonstrating how approved marketplace, affiliate, food,
+    travel, and digital partners can exchange normalized offer data with
+    FixKembalian. This is a proposal, not a live production API.
+servers:
+  - url: https://api.fixkembalian.pages.dev/v1
+    description: Proposed production base URL; not provisioned
+security:
+  - PartnerApiKey: []
+paths:
+  /health:
+    get:
+      security: []
+      summary: Check integration gateway availability
+      responses:
+        '200':
+          description: Gateway status
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, api_version]
+                properties:
+                  status: { type: string, enum: [ok] }
+                  api_version: { type: string, example: "0.1.0" }
+                  environment: { type: string, example: "demo" }
+  /partners/capabilities:
+    get:
+      summary: Read enabled partner integration capabilities
+      responses:
+        '200':
+          description: Capability declaration
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  partner_id: { type: string }
+                  accepted_verticals:
+                    type: array
+                    items: { type: string, enum: [shopping, food, travel, digital] }
+                  accepted_delivery_modes:
+                    type: array
+                    items: { type: string, enum: [pull_api, push_feed, webhook, affiliate_deeplink] }
+                  live_access_enabled: { type: boolean }
+  /partners/offers:
+    post:
+      summary: Submit or update normalized partner offers
+      description: >
+        Partner push endpoint. Only approved partner accounts and permitted
+        fields may be accepted. Idempotency-Key is required for safe retries.
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string, minLength: 8, maxLength: 128 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OfferBatch'
+      responses:
+        '202':
+          description: Batch accepted for validation; not proof of publication
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [batch_id, status, accepted_count, rejected_count]
+                properties:
+                  batch_id: { type: string }
+                  status: { type: string, enum: [accepted_for_validation] }
+                  accepted_count: { type: integer }
+                  rejected_count: { type: integer }
+        '400': { description: Invalid payload }
+        '401': { description: Invalid partner credential }
+        '403': { description: Partner or vertical not approved }
+        '429': { description: Rate limit exceeded }
+  /partners/events:
+    post:
+      summary: Receive attribution, order, refund, and commission events
+      description: Signed partner events support reconciliation; a click alone is not a confirmed sale.
+      parameters:
+        - in: header
+          name: X-Partner-Signature
+          required: true
+          schema: { type: string }
+        - in: header
+          name: X-Partner-Timestamp
+          required: true
+          schema: { type: string }
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerEvent'
+      responses:
+        '202': { description: Event accepted for verification and reconciliation }
+        '400': { description: Invalid event }
+        '401': { description: Signature invalid or timestamp outside tolerance }
+        '409': { description: Duplicate event }
+components:
+  securitySchemes:
+    PartnerApiKey:
+      type: apiKey
+      in: header
+      name: X-FixKembalian-Partner-Key
+  schemas:
+    OfferBatch:
+      type: object
+      required: [partner_id, vertical, source_type, observed_at, offers]
+      properties:
+        partner_id: { type: string }
+        vertical: { type: string, enum: [shopping, food, travel, digital] }
+        source_type: { type: string, enum: [approved_api, approved_feed, affiliate_link] }
+        observed_at: { type: string, format: date-time }
+        offers:
+          type: array
+          items:
+            $ref: '#/components/schemas/Offer'
+    Offer:
+      type: object
+      required: [partner_offer_id, title, currency, price, destination_url, identity]
+      properties:
+        partner_offer_id: { type: string }
+        title: { type: string }
+        currency: { type: string, example: IDR }
+        price: { type: number, minimum: 0 }
+        stock_status: { type: string, enum: [in_stock, out_of_stock, limited, unknown] }
+        destination_url: { type: string, format: uri }
+        image_url: { type: string, format: uri }
+        observed_at: { type: string, format: date-time }
+        expires_at: { type: string, format: date-time }
+        estimated_commission:
+          type: number
+          minimum: 0
+          description: Only populate when partner explicitly authorizes this field and basis.
+        identity:
+          type: object
+          required: [vertical, confidence]
+          properties:
+            vertical: { type: string, enum: [shopping, food, travel, digital] }
+            confidence: { type: string, enum: [verified, unverified] }
+            brand: { type: string }
+            model: { type: string }
+            variant: { type: string }
+            attributes: { type: object, additionalProperties: true }
+    PartnerEvent:
+      type: object
+      required: [event_id, event_type, occurred_at, partner_reference]
+      properties:
+        event_id: { type: string }
+        event_type:
+          type: string
+          enum: [click, conversion_pending, conversion_approved, conversion_rejected, refund, reversal, commission_updated]
+        occurred_at: { type: string, format: date-time }
+        partner_reference: { type: string }
+        order_reference: { type: string }
+        commission_amount: { type: number, minimum: 0 }
+        currency: { type: string, example: IDR }
+        reason: { type: string }

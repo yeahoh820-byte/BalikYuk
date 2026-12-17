@@ -1,9 +1,9 @@
 {
-  "name": "FixKembalian Cashback",
-  "short_name": "FixKembali",
+  "name": "FixKembalian — Cari & Bandingkan",
+  "short_name": "FixKembalian",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f6faf7",
-  "theme_color": "#12845b",
-  "description": "Belanja lewat FixKembalian dan dapatkan cashback dari komisi affiliate yang tervalidasi."
+  "background_color": "#f8fafc",
+  "theme_color": "#059669",
+  "description": "Platform independen untuk mencari dan membandingkan penawaran produk serta memahami estimasi cashback affiliate."
 }
