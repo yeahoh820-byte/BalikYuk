@@ -1,2 +1,36 @@
-# BalikYuk
-BalikYuk Cashback PWA
+# FixKembalian
+
+**Cari Sekali, Bandingkan Otomatis, Cashback Kembali.**
+
+FixKembalian is an independent product discovery and comparison platform concept. It is designed to help users search for products across participating marketplaces, compare offers for equivalent models and variants, and understand estimated affiliate cashback where commission information is available.
+
+## Public website
+
+- Home: https://fixkembalian.pages.dev/
+- Catalog prototype: https://fixkembalian.pages.dev/catalog-demo.html
+- About: https://fixkembalian.pages.dev/tentang-kami.html
+- Privacy: https://fixkembalian.pages.dev/kebijakan-privasi.html
+- Terms: https://fixkembalian.pages.dev/syarat-ketentuan.html
+- Affiliate disclosure: https://fixkembalian.pages.dev/disclosure-affiliate.html
+- Contact: https://fixkembalian.pages.dev/kontak.html
+
+## Current product status
+
+The public catalog is a static prototype using illustrative sample data. It does not currently connect to live marketplace catalogs, retrieve real-time prices or stock, generate product-specific affiliate links, process checkout, or validate commission in real time.
+
+Marketplace integrations will remain disabled until the relevant affiliate program, promotional media property, official API/feed access, and tracking/attribution tests are approved and completed.
+
+## Product principles
+
+- Search results can be mixed across marketplace sources.
+- Comparisons should match the same product model and variant; uncertain matches must be disclosed.
+- Product listing price is shown separately from shipping and other checkout costs.
+- Estimated cashback is derived from estimated affiliate commission, not from a fixed percentage of product price.
+- Cashback is not guaranteed at click or checkout. It becomes payable only after eligible attribution and commission validation.
+- Marketplace names are source labels only; FixKembalian does not imply endorsement or partnership without explicit approval.
+
+## Development
+
+The repository contains a public PWA entry point, a standalone catalog prototype, and documentation for normalized marketplace data, onboarding gates, privacy, and partner integration boundaries.
+
+Production deployments and live marketplace connections are intentionally kept separate from prototype development.
