@@ -8,6 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicPages = [
   'index.html',
   'catalog-demo.html',
+  'generate-link.html',
   'tentang-kami.html',
   'kebijakan-privasi.html',
   'syarat-ketentuan.html',
@@ -63,6 +64,17 @@ test('catalog demo keeps cashback calculation commission-based and safely handle
   assert.match(html, /Cashback belum tersedia/);
   assert.match(html, /belum tervalidasi/i);
   assert.doesNotMatch(html, /cashback\s*[:=]\s*\(?\s*p\.price\s*\*\s*0\.0[13]/i);
+});
+
+test('Generate Link demo validates supported marketplace URLs without claiming affiliate generation', () => {
+  const html = read('generate-link.html');
+  assert.match(html, /Periksa tautan produk/);
+  assert.match(html, /const providers=/);
+  for (const host of ['shopee.co.id','tokopedia.com','lazada.co.id','tiktok.com','blibli.com']) assert.ok(html.includes(host), 'missing supported host '+host);
+  assert.match(html, /function detectMarketplace\(value\)/);
+  assert.match(html, /Pembuatan affiliate link belum aktif/);
+  assert.match(html, /bukan link affiliate FixKembalian/);
+  assert.match(html, /Jangan masukkan password, kode OTP/);
 });
 
 test('partner page clearly labels marketplace integrations as not yet active', () => {
