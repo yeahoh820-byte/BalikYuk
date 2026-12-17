@@ -1,9 +1,9 @@
 {
-  "name": "BalikYuk Cashback",
-  "short_name": "BalikYuk",
+  "name": "FixKembalian Cashback",
+  "short_name": "FixKembali",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f6faf7",
   "theme_color": "#12845b",
-  "description": "Belanja lewat BalikYuk dan dapatkan cashback dari komisi affiliate yang tervalidasi."
+  "description": "Belanja lewat FixKembalian dan dapatkan cashback dari komisi affiliate yang tervalidasi."
 }
