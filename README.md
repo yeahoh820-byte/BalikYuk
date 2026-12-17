@@ -21,6 +21,7 @@ The intended public domain is https://fixkembalian.pages.dev/; production has no
 
 ## Technical and partner-readiness documents
 
+- [Competitive benchmark: Banding and FixKembalian strategy](docs/competitive-benchmark-banding.md)
 - [Marketplace API application brief](docs/marketplace-api-application-brief.md)
 - [Marketplace data contract](docs/marketplace-data-contract.md)
 - [Marketplace onboarding checklist](docs/marketplace-onboarding-checklist.md)
