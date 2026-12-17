@@ -5,7 +5,7 @@
 
 Yth. Tim Shopee Affiliate / Open API,
 
-Perkenalkan, saya **Erlan Maulana**, pengelola proyek **FixKembalian**, sebuah platform independen untuk membantu pengguna menemukan dan membandingkan penawaran produk berdasarkan kecocokan model/varian, harga listing, serta tautan pembelian resmi. Kami juga menyiapkan demo terpisah untuk penemuan promo restoran/menu ShopeeFood, yang belum terhubung ke data live.
+Perkenalkan, saya **Erlan Maulana**, pengelola proyek **FixKembalian**, sebuah platform independen untuk membantu pengguna menemukan dan membandingkan penawaran produk berdasarkan kecocokan model/varian, harga listing, serta tautan pembelian resmi. Saya juga menyiapkan demo terpisah untuk penemuan promo restoran/menu ShopeeFood, yang belum terhubung ke data live.
 
 Saya ingin mengajukan peninjauan FixKembalian sebagai media website/publisher melalui jalur **individu**, sekaligus meminta arahan mengenai kelayakan dan proses memperoleh akses **Shopee Affiliate Open API Indonesia** untuk integrasi yang sesuai ketentuan.
 
@@ -21,9 +21,9 @@ Untuk tahap awal, saya ingin mengajukan pilot terbatas yang hanya menggunakan da
 
 1. Product/shop offer discovery melalui operasi API yang tersedia bagi publisher individu yang disetujui.
 2. Pembuatan tautan affiliate resmi untuk penawaran yang ditampilkan.
-3. Pelaporan klik, konversi, dan komisi tervalidasi apabila akses tersebut tersedia bagi akun kami.
+3. Pelaporan klik, konversi, dan komisi tervalidasi apabila akses tersebut tersedia bagi akun saya.
 
-Kami juga ingin meminta konfirmasi terpisah mengenai **ShopeeFood Affiliate**:
+Saya juga ingin meminta konfirmasi terpisah mengenai **ShopeeFood Affiliate**:
 - Apakah promosi dan penempatan tautan ShopeeFood Affiliate di website independen seperti FixKembalian diperbolehkan, selain alur media sosial yang dijelaskan pada Pusat Bantuan?
 - Apakah tersedia feed/API restoran atau menu resmi, atau metode integrasi data lain yang disetujui untuk website publisher?
 - Jika tidak tersedia, metode apa yang diperbolehkan untuk menampilkan tautan affiliate ShopeeFood tanpa menyalin atau mendistribusikan data katalog yang dibatasi?
