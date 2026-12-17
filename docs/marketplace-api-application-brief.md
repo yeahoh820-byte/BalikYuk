@@ -90,7 +90,7 @@ Until Shopee confirms the website use and data method, the ShopeeFood experience
 - Applicant type: **Individual publisher**.
 - PIC/operator label: **RakitTeam**.
 - Contact email: **RakitLabs@gmail.com**.
-- NIB: applicant states they hold an NIB; confirm its registered holder and business classification. It does not by itself establish PT/CV status.
+- NIB excerpt supplied: registered business actor ERLAN MAULANA; scale Usaha Mikro; KBLI 47739. The NIB number and personal address/phone are intentionally omitted from this brief. The excerpt does not explicitly show the OSS “Jenis Pelaku Usaha” field, which remains to be verified. This does not establish PT/CV status.
 - Legal applicant name and phone number: to be completed from official identity/contact details before submission.
 
 Shopee's individual affiliate terms state that an individual who registers as not representing a company/legal entity cannot change that declaration after the application is submitted and the participant is confirmed. This is a deliberate applicant-route selection.
