@@ -172,6 +172,7 @@ const footnote=document.createElement('p');footnote.className='sub';footnote.tex
 el('searchForm').addEventListener('submit',e=>{e.preventDefault();search(el('query').value);});
 document.querySelectorAll('[data-query]').forEach(b=>b.addEventListener('click',()=>search(b.dataset.query)));document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{el('category').value=b.dataset.category;syncSubcategories();activeQuery='';el('query').value='';el('detail').classList.add('hidden');render();el('products').scrollIntoView({behavior:'smooth',block:'start'});}));
 el('sort').addEventListener('change',render);el('market').addEventListener('change',render);el('category').addEventListener('change',()=>{syncSubcategories();render();});el('subcategory').addEventListener('change',render);el('back').addEventListener('click',()=>{el('detail').classList.add('hidden');el('products').scrollIntoView({behavior:'smooth'});});
+syncSubcategories();
 render();
 </script>
 </body></html>
