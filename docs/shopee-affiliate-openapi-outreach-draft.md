@@ -5,27 +5,43 @@
 
 Yth. Tim Shopee Affiliate / Open API,
 
-Perkenalkan, kami sedang mengembangkan **FixKembalian**, sebuah platform independen untuk membantu pengguna menemukan dan membandingkan penawaran produk berdasarkan kecocokan model/varian, harga listing, serta tautan pembelian resmi.
+Perkenalkan, kami sedang mengembangkan **FixKembalian**, sebuah platform independen untuk membantu pengguna menemukan dan membandingkan penawaran produk berdasarkan kecocokan model/varian, harga listing, serta tautan pembelian resmi. Kami juga menyiapkan demo terpisah untuk penemuan promo restoran/menu ShopeeFood, yang belum terhubung ke data live.
 
 Kami ingin mengajukan peninjauan FixKembalian sebagai media website/publisher dan meminta arahan mengenai proses memperoleh akses **Shopee Affiliate Open API Indonesia** untuk integrasi yang sesuai ketentuan.
 
 **Preview produk:**
 - Website preview: https://920aaa95.fixkembalian.pages.dev/
-- Demo katalog: https://920aaa95.fixkembalian.pages.dev/catalog-demo.html
+- Demo katalog produk: https://920aaa95.fixkembalian.pages.dev/catalog-demo.html
+- Konsep hub hemat: https://920aaa95.fixkembalian.pages.dev/berburu-hemat.html
 - Repository dan dokumen teknis: https://github.com/yeahoh820-byte/BalikYuk
 
 Untuk tahap awal, kami ingin mengajukan pilot terbatas yang hanya menggunakan data dan fitur yang secara resmi diizinkan, khususnya:
+
 1. Product/shop offer discovery melalui operasi API yang tersedia bagi publisher yang disetujui.
 2. Pembuatan tautan affiliate resmi untuk penawaran yang ditampilkan.
 3. Pelaporan klik, konversi, dan komisi tervalidasi apabila akses tersebut tersedia bagi akun kami.
 
-Kami tidak akan melakukan scraping, mengakses endpoint privat, memproses pesanan atau pembayaran Shopee, maupun menampilkan data di luar izin yang diberikan. Kredensial API akan disimpan di sisi server dan penggunaan data akan mengikuti batas permintaan, kebijakan cache, atribusi, serta ketentuan materi promosi Shopee.
+Kami juga ingin meminta konfirmasi terpisah mengenai **ShopeeFood Affiliate**:
+- Apakah promosi dan penempatan tautan ShopeeFood Affiliate di website independen seperti FixKembalian diperbolehkan, selain alur media sosial yang dijelaskan pada Pusat Bantuan?
+- Apakah tersedia feed/API restoran atau menu resmi, atau metode integrasi data lain yang disetujui untuk website publisher?
+- Jika tidak tersedia, metode apa yang diperbolehkan untuk menampilkan tautan affiliate ShopeeFood tanpa menyalin atau mendistribusikan data katalog yang dibatasi?
+
+Kami tidak mengasumsikan bahwa keikutsertaan dalam ShopeeFood Affiliate otomatis memberikan akses API atau feed katalog.
+
+**Informasi pemohon:**
+- Tipe pemohon: belum ditentukan (undecided); kami memohon arahan apakah jalur individu atau badan usaha yang tepat dan memenuhi syarat.
+- PIC: RakitTeam
+- Email kontak: RakitLabs@gmail.com
+- Identitas legal dan nomor telepon: siap dilengkapi sesuai persyaratan jalur pendaftaran yang diarahkan oleh Shopee.
+
+Kami tidak akan melakukan scraping, mengakses endpoint privat, memproses pesanan atau pembayaran Shopee, maupun menampilkan data di luar izin yang diberikan. Kredensial API akan disimpan di sisi server dan penggunaan data akan mengikuti batas permintaan, kebijakan cache, atribusi, serta ketentuan materi promosi Shopee. Konten demo/ilustratif akan diberi label dan tidak akan ditampilkan sebagai harga atau inventaris live.
 
 Mohon arahan mengenai:
-- Jalur pendaftaran yang tepat untuk website publisher (individu atau perusahaan).
+- Jalur pendaftaran yang tepat untuk website publisher dan persyaratan identitas pemohon.
 - Proses persetujuan domain FixKembalian sebagai media affiliate.
 - Persyaratan untuk memperoleh App ID dan Secret Shopee Affiliate Open API.
 - Scope API yang dapat diberikan untuk product offers, shop offers, affiliate short links, serta conversion/validated reports.
+- Ketentuan ShopeeFood Affiliate untuk website dan ketersediaan feed/API resmi.
 - Ketentuan teknis dan komersial yang perlu kami penuhi sebelum pilot dimulai.
 
 Kami siap menyesuaikan implementasi dengan ketentuan Shopee dan memulai dari ruang lingkup terbatas terlebih dahulu.
@@ -35,6 +51,6 @@ Terima kasih atas waktu dan arahannya.
 Hormat kami,
 
 **FixKembalian Team**  
-PIC: [nama dan peran]  
-Email: [email kontak]  
-Telepon: [nomor kontak]
+PIC: RakitTeam  
+Email: RakitLabs@gmail.com  
+Telepon: akan dilengkapi jika diperlukan
