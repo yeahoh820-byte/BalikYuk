@@ -34,7 +34,7 @@ Only fields and uses expressly authorized by the partner will be implemented. If
 
 ## Prototype evidence
 
-The current review preview includes a catalog prototype at https://920aaa95.fixkembalian.pages.dev/catalog-demo.html and partner information at https://920aaa95.fixkembalian.pages.dev/mitra.html. These pages are explicitly labeled as demo/prototype content and do not claim live marketplace access or an existing partnership. The intended production domain is https://fixkembalian.pages.dev/, but production has not been deployed.
+The current review preview includes a catalog prototype at https://feature-fixkembalian-catalog.fixkembalian.pages.dev/catalog-demo.html and partner information at https://feature-fixkembalian-catalog.fixkembalian.pages.dev/mitra.html. These pages are explicitly labeled as demo/prototype content and do not claim live marketplace access or an existing partnership. The intended production domain is https://fixkembalian.pages.dev/, but production has not been deployed.
 
 ## Approval requested
 
