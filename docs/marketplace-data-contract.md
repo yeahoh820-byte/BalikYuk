@@ -18,7 +18,7 @@ This contract is the proposed normalized boundary between marketplace-specific i
 - `rating`, `review_count`: optional source-reported values, with retrieval metadata.
 - `affiliate_url`: server-generated/tracked destination only after the program and media are approved. Never fabricate this URL.
 - Marketplace shop/profile URLs (for example, a branded Shopee profile) are publisher identity or navigation links, not substitutes for an offer's `affiliate_url`. Attach a buy destination only to the exact product offer it represents; keep it absent until a product-specific tracked link is verified.
-- `observed_at`, `expires_at`, `source_type`: freshness and provenance.
+- `observed_at`, `expires_at`, `source_type`: freshness and provenance. `observed_at` must be a source-provided ISO 8601 timestamp; never substitute ingestion time unless the field is explicitly named `ingested_at`.
 
 ### Delivery quote
 - `offer_id`, `destination_postal_code`, `service`.
@@ -43,7 +43,7 @@ A delivery quote is address- and service-dependent. Do not store or expose a ful
 2. Show marketplace-reported product price as the product price; do not label it as a checkout total.
 3. Do not show combined product-plus-shipping total in product cards or claim an offer is cheapest overall unless a future, explicit comparison view has reliable destination-specific shipping data.
 4. Compare offers only within a confidently matched model and variant. Show uncertainty rather than implying equivalence.
-5. Show source and last-updated time from actual `observed_at` metadata. Mark stale product prices clearly and avoid presenting them as current. If no source timestamp exists, display “Waktu pembaruan tidak tersedia”; never invent a timestamp. Demo timestamps must be visibly illustrative.
+5. Show source and last-updated time from actual `observed_at` metadata. Mark stale product prices clearly and avoid presenting them as current. If no source timestamp exists, display “Waktu pembaruan tidak tersedia”; never invent a timestamp. Demo offers use `source_type=illustrative`, `observed_at=null`, and `expires_at=null`, and must display “Data ilustrasi · bukan harga live”. For real feeds, a missing/invalid timestamp is unknown, an expired `expires_at` is stale, and data older than the configured 24-hour display threshold is stale until a marketplace-specific freshness policy is defined.
 6. Calculate cashback estimate from affiliate commission using the configured cashback share (initially 30%); never derive cashback from product price.
 7. Cashback is a primary, prominent value proposition, displayed separately from product price and clearly marked as estimated until attribution and commission are validated. If a percentage is shown, calculate it per offer as `estimated_cashback / price_amount * 100`; it describes cashback as a share of listing price, not the affiliate commission rate.
 
