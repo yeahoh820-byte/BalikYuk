@@ -1031,12 +1031,30 @@ async function loadDashboard(user) {
     if (!commissions.length) {
       el("commissions").textContent = "Belum ada transaksi komisi.";
     } else {
-      el("commissions").innerHTML = commissions.map(item => `
-        <div class="item">
-          <strong>${money(item.cashback_amount)}</strong>
-          <div class="small">Status: ${escapeHTML(item.status)}</div>
-        </div>
-      `).join("");
+      el("commissions").innerHTML = commissions.map(item => {
+        const validated = item.status === "validated";
+        const pending = item.status === "pending";
+        const statusLabels = {
+          pending: "Menunggu validasi",
+          validated: "Tervalidasi",
+          rejected: "Ditolak"
+        };
+        const cashbackValue = validated
+          ? money(item.cashback_amount)
+          : pending ? "Belum dikreditkan" : "Tidak diberikan";
+        const cashbackLabel = validated
+          ? "Cashback buyer (30%)"
+          : "Perkiraan cashback buyer (30%)";
+        return `
+          <div class="item">
+            <strong>${cashbackValue}</strong>
+            <div class="small">${cashbackLabel}</div>
+            <div class="small">Dasar komisi affiliate: ${money(item.commission_amount)}</div>
+            <div class="small">Status: ${escapeHTML(statusLabels[item.status] || item.status)}</div>
+            <div class="small">Tanggal: ${new Date(item.created_at).toLocaleString("id-ID")}</div>
+          </div>
+        `;
+      }).join("");
     }
 
     await loadProducts();
