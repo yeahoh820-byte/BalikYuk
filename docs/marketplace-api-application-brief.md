@@ -2,7 +2,7 @@
 
 ## Platform overview
 
-FixKembalian is an independent product discovery and comparison platform. A user searches once, reviews mixed offers from participating marketplaces, compares equivalent product models/variants, and may follow a product-specific affiliate destination to the relevant marketplace.
+FixKembalian is an independent product discovery and comparison platform. A user searches once, reviews offers from participating marketplaces, compares equivalent product models/variants, and may follow a product-specific affiliate destination to the relevant marketplace.
 
 ## Intended use of partner data
 
@@ -45,16 +45,21 @@ Please advise which API/feed product, scopes, media property registration, techn
 FixKembalian may also support food discovery, travel/transport bookings, and digital top-ups. These are separate verticals with distinct comparison rules; they must not be forced into the physical-product schema.
 
 ### Food / restaurant offers
+
 If a partner approves website use and supplies permitted data, requested fields include restaurant/branch, menu identifier, portion/variant, delivery coverage, listed menu price, voucher rules, minimum spend, delivery/service fees where available, quote timestamp/expiry, and approved tracking destination. Menu price, discount, fees, and estimated checkout total must remain distinct. Compare equivalent portions and branches only.
 
 ### Travel / transport
+
 Requested fields include origin/destination, departure date/time, passenger inputs, operator, cabin/class, baggage, fare family, mandatory fees/taxes, cancellation/change rules, currency, availability, quote timestamp/expiry, and approved booking deep link. Only compare materially equivalent itineraries and fare conditions. A base fare must not be presented as total payable price.
 
 ### Digital top-ups
+
 Requested fields include operator, denomination/package ID, quota, validity, eligibility/region, admin fee, total price, fulfillment status, refund/failure policy, and approved tracked destination. Compare identical packages and do not imply successful delivery before provider confirmation.
 
 ### Partner and launch gates
+
 Each vertical requires written approval of FixKembalian as a website/media property, documented rights to display data and brand assets, approved API/feed/deep-link methods, cache/refresh rules, attribution/reporting access, reversal/refund events, and a tested reconciliation flow. Until those gates pass, pages remain clearly labeled roadmap/demo and no live price or cashback is claimed.
+
 ## Technical evidence for API access review
 
 A draft OpenAPI 3.1 contract and partner integration demo pack are available in:
@@ -65,16 +70,31 @@ These documents demonstrate the proposed partner feed contract, vertical normali
 
 The requested access is a limited, approved read/feed and affiliate attribution integration for FixKembalian's website property. Please identify the correct developer/affiliate program, app category, scopes, sandbox process, media-property approval, and commercial requirements for this use case.
 
-
 ## Application focus and first pilot
 
-To keep partner review focused and reduce approval friction, the first requested integration is **Shopee Affiliate Open API Indonesia for the FixKembalian website publisher property**. Food, travel, and digital top-ups remain future roadmap items and are not required for this first approval.
+The first requested integration is **Shopee Affiliate Open API Indonesia for the FixKembalian website publisher property**, focused on product discovery and affiliate tracking. The official Shopee Affiliate Open API Explorer lists operations including `productOfferV2`, `shopOfferV2`, `generateShortLink`, `conversionReport`, and `validatedReport`. FixKembalian requests guidance on publisher eligibility, website property approval, App ID/Secret issuance, and which of these scopes may be granted. The presence of an operation in the explorer is not a guarantee that it is available to this applicant.
 
-The official Shopee Affiliate Open API Explorer currently lists operations including `productOfferV2`, `shopOfferV2`, `generateShortLink`, `conversionReport`, and `validatedReport`. FixKembalian requests guidance on publisher eligibility, website property approval, App ID/Secret issuance, and which of these scopes may be granted. The presence of an operation in the explorer is not a guarantee that it is available to this applicant.
+### ShopeeFood secondary pilot question
+
+FixKembalian also has a separate ShopeeFood discovery demo concept for restaurant/menu offers and promotional savings. Shopee's Help Center currently describes ShopeeFood Affiliate promotion through social-media accounts and affiliate links; this does not by itself confirm permission for independent website placement or API/feed access.
+
+The application therefore asks Shopee to confirm:
+- Whether ShopeeFood Affiliate links may be placed on the FixKembalian website.
+- Whether an official restaurant/menu data feed, API, or other approved integration is available to website publishers.
+- Which approved method should be used if a feed/API is not available.
+
+Until Shopee confirms the website use and data method, the ShopeeFood experience remains a labeled demo and will not scrape or represent illustrative data as live.
+
+### Applicant contact information supplied
+
+- Applicant type: **Undecided**; request guidance on the correct eligible legal route.
+- PIC/operator label: **RakitTeam**.
+- Contact email: **RakitLabs@gmail.com**.
+- Legal applicant identity and phone number: to be completed only as required by Shopee and after applicant-route clarification.
 
 Supporting application materials:
 - `docs/fixkembalian-partner-application-onepager.md`
 - `docs/shopee-affiliate-openapi-outreach-draft.md`
 - `docs/partner-application-checklist.md`
 
-The applicant's legal identity/type, PIC, email, phone, and publisher approval status must be completed truthfully before submission. No partner application has been sent from this repository.
+No partner application has been sent from this repository.
