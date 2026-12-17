@@ -10,16 +10,16 @@ const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 
 function between(startMarker, endMarker) {
   const start = html.indexOf(startMarker);
-  assert.notEqual(start, -1, `Missing source marker: ${startMarker}`);
+  assert.notEqual(start, -1, \`Missing source marker: \${startMarker}\`);
   const end = html.indexOf(endMarker, start);
-  assert.notEqual(end, -1, `Missing source end marker: ${endMarker}`);
+  assert.notEqual(end, -1, \`Missing source end marker: \${endMarker}\`);
   return html.slice(start, end).trim();
 }
 
 test('inline application script parses', () => {
-  const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)];
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
   const inlineScripts = scripts.filter(([, attrs, source]) =>
-    source.trim() && !/\\bsrc\\s*=|\\btype\\s*=\\s*["'](?:module|application\\/json|importmap)/i.test(attrs)
+    source.trim() && !/\bsrc\s*=|\btype\s*=\s*["'](?:module|application\/json|importmap)/i.test(attrs)
   );
   assert.ok(inlineScripts.length > 0, 'Expected an inline application script');
   for (const [, , source] of inlineScripts) {
@@ -28,8 +28,8 @@ test('inline application script parses', () => {
 });
 
 test('recovery URL detection recognizes query and hash recovery markers only', () => {
-  const source = between('function hasRecoveryUrlIndicator()', '\\n\\nlet recoveryMode');
-  const check = (search, hash = '') => new Function('window', `${source}; return hasRecoveryUrlIndicator();`)({
+  const source = between('function hasRecoveryUrlIndicator()', '\n\nlet recoveryMode');
+  const check = (search, hash = '') => new Function('window', \`\${source}; return hasRecoveryUrlIndicator();\`)({
     location: { search, hash }
   });
   assert.equal(check('?reset-password=1'), true);
@@ -40,7 +40,7 @@ test('recovery URL detection recognizes query and hash recovery markers only', (
 });
 
 test('password visibility control toggles input type, accessible label, and icons', () => {
-  const source = between('function toggleLoginPassword()', '\\n\\nconst loginPasswordToggle');
+  const source = between('function toggleLoginPassword()', '\n\nconst loginPasswordToggle');
   const input = { type: 'password' };
   const attrs = {};
   const makeIcon = () => ({
@@ -61,7 +61,7 @@ test('password visibility control toggles input type, accessible label, and icon
       return selector === '.eye-icon' ? eye : selector === '.eye-off-icon' ? eyeOff : null;
     }
   };
-  const toggle = new Function('el', `${source}; return toggleLoginPassword;`)(
+  const toggle = new Function('el', \`\${source}; return toggleLoginPassword;\`)(
     id => id === 'password' ? input : id === 'toggleLoginPassword' ? button : null
   );
 
@@ -82,9 +82,9 @@ test('password visibility control toggles input type, accessible label, and icon
 });
 
 test('recovery event and URL recovery mode take priority over dashboard loading', () => {
-  assert.match(html, /if \\(event === "PASSWORD_RECOVERY"\\) \\{\\s*recoveryMode = true;\\s*showPasswordReset\\(\\);/);
-  assert.match(html, /if \\(recoveryMode \\|\\| hasRecoveryUrlIndicator\\(\\)\\) \\{\\s*showPasswordReset\\(\\);\\s*\\} else if \\(data\\.session\\?\\.user\\)/);
-  assert.match(html, /resetPasswordForEmail\\(email, \\{\\s*redirectTo: window\\.location\\.origin \\+ window\\.location\\.pathname \\+ "\\?reset-password=1"/);
+  assert.match(html, /if \(event === "PASSWORD_RECOVERY"\) \{\s*recoveryMode = true;\s*showPasswordReset\(\);/);
+  assert.match(html, /if \(recoveryMode \|\| hasRecoveryUrlIndicator\(\)\) \{\s*showPasswordReset\(\);\s*\} else if \(data\.session\?\.user\)/);
+  assert.match(html, /resetPasswordForEmail\(email, \{\s*redirectTo: window\.location\.origin \+ window\.location\.pathname \+ "\?reset-password=1"/);
 });
 
 test('PWA cache version is bumped for the authentication fix', () => {
