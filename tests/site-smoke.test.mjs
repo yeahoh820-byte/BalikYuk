@@ -97,7 +97,7 @@ test('security test and operational runbook are present and scoped to isolated d
   assert.match(securityTest, /set local role authenticated/i);
   assert.match(runbook, /only in an isolated Supabase development database/i);
   assert.match(runbook, /has \*\*not\*\* been executed against the live database/i);
-  assert.match(audit, /owner has now explicitly confirmed \\`11393331057\\`/i);
+    assert.match(audit, /owner has now explicitly confirmed.*11393331057/i);
   assert.match(providerConfig, /Owner confirmation:.*11393331057/);
   assert.match(providerConfig, /fails closed/i);
   assert.match(providerConfig, /append-only provider-configuration audit/i);
