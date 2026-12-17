@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12845b">
+<title>Generate Link — FixKembalian</title>
+<meta name="description" content="Demo pemeriksa tautan marketplace FixKembalian. Pembuatan affiliate link belum aktif.">
+<style>
+:root{--g:#12845b;--gd:#0c6d49;--mint:#e8f6ee;--bg:#f6faf7;--ink:#183329;--muted:#6b7d73;--line:#e2ece5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.demo{padding:9px 14px;text-align:center;background:#102b22;color:#e2f3e9;font-size:12px}.demo b{color:#8be0b1}
+.wrap{max-width:850px;margin:auto;padding:20px 18px 70px}.top{display:flex;align-items:center;gap:14px;margin-bottom:24px}.brand{font-weight:850;font-size:23px;letter-spacing:-1px;color:var(--ink);text-decoration:none}.brand span{color:var(--g)}.nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap}.nav a{font-size:12px;color:var(--gd);font-weight:700;text-decoration:none}
+.hero{background:linear-gradient(135deg,#e9fbf2,#fff);border:1px solid #d1fae5;border-radius:24px;padding:30px;margin-bottom:18px}.eyebrow{font-size:11px;font-weight:850;letter-spacing:.8px;color:var(--gd)}h1{font-size:clamp(28px,5vw,42px);letter-spacing:-1.5px;margin:10px 0}.hero p{color:var(--muted);line-height:1.65;margin:0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:23px;margin:16px 0}.panel h2{font-size:18px;margin:0 0 7px}.sub{font-size:12px;color:var(--muted);line-height:1.6}
+label{display:block;font-size:13px;font-weight:750;margin:18px 0 7px}input{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;font:inherit;outline:0}input:focus{border-color:var(--g);box-shadow:0 0 0 3px #12845b18}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}button{border:0;border-radius:11px;background:var(--g);color:#fff;font-weight:750;padding:12px 17px;font:inherit;cursor:pointer}button.secondary{background:var(--mint);color:var(--gd)}button:disabled{opacity:.55;cursor:not-allowed}
+.result{margin-top:17px;border:1px solid var(--line);border-radius:15px;padding:15px;background:#fbfdfb}.result[hidden]{display:none}.status{display:inline-flex;border-radius:99px;background:#e8f6ee;color:#116b48;padding:6px 9px;font-size:11px;font-weight:850}.result h3{font-size:15px;margin:12px 0 5px}.source{overflow-wrap:anywhere;font-size:12px;color:#475569;background:#f8fafc;padding:11px;border-radius:9px}
+.notice{padding:14px 15px;border:1px solid #fde68a;background:#fffbeb;border-radius:12px;color:#92400e;font-size:12px;line-height:1.6;margin:14px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.step b{display:block;font-size:12px;margin-bottom:5px}.step span{font-size:11px;color:var(--muted);line-height:1.5}
+footer{border-top:1px solid var(--line);margin-top:35px;padding-top:18px;color:var(--muted);font-size:11px;line-height:1.7}footer a{color:var(--gd);text-decoration:none}
+@media(max-width:560px){.wrap{padding:14px 12px 55px}.hero{padding:22px 17px}.panel{padding:18px}.top{align-items:flex-start;flex-direction:column}.nav{margin:0}.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo"><b>MODE DEMO</b> — Pemeriksaan tautan saja · Affiliate link belum dibuat</div>
+<div class="wrap">
+<header class="top"><a class="brand" href="./">Fix<span>Kembalian</span></a><nav class="nav" aria-label="Navigasi utama"><a href="./catalog-demo.html">Katalog</a><a href="./generate-link.html">Generate Link</a><a href="./tentang-kami.html">Tentang</a></nav></header>
+<section class="hero"><div class="eyebrow">ALAT BANTU LINK AFFILIATE</div><h1>Satu link, mulai dari sini.</h1><p>Tempel tautan produk dari marketplace untuk memeriksa asal marketplace-nya. Nantinya, setelah integrasi affiliate resmi tersedia, halaman ini bisa membantu membuat tautan affiliate dari satu tempat.</p></section>
+<section class="panel"><h2>Periksa tautan produk</h2><p class="sub">Masukkan URL produk atau tautan pendek marketplace. Demo ini hanya mengenali domain; tidak mengakses produk, mengambil harga, atau mengubah tautan.</p>
+<form id="linkForm"><label for="productUrl">Link produk marketplace</label><input id="productUrl" type="url" inputmode="url" placeholder="https://shopee.co.id/..." autocomplete="url" required><div class="actions"><button type="submit">Periksa Link</button><button class="secondary" type="button" id="clear">Bersihkan</button></div></form>
+<div class="result" id="result" hidden aria-live="polite"><span class="status" id="status">Marketplace dikenali</span><h3 id="marketName">Marketplace</h3><p class="sub" id="message">Tautan sumber berhasil dikenali.</p><div class="source" id="sourceUrl"></div><div class="notice">Pembuatan affiliate link belum aktif. Link di atas tetap merupakan link sumber, bukan link affiliate FixKembalian. Kami baru akan mengaktifkan konversi setelah akses dan izin resmi dari program affiliate terkait tersedia.</div></div>
+</section>
+<section class="panel"><h2>Alur yang sedang disiapkan</h2><div class="steps"><div class="step"><b>1. Tempel link</b><span>Masukkan tautan produk dari marketplace yang didukung.</span></div><div class="step"><b>2. Kenali sumber</b><span>FixKembalian memeriksa domain dan format tautan.</span></div><div class="step"><b>3. Buat affiliate link</b><span>Akan tersedia setelah integrasi resmi dan pengujian atribusi selesai.</span></div></div></section>
+<div class="notice">Jangan masukkan password, kode OTP, atau data akun marketplace di halaman ini.</div>
+<footer>FixKembalian adalah platform independen. Mode ini hanya prototipe pemeriksa URL; belum menghasilkan tautan affiliate, belum melacak klik, dan tidak menyimpan link yang dimasukkan.<br><br><a href="./kebijakan-privasi.html">Privasi</a> · <a href="./syarat-ketentuan.html">Syarat</a> · <a href="./disclosure-affiliate.html">Disclosure Affiliate</a> · <a href="./kontak.html">Kontak</a></footer>
+</div>
+<script>
+'use strict';
+const providers=[
+{name:'Shopee',hosts:['shopee.co.id','shope.ee']},
+{name:'Tokopedia',hosts:['tokopedia.com']},
+{name:'Lazada',hosts:['lazada.co.id','s.lazada.co.id']},
+{name:'TikTok Shop',hosts:['tiktok.com','vt.tiktok.com']},
+{name:'Blibli',hosts:['blibli.com']}
+];
+const form=document.getElementById('linkForm'),input=document.getElementById('productUrl'),result=document.getElementById('result');
+function detectMarketplace(value){
+ let url;try{url=new URL(value.trim());}catch{return {error:'Format URL belum valid. Periksa kembali link yang kamu tempel.'};}
+ if(!['https:','http:'].includes(url.protocol))return {error:'Gunakan tautan dengan protokol http atau https.'};
+ const host=url.hostname.toLowerCase().replace(/^www\./,'');
+ const provider=providers.find(p=>p.hosts.some(h=>host===h||host.endsWith('.'+h)));
+ if(!provider)return {error:'Domain belum dikenali. Gunakan tautan dari Shopee, Tokopedia, Lazada, TikTok Shop, atau Blibli.'};
+ return {provider:provider.name,url:url.href};
+}
+form.addEventListener('submit',event=>{
+ event.preventDefault();
+ const checked=detectMarketplace(input.value);
+ result.hidden=false;
+ if(checked.error){document.getElementById('status').textContent='Perlu diperiksa';document.getElementById('status').style.background='#fff7e6';document.getElementById('status').style.color='#92400e';document.getElementById('marketName').textContent='Tautan belum dikenali';document.getElementById('message').textContent=checked.error;document.getElementById('sourceUrl').textContent=input.value.trim()||'Belum ada link';return;}
+ document.getElementById('status').textContent='Marketplace dikenali';document.getElementById('status').style.background='#e8f6ee';document.getElementById('status').style.color='#116b48';document.getElementById('marketName').textContent=checked.provider;document.getElementById('message').textContent='Domain tautan cocok dengan marketplace yang didukung dalam demo.';document.getElementById('sourceUrl').textContent=checked.url;
+});
+document.getElementById('clear').addEventListener('click',()=>{form.reset();result.hidden=true;input.focus();});
+</script>
+</body></html>
