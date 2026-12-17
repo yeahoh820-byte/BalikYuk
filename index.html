@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#159b67">
 <link rel="manifest" href="./manifest.json">
 <title>FixKembalian — Belanja, Cashback Kembali!</title>
-<meta name="description" content="Ajukan produk Shopee, belanja melalui link affiliate FixKembalian, dan dapatkan cashback dari komisi yang benar-benar diterima serta tervalidasi.">
+<meta name="description" content="Dapatkan cashback 30% dari komisi affiliate yang benar-benar diterima dan divalidasi FixKembalian.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="FixKembalian — Belanja, Cashback Kembali!">
-<meta property="og:description" content="Cashback transparan dari komisi affiliate aktual yang berhasil diterima dan divalidasi.">
+<meta property="og:description" content="Cashback buyer 30% dari komisi affiliate aktual yang berhasil diterima dan divalidasi.">
 <meta name="twitter:card" content="summary">
 <style>
 :root{--green:#159b67;--green2:#0d8054;--mint:#e9f8f0;--ink:#172b25;--muted:#718078;--line:#e5eee9;--surface:#fff;--bg:#f5faf7;--navy:#102b22;--shadow:0 14px 40px rgba(20,65,45,.08)}
@@ -234,7 +234,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
   <div class="welcome-hero">
     <div class="pill">CASHBACK DARI KOMISI AFFILIATE</div>
     <h1>Belanja nyaman,<br>cashback kembali.</h1>
-    <p>Belanja lewat FixKembalian. Cashback diberikan dari komisi affiliate yang berhasil diterima dan divalidasi.</p>
+    <p>Belanja lewat FixKembalian. Dapatkan cashback sebesar 30% dari komisi affiliate yang benar-benar diterima dan divalidasi.</p>
     <div class="hero-actions">
       <button onclick="showAuth('signup')">Buat akun <span aria-hidden="true">→</span></button>
       <button class="secondary" onclick="showAuth('login')">Masuk</button>
@@ -256,6 +256,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
   <div class="card public-faq" id="faq">
     <h2>Pertanyaan yang sering diajukan</h2>
     <p class="faq-intro">Biar jelas sebelum kamu mulai menggunakan FixKembalian.</p>
+    <details>
+      <summary>Berapa cashback yang diterima buyer?</summary>
+      <p>Buyer menerima 30% dari komisi affiliate yang benar-benar diterima dan divalidasi FixKembalian, bukan 30% dari harga produk. Contoh: jika komisi affiliate yang valid sebesar Rp10.000, cashback buyer adalah Rp3.000 dan 70% sisanya menjadi pendapatan platform. Jika transaksi tidak terlacak atau tidak menghasilkan komisi, tidak ada cashback.</p>
+    </details>
     <details>
       <summary>Bagaimana cara mendapatkan cashback?</summary>
       <p>Pilih produk di Shopee, ajukan link produk melalui akun FixKembalian, lalu tunggu admin menyiapkan link affiliate. Lakukan pembelian melalui link yang disediakan agar transaksi berpeluang terlacak.</p>
@@ -368,10 +372,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
     <p>Belanja lewat FixKembalian dan nikmati cashback untuk transaksi yang memenuhi syarat.</p>
     <div class="cashback-rate">
       <span>DASAR PERHITUNGAN</span>
-      <strong>Komisi aktual</strong>
-      <small>yang berhasil diterima dan divalidasi</small>
+      <strong>30% komisi</strong>
+      <small>untuk buyer setelah komisi diterima dan divalidasi</small>
     </div>
-    <p class="cashback-footnote">Nominal cashback dapat berbeda pada setiap transaksi dan tidak dijamin sebelum komisi affiliate tervalidasi.</p>
+    <p class="cashback-footnote">Cashback dihitung dari komisi affiliate aktual, bukan dari harga produk. Contoh komisi valid Rp10.000 menghasilkan cashback Rp3.000. Cashback hanya masuk setelah validasi.</p>
   </div>
   </section>
   <section class="app-page hidden" id="page-products">
@@ -478,7 +482,7 @@ function clearMessage() {
 function showGuestFeature(key) {
   const items = {
     products: ["Produk pilihan", "Ajukan produk Shopee yang ingin kamu beli. Admin akan memeriksa dan menyiapkan link belanja jika tersedia.", "Produk yang diajukan tidak otomatis menghasilkan cashback. Cashback hanya muncul jika transaksi terlacak dan komisi affiliate tervalidasi."],
-    cashback: ["Cashback transparan", "Cashback dihitung dari komisi affiliate yang benar-benar diterima dan divalidasi FixKembalian.", "Nominal cashback tidak tetap. Jika transaksi tidak terlacak atau komisi tidak diterima, cashback juga tidak diberikan."],
+    cashback: ["Cashback 30% untuk buyer", "Buyer menerima 30% dari komisi affiliate yang benar-benar diterima dan divalidasi FixKembalian.", "Contoh: komisi valid Rp10.000 menghasilkan cashback Rp3.000. Persentase ini dihitung dari komisi, bukan harga produk. Jika komisi tidak diterima, tidak ada cashback."],
     wallet: ["Dompet cashback", "Saldo menampilkan cashback yang sudah tervalidasi. Saldo dapat diajukan untuk penarikan sesuai ketentuan.", "Minimal penarikan Rp25.000. Proses penarikan dilakukan manual oleh admin."],
     how: ["Cara kerja", "Pilih produk, ajukan link, belanja melalui link affiliate yang disediakan, lalu tunggu validasi komisi.", "Setelah komisi diterima dan disetujui, cashback masuk ke saldo akunmu."]
   };
