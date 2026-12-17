@@ -19,6 +19,13 @@ The current branch preview is available at:
 
 The intended public domain is https://fixkembalian.pages.dev/; production has not been deployed.
 
+## Technical and partner-readiness documents
+
+- [Marketplace API application brief](docs/marketplace-api-application-brief.md)
+- [Marketplace data contract](docs/marketplace-data-contract.md)
+- [Marketplace onboarding checklist](docs/marketplace-onboarding-checklist.md)
+- [Security readiness audit](docs/security-readiness-audit.md) — read-only review; findings and launch gates, not a penetration-test certification.
+
 ## Current product status
 
 The public catalog is a static prototype using illustrative sample data. It does not currently connect to live marketplace catalogs, retrieve real-time prices or stock, generate product-specific affiliate links, process checkout, or validate commission in real time.
