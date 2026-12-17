@@ -5,7 +5,7 @@
 
 begin;
 
-select plan(15);
+select plan(16);
 
 -- A UUID with no profiles row represents an authenticated ordinary user.
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000099', true);
@@ -62,6 +62,10 @@ select throws_ok(
 );
 
 -- Confirm anonymous execution is denied at the database privilege layer too.
+select ok(
+  not has_function_privilege('anon', 'public.is_admin()'::regprocedure, 'EXECUTE'),
+  'anon cannot execute is_admin'
+);
 select ok(
   not has_function_privilege('anon', 'public.admin_create_affiliate_commission(uuid,text,text,numeric,uuid,text,text,text)'::regprocedure, 'EXECUTE'),
   'anon cannot execute admin_create_affiliate_commission'
