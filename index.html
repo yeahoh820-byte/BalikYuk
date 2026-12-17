@@ -159,6 +159,11 @@ header{padding:8px 2px 22px}
 .auth-help{display:flex;justify-content:flex-end;margin:-7px 0 18px;font-size:13px}
 .auth-help button,.auth-switch{padding:0;background:transparent;color:var(--green2);box-shadow:none;font-size:13px;text-decoration:underline;text-underline-offset:3px}
 .auth-help button:hover,.auth-switch:hover{background:transparent;transform:none;box-shadow:none}
+.password-field{position:relative}
+.password-field input{padding-right:56px}
+.password-toggle{position:absolute;right:8px;top:31px;transform:translateY(-50%);width:40px;height:40px;padding:0;display:grid;place-items:center;background:transparent;color:#64756c;box-shadow:none;border-radius:10px}
+.password-toggle:hover{background:#edf5f0;color:var(--green2);box-shadow:none;transform:translateY(-50%)}
+.password-toggle:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .auth-secondary{margin-top:12px}
 #forgotPanel,#resetPanel{max-width:480px;margin:28px auto}
 #forgotPanel h2,#resetPanel h2{font-size:24px}
@@ -245,7 +250,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
   <form id="authForm">
     <div id="nameField" class="hidden"><label for="name">Nama lengkap</label><input id="name" placeholder="Nama kamu" autocomplete="name"></div>
     <label for="email">Email</label><input id="email" type="email" required autocomplete="email" placeholder="nama@email.com">
-    <label for="password">Password</label><input id="password" type="password" minlength="8" required autocomplete="current-password" placeholder="Minimal 8 karakter">
+    <label for="password">Password</label>
+    <div class="password-field">
+      <input id="password" type="password" minlength="8" required autocomplete="current-password" placeholder="Minimal 8 karakter">
+      <button class="password-toggle" id="toggleLoginPassword" type="button" aria-label="Tampilkan password" aria-pressed="false" title="Tampilkan password" onclick="toggleLoginPassword()">
+        <svg class="eye-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg class="eye-off-icon hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.1 3.8"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/></svg>
+      </button>
+    </div>
     <div id="forgotLink" class="auth-help"><button type="button" onclick="showForgotPassword()">Lupa password?</button></div>
     <button id="submitBtn" type="submit">Masuk</button>
   </form>
@@ -383,6 +395,18 @@ let withdrawalRequestKey = null;
 let withdrawalRequestFingerprint = null;
 
 const el = id => document.getElementById(id);
+function toggleLoginPassword() {
+  const input = el("password");
+  const button = el("toggleLoginPassword");
+  const visible = input.type === "password";
+  input.type = visible ? "text" : "password";
+  button.setAttribute("aria-pressed", String(visible));
+  button.setAttribute("aria-label", visible ? "Sembunyikan password" : "Tampilkan password");
+  button.title = visible ? "Sembunyikan password" : "Tampilkan password";
+  button.querySelector(".eye-icon").classList.toggle("hidden", visible);
+  button.querySelector(".eye-off-icon").classList.toggle("hidden", !visible);
+}
+
 
 function message(text) {
   el("message").textContent = text;
