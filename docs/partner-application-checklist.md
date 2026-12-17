@@ -32,8 +32,10 @@ Shopee's individual affiliate terms expressly recognize websites as eligible med
 - [x] PIC/operator label supplied: RakitTeam.
 - [x] Contact email supplied: RakitLabs@gmail.com.
 - [ ] Phone number supplied if required.
-- [ ] Confirm NIB holder/classification and whether Shopee needs it for individual registration.
-- [ ] Website preview is accessible and does not impersonate Shopee.
+- [x] NIB excerpt reviewed: named holder, micro-business scale, and KBLI recorded.
+- [ ] Confirm the exact OSS “Jenis Pelaku Usaha” field and whether Shopee needs the NIB for individual registration.
+- [x] Cloudflare Pages preview deployment completed successfully for commit `5e8234247bc092195427eff35d32bb860ea41619`; use the stable branch preview URL in the application. External access should still be manually opened once before sending.
+- [ ] Website preview is reviewed in a normal browser and does not impersonate Shopee.
 - [ ] Production domain status is accurately described.
 - [x] One-page product / use-case summary prepared.
 - [x] OpenAPI draft and security safeguards available as technical evidence.
@@ -86,3 +88,8 @@ Travel and digital top-ups remain future roadmap items. Mention them only as fut
 - Affiliate account/publisher ID, if requested.
 - Confirm the preview links are still accessible and match the latest branch build.
 - Confirm production domain status; do not imply production is live if it is not.
+
+
+## Official first-contact route
+
+Shopee Help Center's account-security article lists `affiliates.id@shopee.com` as an official Shopee Affiliate email. Use it only to ask for the correct Open API application channel / routing. Do not assume it is the API credential issuance team, and do not send OTP, PIN, passwords, or API secrets.
