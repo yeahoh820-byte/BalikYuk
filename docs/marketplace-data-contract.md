@@ -9,7 +9,10 @@ This contract is the proposed normalized boundary between marketplace-specific i
 - `canonical_group_id`: internal identifier for a product model/variant believed to be equivalent across stores.
 - `title`, `brand`, `model`, `variant`: normalized identity fields.
 - `category`, `attributes`: searchable category and structured specifications.
-- `identity_confidence`: `verified`, `probable`, or `unmatched`. Do not merge offers solely because their titles look similar.\n- `identity`: strict comparison tuple containing normalized `brand`, `model`, `variant`, and material `attributes` (for example capacity, size, color, connectivity, bundle count, or generation).\n- A comparison group is valid only when all required identity fields are present and equal. Missing/unknown material attributes mean `unmatched`; do not treat null as a wildcard. A shared legacy group ID or similar title is not sufficient evidence to compare offers.\n- Normalize whitespace/case and attribute-key ordering before comparing. Preserve meaningful distinctions such as 128 GB vs 256 GB, black vs white, single item vs bundle, and model generations.
+- `identity_confidence`: `verified`, `probable`, or `unmatched`. Do not merge offers solely because their titles look similar.
+- `identity`: strict comparison tuple containing normalized `brand`, `model`, `variant`, and material `attributes` (for example capacity, size, color, connectivity, bundle count, or generation).
+- A comparison group is valid only when all required identity fields are present and equal. Missing/unknown material attributes mean `unmatched`; do not treat null as a wildcard. A shared legacy group ID or similar title is not sufficient evidence to compare offers.
+- Normalize whitespace/case and attribute-key ordering before comparing. Preserve meaningful distinctions such as 128 GB vs 256 GB, black vs white, single item vs bundle, and model generations.
 
 ### Offer
 - `id`, `product_id`, `marketplace`, `seller_id`, `seller_name`.
