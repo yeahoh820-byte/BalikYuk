@@ -318,7 +318,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
     <label for="password">Password</label>
     <div class="password-field">
       <input id="password" type="password" minlength="8" required autocomplete="current-password" placeholder="Minimal 8 karakter">
-      <button class="password-toggle" id="toggleLoginPassword" type="button" aria-label="Tampilkan password" aria-pressed="false" title="Tampilkan password" onclick="toggleLoginPassword()">
+      <button class="password-toggle" id="toggleLoginPassword" type="button" aria-label="Tampilkan password" aria-pressed="false" title="Tampilkan password">
         <svg class="eye-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
         <svg class="eye-off-icon hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.1 3.8"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/></svg>
       </button>
@@ -454,7 +454,15 @@ const SUPABASE_KEY =
 let db = null;
 let mode = "login";
 let currentUser = null;
-let recoveryMode = new URLSearchParams(window.location.search).get("reset-password") === "1";
+function hasRecoveryUrlIndicator() {
+  const query = new URLSearchParams(window.location.search);
+  const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  return query.get("reset-password") === "1" ||
+    query.get("type") === "recovery" ||
+    hash.get("type") === "recovery";
+}
+
+let recoveryMode = hasRecoveryUrlIndicator();
 
 let withdrawalRequestKey = null;
 let withdrawalRequestFingerprint = null;
@@ -463,14 +471,25 @@ const el = id => document.getElementById(id);
 function toggleLoginPassword() {
   const input = el("password");
   const button = el("toggleLoginPassword");
+  if (!input || !button) return;
+
   const visible = input.type === "password";
   input.type = visible ? "text" : "password";
   button.setAttribute("aria-pressed", String(visible));
   button.setAttribute("aria-label", visible ? "Sembunyikan password" : "Tampilkan password");
   button.title = visible ? "Sembunyikan password" : "Tampilkan password";
-  button.querySelector(".eye-icon").classList.toggle("hidden", visible);
-  button.querySelector(".eye-off-icon").classList.toggle("hidden", !visible);
+
+  const eyeIcon = button.querySelector(".eye-icon");
+  const eyeOffIcon = button.querySelector(".eye-off-icon");
+  if (eyeIcon) eyeIcon.classList.toggle("hidden", visible);
+  if (eyeOffIcon) eyeOffIcon.classList.toggle("hidden", !visible);
 }
+
+const loginPasswordToggle = el("toggleLoginPassword");
+if (loginPasswordToggle) {
+  loginPasswordToggle.addEventListener("click", toggleLoginPassword);
+}
+window.toggleLoginPassword = toggleLoginPassword;
 
 
 function message(text) {
@@ -1810,6 +1829,7 @@ async function startApp() {
 
   db.auth.onAuthStateChange((event, session) => {
     if (event === "PASSWORD_RECOVERY") {
+      recoveryMode = true;
       showPasswordReset();
     }
   });
@@ -1821,7 +1841,9 @@ async function startApp() {
     return;
   }
 
-  if (recoveryMode && data.session?.user) {
+  // URL pemulihan harus selalu menang atas tampilan dashboard.
+  // Supabase juga mengirim PASSWORD_RECOVERY setelah token pemulihan dikenali.
+  if (recoveryMode || hasRecoveryUrlIndicator()) {
     showPasswordReset();
   } else if (data.session?.user) {
     await loadDashboard(data.session.user);
