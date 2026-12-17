@@ -9,7 +9,7 @@ This contract is the proposed normalized boundary between marketplace-specific i
 - `canonical_group_id`: internal identifier for a product model/variant believed to be equivalent across stores.
 - `title`, `brand`, `model`, `variant`: normalized identity fields.
 - `category`, `attributes`: searchable category and structured specifications.
-- `identity_confidence`: `verified`, `probable`, or `unmatched`. Do not merge offers solely because their titles look similar.
+- `identity_confidence`: `verified`, `probable`, or `unmatched`. Do not merge offers solely because their titles look similar.\n- `identity`: strict comparison tuple containing normalized `brand`, `model`, `variant`, and material `attributes` (for example capacity, size, color, connectivity, bundle count, or generation).\n- A comparison group is valid only when all required identity fields are present and equal. Missing/unknown material attributes mean `unmatched`; do not treat null as a wildcard. A shared legacy group ID or similar title is not sufficient evidence to compare offers.\n- Normalize whitespace/case and attribute-key ordering before comparing. Preserve meaningful distinctions such as 128 GB vs 256 GB, black vs white, single item vs bundle, and model generations.
 
 ### Offer
 - `id`, `product_id`, `marketplace`, `seller_id`, `seller_name`.
@@ -43,7 +43,7 @@ A delivery quote is address- and service-dependent. Do not store or expose a ful
 2. Show marketplace-reported product price as the product price; do not label it as a checkout total.
 3. Do not show combined product-plus-shipping total in product cards or claim an offer is cheapest overall unless a future, explicit comparison view has reliable destination-specific shipping data.
 4. Compare offers only within a confidently matched model and variant. Show uncertainty rather than implying equivalence.
-5. Show source and last-updated time. Mark stale product prices clearly and avoid presenting them as current.
+5. Show source and last-updated time from actual `observed_at` metadata. Mark stale product prices clearly and avoid presenting them as current. If no source timestamp exists, display “Waktu pembaruan tidak tersedia”; never invent a timestamp. Demo timestamps must be visibly illustrative.
 6. Calculate cashback estimate from affiliate commission using the configured cashback share (initially 30%); never derive cashback from product price.
 7. Cashback is a primary, prominent value proposition, displayed separately from product price and clearly marked as estimated until attribution and commission are validated. If a percentage is shown, calculate it per offer as `estimated_cashback / price_amount * 100`; it describes cashback as a share of listing price, not the affiliate commission rate.
 
