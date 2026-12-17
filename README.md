@@ -8,8 +8,8 @@ FixKembalian is an independent product discovery and comparison platform concept
 
 The current branch preview is available at:
 
-- Preview home: https://feature-fixkembalian-catalog.fixkembalian.pages.dev/
-- Catalog prototype: https://feature-fixkembalian-catalog.fixkembalian.pages.dev/catalog-demo.html
+- Preview home: https://f415b0a5.fixkembalian.pages.dev/
+- Catalog prototype: https://f415b0a5.fixkembalian.pages.dev/catalog-demo.html
 - Partner/API information: https://feature-fixkembalian-catalog.fixkembalian.pages.dev/mitra.html
 - About: https://feature-fixkembalian-catalog.fixkembalian.pages.dev/tentang-kami.html
 - Privacy: https://feature-fixkembalian-catalog.fixkembalian.pages.dev/kebijakan-privasi.html
@@ -33,7 +33,7 @@ The intended public domain is https://fixkembalian.pages.dev/; production has no
 
 ## Current product status
 
-The public catalog is a static prototype using illustrative sample data. It does not currently connect to live marketplace catalogs, retrieve real-time prices or stock, generate product-specific affiliate links, process checkout, or validate commission in real time.
+The public catalog is a static prototype using illustrative sample data. It does not currently connect to live marketplace catalogs, retrieve real-time prices or stock, generate product-specific affiliate links, process checkout, or validate commission in real time. The demo catalog currently contains 54 illustrative offers across nine categories: electronics, clothing, footwear, automotive, home, beauty, sports, mother & child, and daily essentials. Category and marketplace filters are available; all sample prices and cashback values remain clearly marked as non-live illustrations.
 
 Marketplace integrations will remain disabled until the relevant affiliate program, promotional media property, official API/feed access, and tracking/attribution tests are approved and completed.
 
