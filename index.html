@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#159b67">
 <link rel="manifest" href="./manifest.json">
-<title>FixKembalian — Belanja, Cashback Kembali!</title>
+<title>FixKembalian — Cari, Bandingkan, Cashback</title>
+<meta name="description" content="Platform independen untuk membantu mencari dan membandingkan penawaran produk lintas marketplace serta memahami estimasi cashback affiliate. Katalog saat ini berupa demo.">
 <style>
 :root{--green:#159b67;--green2:#0d8054;--mint:#e9f8f0;--ink:#172b25;--muted:#718078;--line:#e5eee9;--surface:#fff;--bg:#f5faf7;--navy:#102b22;--shadow:0 14px 40px rgba(20,65,45,.08)}
 *{box-sizing:border-box}
@@ -198,34 +199,36 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
 .product-entry .archive-label{margin-top:10px;color:#75857b}
 .rejected-notice{background:#fff4f3;border-color:#f3d9d6;color:#8b4843}
 
+.public-nav{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap}.public-nav a{font-size:12px;color:#476354;text-decoration:none;font-weight:700}.public-nav a:hover{color:var(--green2);text-decoration:underline;text-underline-offset:4px}footer a{color:var(--green2);text-decoration:none;margin:0 4px}footer a:hover{text-decoration:underline}@media(max-width:700px){header{align-items:flex-start;flex-direction:column;gap:10px}.public-nav{justify-content:flex-start;gap:9px 13px}}
 </style>
 </head>
 <body>
 <main>
 <header>
-  <div class="logo">Balik<span>Yuk</span></div>
-  <div class="small"><strong>● CASHBACK BETA</strong></div>
+  <div class="logo">Fix<span>Kembalian</span></div>
+  <nav class="public-nav" aria-label="Navigasi utama"><a href="./catalog-demo.html">Katalog demo</a><a href="./tentang-kami.html">Tentang</a><a href="./kebijakan-privasi.html">Privasi</a><a href="./syarat-ketentuan.html">Syarat</a><a href="./kontak.html">Kontak</a></nav>
 </header>
 
 <section id="welcome" class="welcome-shell">
   <div class="welcome-hero">
     <div class="pill">CASHBACK DARI KOMISI AFFILIATE</div>
-    <h1>Belanja nyaman,<br>cashback kembali.</h1>
-    <p>Belanja lewat FixKembalian. Cashback diberikan dari komisi affiliate yang berhasil diterima dan divalidasi.</p>
+    <h1>Cari sekali, bandingkan otomatis,<br>cashback kembali.</h1>
+    <p>FixKembalian adalah platform independen untuk membantu membandingkan penawaran produk dan memahami estimasi cashback affiliate. Coba pengalaman pencarian melalui katalog demo kami.</p>
     <div class="hero-actions">
-      <button onclick="showAuth('signup')">Buat akun <span aria-hidden="true">→</span></button>
+      <button onclick="window.location.href='./catalog-demo.html'">Jelajahi katalog demo <span aria-hidden="true">→</span></button>
+      <button class="secondary" onclick="showAuth('signup')">Buat akun</button>
       <button class="secondary" onclick="showAuth('login')">Masuk</button>
     </div>
-    <div class="welcome-footnote">Transparan · Tanpa janji cashback tetap</div>
+    <div class="welcome-footnote">Katalog demo · Data ilustrasi · Integrasi marketplace belum aktif</div>
   </div>
   <div class="public-trust" aria-label="Prinsip FixKembalian">
-    <article><strong>Berbasis komisi aktual</strong><p>Cashback berasal dari komisi affiliate yang benar-benar diterima.</p></article>
-    <article><strong>Melalui proses validasi</strong><p>Saldo baru bertambah setelah transaksi dan komisi diperiksa.</p></article>
-    <article><strong>Tanpa janji berlebihan</strong><p>Nominal dapat berbeda sesuai produk, promo, dan hasil transaksi.</p></article>
+    <article><strong>Pencarian lintas marketplace</strong><p>Konsep pencarian untuk melihat penawaran dari beberapa marketplace dalam satu tampilan.</p></article>
+    <article><strong>Perbandingan lebih jelas</strong><p>Produk dibandingkan berdasarkan kecocokan model dan varian, bukan sekadar judul mirip.</p></article>
+    <article><strong>Estimasi yang transparan</strong><p>Cashback dihitung dari estimasi komisi affiliate dan baru menjadi saldo setelah validasi.</p></article>
   </div>
   <div class="feature-heading"><strong>Jelajahi FixKembalian</strong><span class="small">Pilih fitur untuk melihat detail</span></div>
   <div class="feature-menu">
-    <button class="feature-button" onclick="showGuestFeature('products')"><span class="feature-symbol">⌕</span><span><strong>Produk</strong><small>Temukan barang pilihan</small></span><b>›</b></button>
+    <button class="feature-button" onclick="window.location.href='./catalog-demo.html'"><span class="feature-symbol">⌕</span><span><strong>Katalog demo</strong><small>Coba pencarian produk</small></span><b>›</b></button>
     <button class="feature-button" onclick="showGuestFeature('cashback')"><span class="feature-symbol">↩</span><span><strong>Cashback</strong><small>Lihat cara saldo bertambah</small></span><b>›</b></button>
     <button class="feature-button" onclick="showGuestFeature('wallet')"><span class="feature-symbol">▣</span><span><strong>Dompet</strong><small>Saldo dan penarikan</small></span><b>›</b></button>
     <button class="feature-button" onclick="showGuestFeature('how')"><span class="feature-symbol">ⓘ</span><span><strong>Cara kerja</strong><small>4 langkah sederhana</small></span><b>›</b></button>
@@ -300,10 +303,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
     <p>Belanja lewat FixKembalian dan nikmati cashback untuk transaksi yang memenuhi syarat.</p>
     <div class="cashback-rate">
       <span>ESTIMASI CASHBACK</span>
-      <strong>1,5%–3%</strong>
-      <small>dari harga produk*</small>
+      <strong>Berdasarkan komisi</strong>
+      <small>bukan persentase tetap dari harga produk</small>
     </div>
-    <p class="cashback-footnote">*Estimasi ilustrasi. Persentase dan nominal akhir dapat berbeda mengikuti produk, promo, serta transaksi yang berhasil diverifikasi.</p>
+    <p class="cashback-footnote">Estimasi per penawaran hanya dapat ditampilkan jika informasi komisi tersedia. Cashback bukan potongan harga langsung dan saldo hanya bertambah setelah transaksi serta komisi tervalidasi.</p>
   </div>
   </section>
   <section class="app-page hidden" id="page-products">
@@ -365,7 +368,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
 </section>
 
 <div id="message" class="notice hidden"></div>
-<footer class="small">FixKembalian Beta · Cashback dihitung dari komisi affiliate aktual · Sistem masih dalam tahap pengujian.</footer>
+<footer class="small">FixKembalian · Platform independen · Katalog saat ini berupa data demo.<br><a href="./tentang-kami.html">Tentang Kami</a> · <a href="./kebijakan-privasi.html">Kebijakan Privasi</a> · <a href="./syarat-ketentuan.html">Syarat &amp; Ketentuan</a> · <a href="./disclosure-affiliate.html">Disclosure Affiliate</a> · <a href="./kontak.html">Kontak</a></footer>
 </main>
 <script>
 const SUPABASE_URL =
@@ -397,10 +400,10 @@ function clearMessage() {
 
 function showGuestFeature(key) {
   const items = {
-    products: ["Produk pilihan", "Ajukan produk Shopee yang ingin kamu beli. Admin akan memeriksa dan menyiapkan link belanja jika tersedia.", "Produk yang diajukan tidak otomatis menghasilkan cashback. Cashback hanya muncul jika transaksi terlacak dan komisi affiliate tervalidasi."],
-    cashback: ["Cashback transparan", "Cashback buyer dihitung sebesar 30% dari komisi affiliate yang benar-benar diterima dan divalidasi FixKembalian.", "Contoh: komisi Rp10.000 menghasilkan cashback Rp3.000. Jika komisi Rp0 atau ditolak, cashback juga Rp0."],
+    products: ["Katalog produk", "Katalog demo FixKembalian memperlihatkan konsep pencarian dan perbandingan penawaran lintas marketplace.", "Data katalog saat ini hanya ilustrasi. Belum ada harga live, stok live, tautan affiliate produk, atau integrasi marketplace aktif."],
+    cashback: ["Cashback transparan", "Estimasi cashback dihitung dari perkiraan komisi affiliate yang memenuhi syarat, bukan dari persentase tetap harga produk.", "Nominal estimasi dapat berubah. Cashback baru dapat dibukukan setelah transaksi teratribusi dan komisi diterima serta divalidasi."],
     wallet: ["Dompet cashback", "Saldo menampilkan cashback yang sudah tervalidasi. Saldo dapat diajukan untuk penarikan sesuai ketentuan.", "Minimal penarikan Rp25.000. Proses penarikan dilakukan manual oleh admin."],
-    how: ["Cara kerja", "Pilih produk, ajukan link, belanja melalui link affiliate yang disediakan, lalu tunggu validasi komisi.", "Setelah komisi diterima dan disetujui, cashback masuk ke saldo akunmu."]
+    how: ["Cara kerja", "Rencana alur layanan: cari produk, bandingkan penawaran yang setara, lanjut ke mitra melalui tautan affiliate resmi, lalu tunggu validasi komisi.", "Katalog yang tersedia saat ini adalah prototipe demo. Alur pembelian dan cashback lintas marketplace belum aktif."]
   };
   const item = items[key] || items.how;
   el("welcome").classList.add("hidden");
