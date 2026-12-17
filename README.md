@@ -22,6 +22,7 @@ The intended public domain is https://fixkembalian.pages.dev/; production has no
 ## Technical and partner-readiness documents
 
 - [Competitive benchmark: Banding and FixKembalian strategy](docs/competitive-benchmark-banding.md)
+- [Financial ledger gap analysis](docs/financial-ledger-gap-analysis.md) — read-only review of idempotency, reversals, wallet reconciliation, and withdrawal safety.
 - [Marketplace API application brief](docs/marketplace-api-application-brief.md)
 - [Marketplace data contract](docs/marketplace-data-contract.md)
 - [Marketplace onboarding checklist](docs/marketplace-onboarding-checklist.md)
