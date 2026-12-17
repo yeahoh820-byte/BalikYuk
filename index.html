@@ -169,6 +169,9 @@ header{padding:8px 2px 22px}
 .password-toggle{position:absolute;right:8px;top:31px;transform:translateY(-50%);width:40px;height:40px;padding:0;display:grid;place-items:center;background:transparent;color:#64756c;box-shadow:none;border-radius:10px}
 .password-toggle:hover{background:#edf5f0;color:var(--green2);box-shadow:none;transform:translateY(-50%)}
 .password-toggle:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+/* Keep the eye control compact so it never blocks password entry. */
+#auth #toggleLoginPassword{width:40px;min-width:40px;max-width:40px;height:40px;z-index:2;pointer-events:auto}
+#auth .password-field input{position:relative;z-index:1;}
 .public-faq{padding:22px 24px}
 .public-faq h2{margin-bottom:8px}
 .public-faq .faq-intro{margin-bottom:16px}
