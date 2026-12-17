@@ -2,9 +2,9 @@
 
 **Version:** 1.2  
 **Status:** Early-stage prototype seeking website/media review and an approved pilot  
-**Website preview:** https://920aaa95.fixkembalian.pages.dev/  
-**Shopping catalog demo:** https://920aaa95.fixkembalian.pages.dev/catalog-demo.html  
-**Savings hub concept:** https://920aaa95.fixkembalian.pages.dev/berburu-hemat.html  
+**Website preview:** https://feature-fixkembalian-catalog.fixkembalian.pages.dev/  
+**Shopping catalog demo:** https://feature-fixkembalian-catalog.fixkembalian.pages.dev/catalog-demo.html  
+**Savings hub concept:** https://feature-fixkembalian-catalog.fixkembalian.pages.dev/berburu-hemat.html  
 **Source repository:** https://github.com/yeahoh820-byte/BalikYuk
 
 ## 1. What FixKembalian does
