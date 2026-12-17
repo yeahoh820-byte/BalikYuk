@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#159b67">
 <link rel="manifest" href="./manifest.json">
 <title>FixKembalian — Belanja, Cashback Kembali!</title>
-<meta name="description" content="Dapatkan cashback 30% dari komisi affiliate yang benar-benar diterima dan divalidasi FixKembalian.">
+<meta name="description" content="Lihat estimasi cashback dari belanja produk pilihanmu. Nominal aktual mengikuti hasil transaksi dan proses validasi.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="FixKembalian — Belanja, Cashback Kembali!">
-<meta property="og:description" content="Cashback buyer 30% dari komisi affiliate aktual yang berhasil diterima dan divalidasi.">
+<meta property="og:description" content="Estimasi cashback belanja dari komisi affiliate aktual yang berhasil diterima dan divalidasi.">
 <meta name="twitter:card" content="summary">
 <style>
 :root{--green:#159b67;--green2:#0d8054;--mint:#e9f8f0;--ink:#172b25;--muted:#718078;--line:#e5eee9;--surface:#fff;--bg:#f5faf7;--navy:#102b22;--shadow:0 14px 40px rgba(20,65,45,.08)}
@@ -239,7 +239,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
   <div class="welcome-hero">
     <div class="pill">CASHBACK DARI KOMISI AFFILIATE</div>
     <h1>Belanja nyaman,<br>cashback kembali.</h1>
-    <p>Belanja lewat FixKembalian. Dapatkan cashback sebesar 30% dari komisi affiliate yang benar-benar diterima dan divalidasi.</p>
+    <p>Belanja lewat FixKembalian dan dapatkan kesempatan menerima cashback. Lihat estimasinya, lalu pantau saldo setelah transaksi divalidasi.</p>
     <div class="hero-actions">
       <button onclick="showAuth('signup')">Buat akun <span aria-hidden="true">→</span></button>
       <button class="secondary" onclick="showAuth('login')">Masuk</button>
@@ -262,8 +262,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
     <h2>Pertanyaan yang sering diajukan</h2>
     <p class="faq-intro">Biar jelas sebelum kamu mulai menggunakan FixKembalian.</p>
     <details>
-      <summary>Berapa cashback yang diterima buyer?</summary>
-      <p>Buyer menerima 30% dari komisi affiliate yang benar-benar diterima dan divalidasi FixKembalian; 70% sisanya menjadi pendapatan platform. Persentase dihitung dari komisi, bukan harga produk. Cashback dibulatkan ke bawah ke rupiah penuh dan selisih pembulatan masuk ke bagian platform. Contoh: komisi valid Rp10.000 menghasilkan cashback buyer Rp3.000 dan pendapatan platform Rp7.000. Jika transaksi tidak terlacak atau tidak menghasilkan komisi, tidak ada cashback.</p>
+      <summary>Berapa estimasi cashback yang bisa didapat?</summary>
+      <p>Nominal cashback berbeda-beda untuk setiap produk dan transaksi. Sebagai ilustrasi, untuk produk seharga Rp113.900, estimasi cashback bisa sekitar Rp1.366 (±1,2% dari harga produk). Ini bukan nominal pasti: hasil aktual dapat lebih kecil, lebih besar, atau Rp0, tergantung komisi yang benar-benar diterima dan hasil validasi. Jika transaksi tidak terlacak atau tidak menghasilkan komisi, tidak ada cashback.</p>
     </details>
     <details>
       <summary>Bagaimana cara mendapatkan cashback?</summary>
@@ -377,10 +377,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
     <p>Belanja lewat FixKembalian dan nikmati cashback untuk transaksi yang memenuhi syarat.</p>
     <div class="cashback-rate">
       <span>DASAR PERHITUNGAN</span>
-      <strong>30% komisi</strong>
-      <small>untuk buyer setelah komisi diterima dan divalidasi</small>
+      <strong>± Rp1.366</strong>
+      <small>contoh estimasi untuk produk seharga Rp113.900</small>
     </div>
-    <p class="cashback-footnote">Cashback dihitung dari komisi affiliate aktual, bukan dari harga produk. Contoh komisi valid Rp10.000 menghasilkan cashback Rp3.000. Cashback hanya masuk setelah validasi.</p>
+    <p class="cashback-footnote">Contoh estimasi setara sekitar 1,2% dari harga produk. Nominal sebenarnya bisa berbeda atau Rp0, dan hanya masuk ke saldo setelah komisi diterima serta divalidasi.</p>
   </div>
   </section>
   <section class="app-page hidden" id="page-products">
@@ -487,7 +487,7 @@ function clearMessage() {
 function showGuestFeature(key) {
   const items = {
     products: ["Produk pilihan", "Ajukan produk Shopee yang ingin kamu beli. Admin akan memeriksa dan menyiapkan link belanja jika tersedia.", "Produk yang diajukan tidak otomatis menghasilkan cashback. Cashback hanya muncul jika transaksi terlacak dan komisi affiliate tervalidasi."],
-    cashback: ["Cashback 30% untuk buyer", "Buyer menerima 30% dari komisi affiliate yang benar-benar diterima dan divalidasi FixKembalian.", "Contoh: komisi valid Rp10.000 menghasilkan cashback Rp3.000. Persentase ini dihitung dari komisi, bukan harga produk. Jika komisi tidak diterima, tidak ada cashback."],
+    cashback: ["Estimasi cashback", "Nominal cashback berbeda-beda untuk setiap produk dan transaksi.", "Contoh ilustrasi: produk Rp113.900 dapat menghasilkan estimasi sekitar Rp1.366 (±1,2%). Nominal aktual bisa berbeda atau Rp0, tergantung komisi yang diterima dan hasil validasi."],
     wallet: ["Dompet cashback", "Saldo menampilkan cashback yang sudah tervalidasi. Saldo dapat diajukan untuk penarikan sesuai ketentuan.", "Minimal penarikan Rp25.000. Proses penarikan dilakukan manual oleh admin."],
     how: ["Cara kerja", "Pilih produk, ajukan link, belanja melalui link affiliate yang disediakan, lalu tunggu validasi komisi.", "Setelah komisi diterima dan disetujui, cashback masuk ke saldo akunmu."]
   };
