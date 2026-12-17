@@ -91,6 +91,8 @@ Track each marketplace with these fields outside public product data:
 | Shopee | Account exists | Do not infer media/API approval | Verify each permission separately | Disabled |
 | Lazada | Account exists | Do not infer media/API approval | Verify each permission separately | Disabled |
 | Blibli | Owner reports registration completed | Not confirmed | Not confirmed | Disabled |
+| Tokopedia | Owner reports new account registered | Affiliate/media approval not confirmed; owner reports TikTok account with 600+ followers must be connected for the next step | API/feed approval not confirmed | Disabled |
+| TikTok Shop | Account/affiliate status not confirmed | Not confirmed | API/feed approval not confirmed | Disabled |
 
 Update this snapshot only when the owner supplies confirmation from the relevant partner dashboard or official communication. Never store passwords, OTPs, API secrets, or access tokens in this document or in client-side code.
 
