@@ -84,6 +84,21 @@ Reference: https://supabase.com/docs/guides/auth/password-security
 **Severity:** Launch gate  
 **Action:** Before public registration, review email confirmation, password reset redirect URLs, allowed site URLs, password policy, leaked-password protection availability, rate limits, and email delivery configuration. Test sign-up, sign-in, reset, and recovery on the exact preview/production domains.
 
+
+### 5. Affiliate account identifier is hard-coded in product approval RPC
+
+**Severity:** Configuration / attribution risk  
+**Evidence:** The inspected `approve_product_submission` function constructs a Shopee affiliate redirect URL using a literal `affiliate_id=11393331057`.
+
+**Action:** Confirm with the owner that this identifier belongs to the intended approved FixKembalian affiliate account and is still valid. Before enabling public product approval, move provider-specific affiliate identifiers into an admin-managed provider configuration or a server-side secret/configuration source, with validation and audit logging. Do not replace the value with a guessed ID and do not expose private partner credentials in frontend code.
+
+### 6. Privileged RPC negative tests have been added but are not yet run
+
+**Severity:** Verification pending  
+**Evidence:** `supabase/tests/security_rpc_authorization.test.sql` contains 15 pgTAP assertions covering an ordinary authenticated user's access to six admin-only RPCs, the `is_admin()` result, anonymous execution denial, and expected authenticated access for the user-facing helper functions.
+
+**Action:** Run these tests only against an isolated development database after the current schema is safely reproduced and pgTAP is enabled. The test file has not been executed against production. Add positive-path admin tests and financial-ledger invariants before enabling withdrawals or cashback payouts.
+
 ## Explicitly not changed
 
 - No Supabase database DDL, rows, policies, grants, Auth settings, or Edge Function deployments.
