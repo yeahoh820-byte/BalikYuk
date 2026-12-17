@@ -168,3 +168,20 @@ test('marketplace data contract requires source-provided freshness metadata', ()
   assert.match(contract, /Data ilustrasi · bukan harga live/);
   assert.doesNotMatch(contract, /\\\\n/);
 });
+
+
+test('catalog demo spans major shopping categories with category filters', () => {
+  const html = read('catalog-demo.html');
+  for (const category of ['electronics','fashion','footwear','automotive','home','beauty','sports','baby','daily']) {
+    assert.match(html, new RegExp('value="' + category + '"'));
+  }
+  for (const group of ['shirt-oversize','jeans-straight','sneaker-basic','helmet-half','phone-holder-motor','raincoat-set','rice-cooker','storage-box','sunscreen-spf50','yoga-mat','dumbbell-2kg','baby-bottle','diaper-bag','coffee-beans','tumbler-steel']) {
+    assert.ok(html.includes("group:'" + group + "'"), 'missing demo group ' + group);
+  }
+  assert.match(html, /data-category="fashion"/);
+  assert.match(html, /data-category="automotive"/);
+  assert.match(html, /el\('category'\)\.addEventListener\('change',render\)/);
+  assert.match(html, /p\.category===el\('category'\)\.value/);
+  assert.match(html, /categoryNames/);
+  assert.match(html, /sourceType:'illustrative'/);
+});
