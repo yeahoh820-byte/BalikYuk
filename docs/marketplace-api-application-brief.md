@@ -39,3 +39,19 @@ The current review preview includes a catalog prototype at https://feature-fixke
 ## Approval requested
 
 Please advise which API/feed product, scopes, media property registration, technical review, and compliance documents are required for this use case. FixKembalian will implement only the access and data uses explicitly approved by the partner.
+
+## Additional verticals under consideration
+
+FixKembalian may also support food discovery, travel/transport bookings, and digital top-ups. These are separate verticals with distinct comparison rules; they must not be forced into the physical-product schema.
+
+### Food / restaurant offers
+If a partner approves website use and supplies permitted data, requested fields include restaurant/branch, menu identifier, portion/variant, delivery coverage, listed menu price, voucher rules, minimum spend, delivery/service fees where available, quote timestamp/expiry, and approved tracking destination. Menu price, discount, fees, and estimated checkout total must remain distinct. Compare equivalent portions and branches only.
+
+### Travel / transport
+Requested fields include origin/destination, departure date/time, passenger inputs, operator, cabin/class, baggage, fare family, mandatory fees/taxes, cancellation/change rules, currency, availability, quote timestamp/expiry, and approved booking deep link. Only compare materially equivalent itineraries and fare conditions. A base fare must not be presented as total payable price.
+
+### Digital top-ups
+Requested fields include operator, denomination/package ID, quota, validity, eligibility/region, admin fee, total price, fulfillment status, refund/failure policy, and approved tracked destination. Compare identical packages and do not imply successful delivery before provider confirmation.
+
+### Partner and launch gates
+Each vertical requires written approval of FixKembalian as a website/media property, documented rights to display data and brand assets, approved API/feed/deep-link methods, cache/refresh rules, attribution/reporting access, reversal/refund events, and a tested reconciliation flow. Until those gates pass, pages remain clearly labeled roadmap/demo and no live price or cashback is claimed.
