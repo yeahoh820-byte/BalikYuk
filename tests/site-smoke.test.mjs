@@ -78,3 +78,22 @@ test('sitemap and crawler instructions use the intended public hostname', () => 
   assert.match(sitemap, /https:\/\/fixkembalian\.pages\.dev\//);
   assert.match(robots, /Sitemap:\s*https:\/\/fixkembalian\.pages\.dev\/sitemap\.xml/);
 });
+
+test('security test and operational runbook are present and scoped to isolated development', () => {
+  const securityTest = read('supabase/tests/security_rpc_authorization.test.sql');
+  const runbook = read('docs/database-baseline-and-security-testing.md');
+  const audit = read('docs/security-readiness-audit.md');
+  assert.match(securityTest, /select plan\(15\)/i);
+  for (const fn of [
+    'admin_create_affiliate_commission',
+    'admin_review_affiliate_commission',
+    'admin_update_affiliate_link',
+    'approve_product_submission',
+    'reject_product_submission',
+    'process_withdrawal'
+  ]) assert.ok(securityTest.includes(fn), `Missing RPC authorization assertion: ${fn}`);
+  assert.match(securityTest, /set local role authenticated/i);
+  assert.match(runbook, /ONLY against an isolated Supabase development database/i);
+  assert.match(runbook, /has \*\*not\*\* been executed against the live database/i);
+  assert.match(audit, /affiliate_id=11393331057/);
+});
