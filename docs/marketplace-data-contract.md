@@ -26,8 +26,11 @@ This contract is the proposed normalized boundary between marketplace-specific i
 
 A delivery quote is address- and service-dependent. Do not store or expose a full street address when a postal code or provider token is sufficient. Treat postal codes and quote tokens as personal data.
 
-### Cashback
+### Cashback (primary value proposition)
 - `offer_id`, `rate_or_amount`, `currency`, `eligibility_notes`, `estimated_at`.
+- Present the estimated cashback prominently in search cards and offer comparisons; it is a core reason to use FixKembalian, not a footnote.
+- Clearly label it as an estimate, disclose important eligibility conditions, and show whether it is calculated from a rate or fixed amount.
+- Do not imply guaranteed payout or an immediate discount. Keep checkout total and cashback visually distinct.
 - `status`: `estimate`, `pending_attribution`, `tracked`, `validated`, `rejected`, or `reversed`.
 - Keep estimated cashback separate from checkout total and from the user's withdrawable balance. Only validated, payable commission may enter a cashback ledger.
 
@@ -40,7 +43,7 @@ A delivery quote is address- and service-dependent. Do not store or expose a ful
 5. Do not apply account-specific vouchers or membership discounts unless eligibility is known and clearly disclosed.
 6. Compare offers only within a confidently matched model and variant. Show uncertainty rather than implying equivalence.
 7. Show source and last-updated time. Mark stale data and stop using it for cheapest-total ranking.
-8. Cashback is displayed separately and must not be subtracted from checkout total.
+8. Cashback is a primary, prominent value proposition in the UI, but is displayed separately and must not be subtracted from checkout total. Clearly distinguish estimated cashback from tracked, validated, payable balance.
 
 ## Adapter boundary
 
