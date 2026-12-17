@@ -33,7 +33,8 @@ Kami tidak mengasumsikan bahwa keikutsertaan dalam ShopeeFood Affiliate otomatis
 - PIC / label operator: RakitTeam.
 - Email kontak: RakitLabs@gmail.com.
 - NIB: pemohon memiliki NIB; data pemegang dan klasifikasi pada dokumen NIB dapat disampaikan jika relevan dengan proses verifikasi.
-- Nama legal pemohon dan nomor telepon: akan diisi sesuai dokumen identitas dan persyaratan Shopee.
+- Nama legal pemohon: ERLAN MAULANA (sesuai nama pada NIB yang diberikan; pastikan cocok dengan identitas resmi). Nomor telepon akan diisi hanya jika diwajibkan oleh Shopee.
+- NIB: terdaftar atas nama ERLAN MAULANA, skala Usaha Mikro, KBLI 47739. Nomor NIB dan data alamat/kontak pribadi tidak dicantumkan dalam email awal; dokumen lengkap hanya diberikan melalui kanal verifikasi resmi bila diminta.
 
 Kami tidak akan melakukan scraping, mengakses endpoint privat, memproses pesanan atau pembayaran Shopee, maupun menampilkan data di luar izin yang diberikan. Kredensial API akan disimpan di sisi server dan penggunaan data akan mengikuti batas permintaan, kebijakan cache, atribusi, serta ketentuan materi promosi Shopee. Konten demo/ilustratif akan diberi label dan tidak akan ditampilkan sebagai harga atau inventaris live.
 
