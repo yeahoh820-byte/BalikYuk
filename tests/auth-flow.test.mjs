@@ -10,9 +10,9 @@ const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 
 function between(startMarker, endMarker) {
   const start = html.indexOf(startMarker);
-  assert.notEqual(start, -1, \`Missing source marker: \${startMarker}\`);
+  assert.notEqual(start, -1, 'Missing source marker: ' + startMarker);
   const end = html.indexOf(endMarker, start);
-  assert.notEqual(end, -1, \`Missing source end marker: \${endMarker}\`);
+  assert.notEqual(end, -1, 'Missing source end marker: ' + endMarker);
   return html.slice(start, end).trim();
 }
 
@@ -29,7 +29,7 @@ test('inline application script parses', () => {
 
 test('recovery URL detection recognizes query and hash recovery markers only', () => {
   const source = between('function hasRecoveryUrlIndicator()', '\n\nlet recoveryMode');
-  const check = (search, hash = '') => new Function('window', \`\${source}; return hasRecoveryUrlIndicator();\`)({
+  const check = (search, hash = '') => new Function('window', source + '; return hasRecoveryUrlIndicator();')({
     location: { search, hash }
   });
   assert.equal(check('?reset-password=1'), true);
@@ -61,7 +61,7 @@ test('password visibility control toggles input type, accessible label, and icon
       return selector === '.eye-icon' ? eye : selector === '.eye-off-icon' ? eyeOff : null;
     }
   };
-  const toggle = new Function('el', \`\${source}; return toggleLoginPassword;\`)(
+  const toggle = new Function('el', source + '; return toggleLoginPassword;')(
     id => id === 'password' ? input : id === 'toggleLoginPassword' ? button : null
   );
 
