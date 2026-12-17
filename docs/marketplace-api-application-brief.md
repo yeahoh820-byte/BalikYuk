@@ -55,3 +55,12 @@ Requested fields include operator, denomination/package ID, quota, validity, eli
 
 ### Partner and launch gates
 Each vertical requires written approval of FixKembalian as a website/media property, documented rights to display data and brand assets, approved API/feed/deep-link methods, cache/refresh rules, attribution/reporting access, reversal/refund events, and a tested reconciliation flow. Until those gates pass, pages remain clearly labeled roadmap/demo and no live price or cashback is claimed.
+## Technical evidence for API access review
+
+A draft OpenAPI 3.1 contract and partner integration demo pack are available in:
+- `docs/fixkembalian-partner-api-openapi.yaml`
+- `docs/partner-api-demo-pack.md`
+
+These documents demonstrate the proposed partner feed contract, vertical normalization, idempotent updates, signed attribution/refund events, and server-side credential safeguards. They are draft evidence only: the proposed API host is not provisioned and no partner credentials or live feeds are active.
+
+The requested access is a limited, approved read/feed and affiliate attribution integration for FixKembalian's website property. Please identify the correct developer/affiliate program, app category, scopes, sandbox process, media-property approval, and commercial requirements for this use case.
