@@ -2,49 +2,51 @@
 
 Goal: reduce review friction and avoid sending incomplete or misleading applications.
 
-## First target: Shopee Affiliate Open API
+## First target: Shopee Affiliate Open API — individual publisher route
 
 Official references:
 - Affiliate Open API Explorer: https://open-api.affiliate.shopee.co.id/explorer/v2
-- Shopee affiliate terms for companies: https://help.shopee.co.id/portal/4/article/71219-Syarat-dan-Ketentuan-Program-Afiliasi-Shopee-untuk-Perusahaan
 - Shopee affiliate terms for individuals: https://help.shopee.co.id/portal/4/article/71217-Syarat-dan-Ketentuan-Program-Afiliasi-Shopee-untuk-Individu
+- Shopee affiliate terms for companies: https://help.shopee.co.id/portal/4/article/71219-Syarat-dan-Ketentuan-Program-Afiliasi-Shopee-untuk-Perusahaan
 - ShopeeFood Affiliate Help Center: https://help.shopee.co.id/portal/10/article/158534-%5BProgram-Shopee-Affiliate%5D-Apa-itu-Program-ShopeeFood-Affiliate
 
 The explorer currently lists productOfferV2, shopOfferV2, generateShortLink, conversionReport, validatedReport, listItemFeeds, and getItemFeedData. The explorer itself asks for App ID and Secret; it does not mean credentials are automatically available to every affiliate account. Request the official eligibility and credential-issuance process.
 
-Shopee's company affiliate terms explicitly define affiliates as companies marketing Shopee inventory on their own inventory, including websites, and define affiliate media to include websites/apps. The individual and company route must be checked against the applicant's actual legal status. Do not claim company status unless the applicant actually represents a legal entity.
+Shopee's individual affiliate terms expressly recognize websites as eligible media after Shopee approval. They also state that a participant who registers as an individual and not on behalf of a company/legal entity cannot change that declaration after submitting the application and being confirmed. Treat the individual route as a deliberate choice, not a temporary placeholder.
 
 ## Applicant details currently provided
 
-- Applicant type: **Undecided** — request Shopee's guidance on the correct eligible route; do not select or claim a legal status prematurely.
-- PIC / operator label: **RakitTeam**
-- Contact email: **RakitLabs@gmail.com**
-- Legal applicant identity: still to be confirmed as required by Shopee.
+- Applicant type: **Individual publisher**.
+- PIC / operator label: **RakitTeam**.
+- Contact email: **RakitLabs@gmail.com**.
+- NIB: applicant states they hold an NIB; confirm the registered holder and business classification. Do not use the NIB to claim PT/CV status unless the actual legal record supports that.
+- Applicant legal name: enter exactly as shown on the applicant's identity document.
 - Phone number: still to be supplied if required.
 - Affiliate account / publisher ID and website approval status: still to be confirmed.
 
 ## Submission package
 
-- [ ] Applicant legal identity and applicant type are accurate and accepted for the selected route.
+- [x] Applicant route selected: individual publisher.
+- [ ] Applicant legal name and identity details match official documents.
 - [x] PIC/operator label supplied: RakitTeam.
 - [x] Contact email supplied: RakitLabs@gmail.com.
 - [ ] Phone number supplied if required.
+- [ ] Confirm NIB holder/classification and whether Shopee needs it for individual registration.
 - [ ] Website preview is accessible and does not impersonate Shopee.
 - [ ] Production domain status is accurately described.
 - [x] One-page product / use-case summary prepared.
 - [x] OpenAPI draft and security safeguards available as technical evidence.
 - [x] Requested API operations are specific and limited.
 - [ ] Traffic, users, transactions, and revenue are not fabricated.
-- [ ] Ask for minimum requirements if early-stage publishers are eligible.
+- [ ] Ask Shopee to confirm whether individual publishers can receive Open API credentials and which scopes.
 - [ ] Ask for approved image, caching, price display, and affiliate-link rules.
 
 ## What to request — and what not to request
 
 Request:
-- Website/media property review.
-- Correct affiliate publisher route (individual or company).
-- Affiliate Open API App ID/Secret eligibility and issuance process.
-- Product/shop offer scopes and affiliate short-link generation.
+- Website/media property review under the individual publisher route.
+- Confirmation whether individual publishers can receive Affiliate Open API App ID/Secret.
+- Product/shop offer scopes and affiliate short-link generation, if eligible.
 - Conversion/validated report access if permitted.
 - Approved data fields, rate limits, refresh, cache, image, and attribution rules.
 
@@ -76,7 +78,8 @@ Travel and digital top-ups remain future roadmap items. Mention them only as fut
 
 ## Remaining items before sending
 
-- Legal applicant identity and eligibility route (Shopee guidance requested).
+- Applicant legal name and identity details (match official documents).
+- Confirm NIB holder/classification and whether it is relevant to the individual application.
 - Phone number, if required.
 - Whether the Shopee publisher account is approved for website placement.
 - Affiliate account/publisher ID, if requested.
