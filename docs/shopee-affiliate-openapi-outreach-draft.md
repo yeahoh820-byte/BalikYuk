@@ -33,7 +33,7 @@ Saya tidak mengasumsikan bahwa keikutsertaan dalam ShopeeFood Affiliate otomatis
 **Informasi pemohon:**
 - Tipe pemohon: individu.
 - PIC / label operator: RakitTeam.
-- Email kontak: RakitLabs@gmail.com.
+- Email kontak: rakitlabs.co@gmail.com.
 - Nama legal pemohon: ERLAN MAULANA (sesuai nama pada NIB yang diberikan; pastikan cocok dengan identitas resmi). Nomor telepon akan diisi hanya jika diwajibkan oleh Shopee.
 - NIB: tersedia atas nama ERLAN MAULANA, skala Usaha Mikro, KBLI 47739. Nomor NIB dan data alamat/kontak pribadi tidak dicantumkan dalam email awal; dokumen lengkap hanya diberikan melalui kanal verifikasi resmi bila diminta. Jenis Pelaku Usaha pada profil OSS masih perlu dikonfirmasi.
 
@@ -54,7 +54,7 @@ Hormat kami,
 
 **FixKembalian Team**  
 PIC: RakitTeam  
-Email: RakitLabs@gmail.com  
+Email: rakitlabs.co@gmail.com  
 Telepon: akan dilengkapi jika diperlukan
 
 
