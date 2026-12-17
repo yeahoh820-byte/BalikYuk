@@ -6,6 +6,11 @@
 <meta name="theme-color" content="#159b67">
 <link rel="manifest" href="./manifest.json">
 <title>FixKembalian — Belanja, Cashback Kembali!</title>
+<meta name="description" content="Ajukan produk Shopee, belanja melalui link affiliate FixKembalian, dan dapatkan cashback dari komisi yang benar-benar diterima serta tervalidasi.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FixKembalian — Belanja, Cashback Kembali!">
+<meta property="og:description" content="Cashback transparan dari komisi affiliate aktual yang berhasil diterima dan divalidasi.">
+<meta name="twitter:card" content="summary">
 <style>
 :root{--green:#159b67;--green2:#0d8054;--mint:#e9f8f0;--ink:#172b25;--muted:#718078;--line:#e5eee9;--surface:#fff;--bg:#f5faf7;--navy:#102b22;--shadow:0 14px 40px rgba(20,65,45,.08)}
 *{box-sizing:border-box}
@@ -164,6 +169,19 @@ header{padding:8px 2px 22px}
 .password-toggle{position:absolute;right:8px;top:31px;transform:translateY(-50%);width:40px;height:40px;padding:0;display:grid;place-items:center;background:transparent;color:#64756c;box-shadow:none;border-radius:10px}
 .password-toggle:hover{background:#edf5f0;color:var(--green2);box-shadow:none;transform:translateY(-50%)}
 .password-toggle:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.public-faq{padding:22px 24px}
+.public-faq h2{margin-bottom:8px}
+.public-faq .faq-intro{margin-bottom:16px}
+.public-faq details{border-top:1px solid var(--line);padding:14px 0}
+.public-faq details:last-of-type{border-bottom:1px solid var(--line)}
+.public-faq summary{cursor:pointer;font-weight:750;color:var(--ink);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.public-faq summary::-webkit-details-marker{display:none}
+.public-faq summary:after{content:"+";font-size:20px;color:var(--green);font-weight:500}
+.public-faq details[open] summary:after{content:"−"}
+.public-faq details p{font-size:13px;margin:10px 0 0}
+.public-disclosure{font-size:12px;line-height:1.6;color:var(--muted);margin:16px 0 0}
+.public-contact{font-size:13px;margin:14px 0 0}
+.public-contact a{overflow-wrap:anywhere}
 .auth-secondary{margin-top:12px}
 #forgotPanel,#resetPanel{max-width:480px;margin:28px auto}
 #forgotPanel h2,#resetPanel h2{font-size:24px}
@@ -234,6 +252,36 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
     <button class="feature-button" onclick="showGuestFeature('cashback')"><span class="feature-symbol">↩</span><span><strong>Cashback</strong><small>Lihat cara saldo bertambah</small></span><b>›</b></button>
     <button class="feature-button" onclick="showGuestFeature('wallet')"><span class="feature-symbol">▣</span><span><strong>Dompet</strong><small>Saldo dan penarikan</small></span><b>›</b></button>
     <button class="feature-button" onclick="showGuestFeature('how')"><span class="feature-symbol">ⓘ</span><span><strong>Cara kerja</strong><small>4 langkah sederhana</small></span><b>›</b></button>
+  </div>
+  <div class="card public-faq" id="faq">
+    <h2>Pertanyaan yang sering diajukan</h2>
+    <p class="faq-intro">Biar jelas sebelum kamu mulai menggunakan FixKembalian.</p>
+    <details>
+      <summary>Bagaimana cara mendapatkan cashback?</summary>
+      <p>Pilih produk di Shopee, ajukan link produk melalui akun FixKembalian, lalu tunggu admin menyiapkan link affiliate. Lakukan pembelian melalui link yang disediakan agar transaksi berpeluang terlacak.</p>
+    </details>
+    <details>
+      <summary>Apakah setiap pembelian pasti mendapat cashback?</summary>
+      <p>Tidak. Cashback hanya bisa diberikan jika transaksi terlacak dan komisi affiliate benar-benar diterima serta divalidasi. Pembelian yang batal, dikembalikan, tidak terlacak, atau tidak menghasilkan komisi tidak menghasilkan cashback.</p>
+    </details>
+    <details>
+      <summary>Kapan cashback masuk ke saldo?</summary>
+      <p>Setelah laporan komisi tersedia, transaksi diperiksa, dan komisi dinyatakan valid. Waktunya dapat berbeda-beda mengikuti proses pelaporan dan verifikasi affiliate.</p>
+    </details>
+    <details>
+      <summary>Berapa minimal penarikan saldo?</summary>
+      <p>Minimal penarikan adalah Rp25.000. Pengajuan penarikan diperiksa dan diproses secara manual oleh admin.</p>
+    </details>
+    <details>
+      <summary>Apakah FixKembalian merupakan bagian resmi dari Shopee?</summary>
+      <p>Bukan. FixKembalian adalah layanan independen yang menggunakan program affiliate. FixKembalian tidak dimiliki, dioperasikan, atau didukung secara resmi oleh Shopee.</p>
+    </details>
+    <details>
+      <summary>Apakah FixKembalian meminta password atau OTP Shopee?</summary>
+      <p>Tidak pernah. Jangan berikan password, kode OTP, atau akses akun Shopee kepada siapa pun. FixKembalian hanya memerlukan akun FixKembalian dan link produk yang ingin diajukan.</p>
+    </details>
+    <p class="public-disclosure">Transparansi affiliate: FixKembalian dapat menerima komisi dari transaksi melalui link affiliate. Cashback dihitung berdasarkan komisi aktual yang diterima dan divalidasi, bukan berdasarkan janji nominal tetap.</p>
+    <p class="public-contact">Butuh bantuan? Email <a href="mailto:balikyuk.auth@gmail.com">balikyuk.auth@gmail.com</a>.</p>
   </div>
 </section>
 <section id="guestFeature" class="card hidden guest-feature">
@@ -311,11 +359,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
     <h2>Cashback FixKembalian</h2>
     <p>Belanja lewat FixKembalian dan nikmati cashback untuk transaksi yang memenuhi syarat.</p>
     <div class="cashback-rate">
-      <span>ESTIMASI CASHBACK</span>
-      <strong>1,5%–3%</strong>
-      <small>dari harga produk*</small>
+      <span>DASAR PERHITUNGAN</span>
+      <strong>Komisi aktual</strong>
+      <small>yang berhasil diterima dan divalidasi</small>
     </div>
-    <p class="cashback-footnote">*Estimasi ilustrasi. Persentase dan nominal akhir dapat berbeda mengikuti produk, promo, serta transaksi yang berhasil diverifikasi.</p>
+    <p class="cashback-footnote">Nominal cashback dapat berbeda pada setiap transaksi dan tidak dijamin sebelum komisi affiliate tervalidasi.</p>
   </div>
   </section>
   <section class="app-page hidden" id="page-products">
@@ -377,7 +425,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
 </section>
 
 <div id="message" class="notice hidden"></div>
-<footer class="small">FixKembalian Beta · Cashback dihitung dari komisi affiliate aktual · Sistem masih dalam tahap pengujian.</footer>
+<footer class="small">FixKembalian Beta · Layanan affiliate independen, bukan bagian resmi dari Shopee · Cashback mengikuti komisi aktual yang tervalidasi · Bantuan: <a href="mailto:balikyuk.auth@gmail.com">balikyuk.auth@gmail.com</a>.</footer>
 </main>
 <script>
 const SUPABASE_URL =
@@ -422,7 +470,7 @@ function clearMessage() {
 function showGuestFeature(key) {
   const items = {
     products: ["Produk pilihan", "Ajukan produk Shopee yang ingin kamu beli. Admin akan memeriksa dan menyiapkan link belanja jika tersedia.", "Produk yang diajukan tidak otomatis menghasilkan cashback. Cashback hanya muncul jika transaksi terlacak dan komisi affiliate tervalidasi."],
-    cashback: ["Cashback transparan", "Cashback buyer dihitung sebesar 30% dari komisi affiliate yang benar-benar diterima dan divalidasi FixKembalian.", "Contoh: komisi Rp10.000 menghasilkan cashback Rp3.000. Jika komisi Rp0 atau ditolak, cashback juga Rp0."],
+    cashback: ["Cashback transparan", "Cashback dihitung dari komisi affiliate yang benar-benar diterima dan divalidasi FixKembalian.", "Nominal cashback tidak tetap. Jika transaksi tidak terlacak atau komisi tidak diterima, cashback juga tidak diberikan."],
     wallet: ["Dompet cashback", "Saldo menampilkan cashback yang sudah tervalidasi. Saldo dapat diajukan untuk penarikan sesuai ketentuan.", "Minimal penarikan Rp25.000. Proses penarikan dilakukan manual oleh admin."],
     how: ["Cara kerja", "Pilih produk, ajukan link, belanja melalui link affiliate yang disediakan, lalu tunggu validasi komisi.", "Setelah komisi diterima dan disetujui, cashback masuk ke saldo akunmu."]
   };
