@@ -32,7 +32,7 @@ Before creating a replayable baseline migration:
 
 ## Run the pgTAP authorization test
 
-The test file checks that a logged-in user with no admin profile cannot call six admin-only RPCs, that `is_admin()` returns false for that user, and that anonymous execution is denied for the privileged RPCs.
+The test file checks that a logged-in user with no admin profile cannot call six admin-only RPCs, that `is_admin()` returns false for that user, and that anonymous execution is denied for the privileged RPCs, including `is_admin()`.
 
 It uses a synthetic UUID with no profile row. The admin guards should reject each call before any application row can be changed. It also checks that authenticated access remains available for `request_withdrawal` and `is_admin()`.
 
@@ -42,7 +42,7 @@ Run only in an isolated Supabase development database with the pgTAP extension e
 supabase test db
 ```
 
-Expected result: all 15 assertions pass. If the schema is not available in the isolated database or pgTAP is not enabled, the test setup is incomplete; do not work around that by running it against production.
+Expected result: all 16 assertions pass. If the schema is not available in the isolated database or pgTAP is not enabled, the test setup is incomplete; do not work around that by running it against production.
 
 ## Required next test layer
 
