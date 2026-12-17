@@ -48,7 +48,8 @@ const products=[
 ];
 const cashbackRate=0.30;
 const estimatedCashback=p=>Math.round(p.commission*cashbackRate);
-const cashbackRatio=p=>p.price>0?(estimatedCashback(p)/p.price)*100:null;\nconst formatRatio=p=>cashbackRatio(p)===null?'':new Intl.NumberFormat('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}).format(cashbackRatio(p))+'% dari harga';
+const cashbackRatio=p=>p.price>0?(estimatedCashback(p)/p.price)*100:null;
+const formatRatio=p=>cashbackRatio(p)===null?'':new Intl.NumberFormat('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}).format(cashbackRatio(p))+'% dari harga';
 let activeQuery='',activeGroup=null,lastView='grid';
 const el=id=>document.getElementById(id);
 function matches(p,q){if(!q)return true;const terms=q.toLowerCase().normalize('NFKC').split(/\s+/).filter(Boolean);const hay=[p.name,p.category,...p.aliases].join(' ').toLowerCase();return terms.every(t=>hay.includes(t));}
