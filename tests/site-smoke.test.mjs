@@ -83,7 +83,7 @@ test('security test and operational runbook are present and scoped to isolated d
   const securityTest = read('supabase/tests/security_rpc_authorization.test.sql');
   const runbook = read('docs/database-baseline-and-security-testing.md');
   const audit = read('docs/security-readiness-audit.md');
-  assert.match(securityTest, /select plan\(15\)/i);
+  assert.match(securityTest, /select plan\(16\)/i);
   for (const fn of [
     'admin_create_affiliate_commission',
     'admin_review_affiliate_commission',
@@ -92,6 +92,7 @@ test('security test and operational runbook are present and scoped to isolated d
     'reject_product_submission',
     'process_withdrawal'
   ]) assert.ok(securityTest.includes(fn), `Missing RPC authorization assertion: ${fn}`);
+  assert.match(securityTest, /anon cannot execute is_admin/i);
   assert.match(securityTest, /set local role authenticated/i);
   assert.match(runbook, /only in an isolated Supabase development database/i);
   assert.match(runbook, /has \*\*not\*\* been executed against the live database/i);
