@@ -17,6 +17,7 @@ This contract is the proposed normalized boundary between marketplace-specific i
 - `price_amount`, `currency`, `stock_status`, `condition`.
 - `rating`, `review_count`: optional source-reported values, with retrieval metadata.
 - `affiliate_url`: server-generated/tracked destination only after the program and media are approved. Never fabricate this URL.
+- Marketplace shop/profile URLs (for example, a branded Shopee profile) are publisher identity or navigation links, not substitutes for an offer's `affiliate_url`. Attach a buy destination only to the exact product offer it represents; keep it absent until a product-specific tracked link is verified.
 - `observed_at`, `expires_at`, `source_type`: freshness and provenance.
 
 ### Delivery quote
