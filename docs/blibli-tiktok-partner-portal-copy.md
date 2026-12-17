@@ -9,7 +9,7 @@ These texts are prepared for official partner portals. They have not been submit
 **Website / media name:** FixKembalian  
 **Website URL:** https://feature-fixkembalian-catalog.fixkembalian.pages.dev/  
 **Publisher / PIC:** RakitTeam  
-**Contact:** rakitl abs.co@gmail.com (replace spaces: rakitlabs.co@gmail.com)  
+**Contact:** rakitlabs.co@gmail.com  
 **Applicant:** Individual project operator; not representing a PT/CV.
 
 **Media description:**
@@ -48,7 +48,7 @@ Preview: https://feature-fixkembalian-catalog.fixkembalian.pages.dev/
 The preview currently uses illustrative demo data, not live TikTok Shop inventory. We will only implement access and data use approved in writing. We do not scrape or use private endpoints.
 
 PIC: RakitTeam
-Contact: rakitl abs.co@gmail.com (replace spaces: rakitlabs.co@gmail.com)
+Contact: rakitlabs.co@gmail.com
 
 Thank you.
 
