@@ -72,7 +72,7 @@ The requested access is a limited, approved read/feed and affiliate attribution 
 
 ## Application focus and first pilot
 
-The first requested integration is **Shopee Affiliate Open API Indonesia for the FixKembalian website publisher property**, focused on product discovery and affiliate tracking. The official Shopee Affiliate Open API Explorer lists operations including `productOfferV2`, `shopOfferV2`, `generateShortLink`, `conversionReport`, and `validatedReport`. FixKembalian requests guidance on publisher eligibility, website property approval, App ID/Secret issuance, and which of these scopes may be granted. The presence of an operation in the explorer is not a guarantee that it is available to this applicant.
+The first requested integration is **Shopee Affiliate Open API Indonesia for an individual FixKembalian website publisher**, focused on product discovery and affiliate tracking. The official Shopee Affiliate Open API Explorer lists operations including `productOfferV2`, `shopOfferV2`, `generateShortLink`, `conversionReport`, and `validatedReport`. FixKembalian requests confirmation whether individual publishers are eligible for App ID/Secret and which of these scopes may be granted. The presence of an operation in the explorer is not a guarantee that it is available to this applicant.
 
 ### ShopeeFood secondary pilot question
 
@@ -87,10 +87,13 @@ Until Shopee confirms the website use and data method, the ShopeeFood experience
 
 ### Applicant contact information supplied
 
-- Applicant type: **Undecided**; request guidance on the correct eligible legal route.
+- Applicant type: **Individual publisher**.
 - PIC/operator label: **RakitTeam**.
 - Contact email: **RakitLabs@gmail.com**.
-- Legal applicant identity and phone number: to be completed only as required by Shopee and after applicant-route clarification.
+- NIB: applicant states they hold an NIB; confirm its registered holder and business classification. It does not by itself establish PT/CV status.
+- Legal applicant name and phone number: to be completed from official identity/contact details before submission.
+
+Shopee's individual affiliate terms state that an individual who registers as not representing a company/legal entity cannot change that declaration after the application is submitted and the participant is confirmed. This is a deliberate applicant-route selection.
 
 Supporting application materials:
 - `docs/fixkembalian-partner-application-onepager.md`
