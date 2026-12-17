@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#059669">
+<meta name="description" content="Informasi integrasi dan kerja sama API marketplace untuk FixKembalian, platform pencarian dan perbandingan penawaran independen.">
+<title>Informasi Mitra &amp; API | FixKembalian</title>
+<style>
+:root{--g:#059669;--gd:#047857;--mint:#ecfdf5;--bg:#f8fafc;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.7}
+a{color:var(--gd);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:940px;margin:auto;padding:20px 18px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0 22px}.brand{font-size:23px;font-weight:850;letter-spacing:-1px;color:var(--ink)}.brand span{color:var(--g)}nav{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:650}
+main{background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(22px,5vw,42px);box-shadow:0 12px 40px #0f172a0a}
+.eyebrow{display:inline-block;background:var(--mint);color:var(--gd);padding:5px 10px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.5px}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.13;letter-spacing:-1.3px;margin:14px 0 12px}h2{font-size:19px;letter-spacing:-.3px;margin:28px 0 8px}h3{font-size:15px;margin:20px 0 6px}
+p,li{color:#475569}.lead{font-size:17px;color:#475569}ul,ol{padding-left:22px}li{margin:6px 0}
+.notice{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:13px;padding:13px 15px;font-size:13px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.tile{border:1px solid var(--line);border-radius:15px;padding:15px;background:#fff}.tile strong{display:block}.status{display:inline-block;margin-top:8px;padding:4px 8px;border-radius:99px;background:#f1f5f9;color:#475569;font-size:11px;font-weight:800}
+.steps{counter-reset:s;display:grid;gap:10px}.step{border:1px solid var(--line);border-radius:13px;padding:13px 15px}.step b{color:var(--gd)}
+footer{padding:22px 4px;text-align:center;color:var(--muted);font-size:12px}footer a{margin:0 5px}
+@media(max-width:650px){.wrap{padding:14px 12px 40px}header{align-items:flex-start;flex-direction:column}nav{gap:10px 14px}main{border-radius:17px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="wrap">
+<header><a class="brand" href="./">Fix<span>Kembalian</span></a><nav aria-label="Navigasi"><a href="./">Beranda</a><a href="./catalog-demo.html">Katalog demo</a><a href="./tentang-kami.html">Tentang</a><a href="./kontak.html">Kontak</a></nav></header>
+<main>
+<span class="eyebrow">INFORMASI UNTUK MITRA</span>
+<h1>Integrasi marketplace yang transparan dan sesuai izin.</h1>
+<p class="lead">FixKembalian adalah platform independen untuk pencarian dan perbandingan penawaran produk lintas marketplace. Halaman ini menjelaskan tujuan penggunaan data partner, alur atribusi, dan batasan integrasi yang kami terapkan.</p>
+<div class="notice"><strong>Status saat ini:</strong> halaman katalog publik merupakan prototipe dengan data ilustratif. Tidak ada katalog live, API marketplace, atau feed produk yang sedang diklaim aktif. Aktivasi hanya dilakukan setelah persetujuan partner dan pengujian teknis.</div>
+<h2>Marketplace yang menjadi target integrasi</h2>
+<div class="grid">
+ <div class="tile"><strong>Shopee</strong><span class="status">Menunggu izin integrasi</span></div>
+ <div class="tile"><strong>Lazada</strong><span class="status">Menunggu izin integrasi</span></div>
+ <div class="tile"><strong>Blibli</strong><span class="status">Menunggu izin integrasi</span></div>
+ <div class="tile"><strong>Tokopedia</strong><span class="status">Menunggu izin integrasi</span></div>
+ <div class="tile"><strong>TikTok Shop</strong><span class="status">Menunggu izin integrasi</span></div>
+</div>
+<h2>Tujuan penggunaan API atau feed resmi</h2>
+<ul>
+<li>Mencari dan menampilkan listing produk yang relevan dari partner yang telah menyetujui penggunaan data.</li>
+<li>Menampilkan identitas listing, nama produk, gambar, harga, ketersediaan, serta waktu pembaruan sesuai field dan aturan yang diizinkan partner.</li>
+<li>Mengelompokkan listing untuk membantu membandingkan model dan varian produk yang setara.</li>
+<li>Menghasilkan atau mengambil tautan affiliate khusus produk melalui mekanisme resmi yang disediakan partner.</li>
+<li>Menggunakan laporan atribusi dan komisi hanya jika partner memberikan akses dan mengizinkan penggunaan tersebut.</li>
+</ul>
+<h2>Alur penggunaan data</h2>
+<div class="steps">
+ <div class="step"><b>1. Pencarian:</b> pengguna memasukkan kata kunci dan menerima listing dari sumber yang telah aktif.</div>
+ <div class="step"><b>2. Perbandingan:</b> listing ditampilkan dengan label marketplace dan dicocokkan berdasarkan model serta varian; kecocokan yang belum pasti akan ditandai.</div>
+ <div class="step"><b>3. Kunjungan ke partner:</b> tombol beli mengarahkan pengguna ke tautan affiliate produk yang dibuat melalui mekanisme resmi.</div>
+ <div class="step"><b>4. Validasi:</b> transaksi dan komisi menunggu konfirmasi partner. Pembatalan, retur, dan koreksi komisi mengikuti ketentuan partner.</div>
+ <div class="step"><b>5. Estimasi cashback:</b> jika data komisi tersedia dan penggunaannya diizinkan, estimasi dihitung dari komisi affiliate, bukan persentase tetap harga barang.</div>
+</div>
+<h2>Perlindungan data dan kepatuhan</h2>
+<ul>
+<li>Tidak melakukan scraping halaman yang dilindungi, reverse engineering endpoint privat, atau melewati kontrol akses.</li>
+<li>Menyimpan kredensial API di sisi server dan tidak menanamkan secret pada kode browser atau repository publik.</li>
+<li>Mematuhi scope, rate limit, cache, atribusi, masa penyimpanan, dan aturan branding dari setiap partner.</li>
+<li>Menampilkan disclosure affiliate dan menjelaskan bahwa FixKembalian merupakan platform independen.</li>
+<li>Menonaktifkan sinkronisasi katalog sampai persetujuan dan pengujian selesai.</li>
+</ul>
+<h2>Dokumen dan demo</h2>
+<p><a href="./catalog-demo.html">Lihat katalog demo</a> untuk mencoba contoh pencarian dan perbandingan. Seluruh listing, harga, komisi, rating, dan estimasi pada demo adalah data ilustratif, bukan data marketplace aktual.</p>
+<p>Untuk penjelasan model penggunaan API, scope yang dibutuhkan, dan kontrol teknis, lihat <a href="https://github.com/yeahoh820-byte/BalikYuk/blob/feature/fixkembalian-catalog-demo/docs/marketplace-api-application-brief.md" target="_blank" rel="noopener noreferrer">ringkasan pengajuan API</a>.</p>
+<h2>Permohonan arahan</h2>
+<p>Kami terbuka mengikuti proses verifikasi media promosi, pendaftaran affiliate, peninjauan use case, dan persyaratan teknis yang ditentukan partner. Mohon informasikan produk API/feed, scope, proses persetujuan media, serta dokumen tambahan yang diperlukan untuk use case ini.</p>
+<p>Saluran kontak resmi akan ditambahkan sebelum website dipublikasikan sebagai kanal operasional.</p>
+</main>
+<footer>FixKembalian · Platform independen · <a href="./kebijakan-privasi.html">Privasi</a><a href="./syarat-ketentuan.html">Syarat</a><a href="./disclosure-affiliate.html">Disclosure affiliate</a><a href="./kontak.html">Kontak</a></footer>
+</div></body></html>
