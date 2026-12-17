@@ -15,6 +15,20 @@ Suggested top-level navigation:
 
 Search can eventually span all verticals, while filters and comparison fields remain vertical-specific.
 
+## Multi-platform marketplace strategy
+
+The product direction is **multi-platform from the beginning**, but integration will be staged by approval and technical readiness. The platform must not be marketed as having live access to every marketplace before partner approval.
+
+### Shopping marketplace partner matrix
+
+| Platform | Publicly visible opportunity | API / data-access caution | Proposed next action |
+|---|---|---|---|
+| Shopee | Affiliate program and Affiliate Open API explorer are documented. | API credentials/scopes and website publisher eligibility require Shopee approval; explorer operations do not guarantee access. | First technical application: website/media approval, product offers, approved short links, conversion reports. |
+| Tokopedia / TikTok Shop | TikTok Shop affiliate program is documented for creators and sellers; TikTok Shop and Tokopedia seller flows are connected. | Do not assume creator affiliate access grants a public publisher product feed. The seller API terms found describe seller-side/internal ERP use, not a general comparison-site affiliate feed. | Ask the official affiliate/partner team for approved external website publisher workflow and catalog/API rights. |
+| Lazada | Official Lazada Affiliate program supports product promotion through affiliate links; official materials mention website/app inventory and link conversion. | Confirm current Indonesia publisher onboarding, website property approval, feed/API availability, caching and image/price display rights. | Apply as a website publisher and request approved product feed/API and reporting documentation. |
+| Blibli | Official Blibli Affiliate materials recognize approved affiliate media including websites and social media. | Public affiliate link access is not the same as a product feed/API entitlement. | Register FixKembalian as a website media property; request catalog feed/API and reporting access separately. |
+| Other marketplaces | Add only after a named partner publishes an eligible affiliate or publisher program. | Avoid unofficial data vendors or scraping unless rights and terms are explicit. | Maintain a partner-by-partner approval register. |
+
 ## Partner opportunity register
 
 | Partner / program | Opportunity | Publicly documented status | What FixKembalian must request / verify |
@@ -67,11 +81,15 @@ Compare operator, denomination/quota, validity, region/eligibility, total price,
 
 ## Recommended rollout order
 
-1. **Shopee + ShopeeFood** — user already has a Shopee Affiliate account; confirm whether FixKembalian website/media property and food links are permitted, and what reporting access is available.
-2. **Blibli Affiliate / tiket.com** — apply as a website/platform, clarify the unified program's product scope, and request technical access. The B2B tiket Affiliate page indicates a legal-entity requirement for its API-oriented service.
-3. **Traveloka** — submit cashback-platform use case and request approval for deep links, widgets/API and transaction reporting.
-4. **Pulsa/data** — evaluate through an approved partner program and only then add the vertical.
-5. **Toco** — send a discovery inquiry first; no affiliate commission assumption until Toco confirms.
+1. **Shopee** — primary API application because the official Affiliate Open API Explorer documents product/shop offers, short-link generation and commission reports. Ask whether an individual website publisher can receive credentials/scopes.
+2. **Lazada** — parallel website-publisher affiliate application; request permitted website placement, product feed/API, link generation and reporting.
+3. **Blibli** — register the website as approved affiliate media; separately request a product feed/API because ordinary affiliate links do not imply feed access.
+4. **TikTok Shop / Tokopedia** — request written guidance for independent comparison websites. Do not repurpose seller APIs or creator-only flows as a public product feed.
+5. **ShopeeFood and other food services** — separate vertical and explicit permission for website links/menu data.
+6. **Traveloka / tiket.com** — apply for travel inventory, booking deep links and reporting after the shopping MVP is stable; verify entity requirements.
+7. **Pulsa/data and other partners** — add only through approved feeds/affiliate partners.
+
+This is a parallel outreach plan, not a promise that all partners will approve the same applicant type or API access.
 
 ## Official references checked
 
@@ -82,3 +100,16 @@ Compare operator, denomination/quota, validity, region/eligibility, total price,
 - Traveloka Affiliate: https://www.traveloka.com/en-id/p/affiliate
 
 Public program descriptions are not equivalent to approval for FixKembalian. Partner terms, current commission rates, media-property approval, API access and cashback use must be confirmed directly with each partner.
+
+
+## Official references for current partner discovery
+
+- Shopee Affiliate Indonesia overview: https://help.shopee.co.id/portal/4/article/72053
+- Shopee Affiliate Open API Explorer Indonesia: https://open-api.affiliate.shopee.co.id/explorer/v2
+- Lazada Affiliate Indonesia: https://www.lazada.co.id/lazada-affiliate-program/
+- Lazada affiliate how-it-works (website/app publisher materials): https://pages.lazada.co.id/wow/i/id/corp/affiliate-howitworks
+- Blibli Affiliate Help Center: https://www.blibli.com/faq/topic/blibli-affiliate/
+- TikTok Shop Affiliate Indonesia: https://shop.tiktok.com/business/id/affiliate
+- TikTok Shop/Tokopedia seller terms and API scope: https://seller-id.tiktok.com/university/article/agreement?identity=1&knowledge_id=10001020
+
+The TikTok Shop/Tokopedia seller API terms surfaced in research describe API use in a seller's internal ERP workflow. This is not evidence of a public affiliate catalog API for independent comparison publishers. Ask for written publisher-specific authorization.
