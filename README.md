@@ -25,6 +25,8 @@ The intended public domain is https://fixkembalian.pages.dev/; production has no
 - [Marketplace data contract](docs/marketplace-data-contract.md)
 - [Marketplace onboarding checklist](docs/marketplace-onboarding-checklist.md)
 - [Security readiness audit](docs/security-readiness-audit.md) — read-only review; findings and launch gates, not a penetration-test certification.
+- [Database baseline and security testing runbook](docs/database-baseline-and-security-testing.md) — safe schema capture and isolated pgTAP test instructions.
+- [RPC authorization test](supabase/tests/security_rpc_authorization.test.sql) — 15 negative/privilege assertions; not yet run against a development database.
 
 ## Current product status
 
