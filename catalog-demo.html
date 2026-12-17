@@ -69,7 +69,8 @@ function render(){const q=activeQuery;let list=products.filter(p=>matches(p,q)&&
 el('products').replaceChildren(...list.map(productCard));el('count').textContent=q?'Menampilkan '+list.length+' penawaran untuk “'+q+'”':'Menampilkan '+list.length+' penawaran lintas marketplace';el('heading').textContent=q?'Hasil pencarian':'Rekomendasi produk';if(!list.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Produk belum ditemukan. Coba kata kunci lain.';el('products').append(empty);}}
 function showDetail(group){
 activeGroup=group;
-const selected=products.find(p=>p.group===group);\nconst peers=selected?products.filter(p=>sameVariant(p,selected)):[];\nif(!selected||!peers.length){el('detailTitle').textContent='Produk belum bisa dibandingkan';el('offers').textContent='Identitas model atau varian belum cukup lengkap untuk memastikan produk setara.';el('detail').classList.remove('hidden');return;}
+const selected=products.find(p=>p.group===group);
+const peers=selected?products.filter(p=>sameVariant(p,selected)):[];\nif(!selected||!peers.length){el('detailTitle').textContent='Produk belum bisa dibandingkan';el('offers').textContent='Identitas model atau varian belum cukup lengkap untuk memastikan produk setara.';el('detail').classList.remove('hidden');return;}
 const cashbackFor=p=>estimatedCashback(p);
 const netFor=p=>cashbackFor(p)===null?null:p.price-cashbackFor(p);
 const lowestListing=Math.min(...peers.map(p=>p.price));
