@@ -113,3 +113,11 @@ test('comparison detail distinguishes lowest listing price from estimated effect
   assert.match(html, /p\.price-cashbackFor\(p\)/);
   assert.match(html, /cashback berasal dari estimasi komisi affiliate/i);
 });
+
+test('financial ledger gap analysis documents idempotency, reversals, and wallet reconciliation', () => {
+  const audit = read('docs/financial-ledger-gap-analysis.md');
+  assert.match(audit, /not idempotent at the database level/i);
+  assert.match(audit, /partner reversals/i);
+  assert.match(audit, /wallet balance.*ledger/i);
+  assert.match(audit, /no live migration/i);
+});
