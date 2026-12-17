@@ -30,7 +30,7 @@ A delivery quote is address- and service-dependent. Do not store or expose a ful
 - `offer_id`, `commission_amount`, `currency`, `commission_basis`, `eligibility_notes`, `estimated_at`.
 - Displayed cashback is calculated from expected affiliate commission, not product price: `estimated_cashback = round(commission_amount * cashback_share)`.
 - Initial cashback share is 30% of affiliate commission, subject to actual affiliate program terms and the platform's approved policy. Never calculate 30% of the product price.
-- Present estimated cashback prominently in search cards and offer comparisons; it is a core reason to use FixKembalian, not a footnote.
+- Present estimated cashback prominently in search cards and offer comparisons; it is a core reason to use FixKembalian, not a footnote. An optional percentage label is a separate derived ratio: `estimated_cashback / price_amount * 100`, formatted to two decimal places (for example, Rp1,217 / Rp113,900 = 1.07%). Never confuse this ratio with the cashback share of affiliate commission.
 - Clearly label it as an estimate, disclose eligibility conditions, and distinguish estimated commission from final approved commission.
 - Show marketplace product price as the listed product price. Do not present combined price-plus-shipping total as the primary card price.
 - `status`: `estimate`, `pending_attribution`, `tracked`, `validated`, `rejected`, or `reversed`.
@@ -44,7 +44,7 @@ A delivery quote is address- and service-dependent. Do not store or expose a ful
 4. Compare offers only within a confidently matched model and variant. Show uncertainty rather than implying equivalence.
 5. Show source and last-updated time. Mark stale product prices clearly and avoid presenting them as current.
 6. Calculate cashback estimate from affiliate commission using the configured cashback share (initially 30%); never derive cashback from product price.
-7. Cashback is a primary, prominent value proposition, displayed separately from product price and clearly marked as estimated until attribution and commission are validated.
+7. Cashback is a primary, prominent value proposition, displayed separately from product price and clearly marked as estimated until attribution and commission are validated. If a percentage is shown, calculate it per offer as `estimated_cashback / price_amount * 100`; it describes cashback as a share of listing price, not the affiliate commission rate.
 
 ## Adapter boundary
 
