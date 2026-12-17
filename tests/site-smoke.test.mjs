@@ -145,3 +145,26 @@ test('catalog compares only exact normalized product model and variant identity'
   assert.match(html, /Varian cocok:/);
   assert.match(html, /Identitas model atau varian belum cukup lengkap/);
 });
+
+
+test('catalog freshness labels never invent timestamps for illustrative offers', () => {
+  const html = read('catalog-demo.html');
+  assert.match(html, /sourceType:'illustrative',observedAt:null,expiresAt:null/);
+  assert.match(html, /const freshnessFor=p=>/);
+  assert.match(html, /Data ilustrasi · bukan harga live/);
+  assert.match(html, /Waktu pembaruan tidak tersedia/);
+  assert.match(html, /Date\.parse\(p\.observedAt\)/);
+  assert.match(html, /Date\.now\(\)-observed/);
+  assert.match(html, /Data kedaluwarsa/);
+  assert.match(html, /body\.append\(meta,name,variant,freshness,price,cb,btn\)/);
+  assert.match(html, /left\.append\(title,badges,variant,freshness,price\)/);
+});
+
+test('marketplace data contract requires source-provided freshness metadata', () => {
+  const contract = read('docs/marketplace-data-contract.md');
+  assert.match(contract, /observed_at.*expires_at.*source_type/i);
+  assert.match(contract, /source-provided ISO 8601 timestamp/i);
+  assert.match(contract, /observed_at=null/i);
+  assert.match(contract, /Data ilustrasi · bukan harga live/);
+  assert.doesNotMatch(contract, /\\\\n/);
+});
