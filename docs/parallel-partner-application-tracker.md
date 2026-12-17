@@ -13,12 +13,12 @@ Applicant identity must remain truthful: FixKembalian is an independent project 
 | Priority | Partner | Official route | Request | Readiness / caveat | Status |
 |---|---|---|---|---|---|
 | P0 | Shopee Affiliate Indonesia | https://open-api.affiliate.shopee.co.id/explorer/v2 ; https://help.shopee.co.id/portal/4/article/72053 ; contact route affiliates.id@shopee.com | Individual website media approval; Affiliate Open API App ID/Secret eligibility; product/shop offers; approved product feed; short links; conversion and validated reports; caching/image/price rules | Strongest documented product API path. Must verify account eligibility and OSS applicant classification before committing to individual route. | Prepare request; not sent |
-| P0 | Lazada Affiliate Indonesia | https://www.lazada.co.id/lazada-affiliate-program/ ; publisher how-to: https://pages.lazada.co.id/wow/i/id/corp/affiliate-howitworks | Register website publisher; request approved product feed/API, deep links, image/price display, cache rules, reporting | Affiliate program and product-feed language exist in official terms; exact Indonesia publisher feed access must be confirmed. | Application route identified; not submitted |
-| P0 | Blibli Affiliate / Blibli Tiket Affiliate | https://affiliate.bliblitiket.com/p/info?appsWebview=true ; https://www.blibli.com/faq/topic/blibli-affiliate/ | Register website media; request catalog feed/API, product deep links, tracking/reporting, data display rules | Website is an eligible media type subject to approval; feed/API access is separate and unconfirmed. | Application route identified; not submitted |
-| P0 | TikTok Shop Partner Center | https://partner.tiktokshop.com/ ; Affiliate API guide: https://partner.tiktokshop.com/docv2/page/affiliate-integration | Ask/register as app developer / ISV in Affiliate category; confirm Indonesia eligibility for independent comparison / cashback publisher and product discovery APIs | Official Affiliate API exists, but partner onboarding and seller/creator authorization scopes apply. Not automatically a public catalog feed. | Registration route identified; not submitted |
+| P0 | Lazada Affiliate Indonesia | https://www.lazada.co.id/lazada-affiliate-program/ ; publisher how-to: https://pages.lazada.co.id/wow/i/id/corp/affiliate-howitworks ; contact affiliate@lazada.co.id | Register website publisher; request approved product feed/API, deep links, image/price display, cache rules, reporting | Official publisher materials describe website/app placements, Deeplink Generator and Datafeed Manager. Confirm current eligibility and datafeed terms for this applicant. | Email draft prepared; not sent |
+| P0 | Blibli Affiliate / Blibli Tiket Affiliate | https://affiliate.bliblitiket.com/p/info?appsWebview=true ; https://www.blibli.com/faq/topic/blibli-affiliate/ | Register website media; request catalog feed/API, product deep links, tracking/reporting, data display rules | Website is an eligible media type subject to approval; feed/API access is separate and unconfirmed. | Portal application content to prepare; not submitted |
+| P0 | TikTok Shop Partner Center | https://partner.tiktokshop.com/ ; Affiliate API guide: https://partner.tiktokshop.com/docv2/page/affiliate-integration ; contact form: https://partner.tiktokshop.com/contact-us/create | Ask/register as app developer / ISV in Affiliate category; confirm Indonesia eligibility for independent comparison / cashback publisher and product discovery APIs | Official guide instructs ISVs to register under App developer > Customer Engagement > Affiliate. Product APIs require seller/creator authorization; not a general public catalog feed. | Contact/application text to prepare; not submitted |
 | P1 | Tokopedia / TikTok Shop mapping | TikTok Shop Partner Center and official partner support | Ask specifically for approved Tokopedia-to-TikTok Shop product mapping and affiliate publisher rights for independent comparison websites | Do not assume seller API access permits consumer-facing catalog redistribution. | Included in TikTok request |
 | P1 | Traveloka Affiliate / Partners Network | https://www.traveloka.com/id-id/p/affiliate ; https://travelokapartnersnetwork.com ; partnership@traveloka.com | Website/cashback publisher approval; deep-link/tracking; ask whether approved feed/API/inventory integration is available | Official affiliate page explicitly welcomes website owners and cashback platforms. General affiliate access does not guarantee inventory API. | Email draft prepared; not sent |
-| P1 | tiket.com Affiliate / B2B | https://www.tiket.com/en-id/affiliate | Affiliate publisher onboarding; API access and inventory/deep-link/booking-report requirements; ask if individual applicant can apply | Official affiliate terms contain API rules for users who receive API access; commercial eligibility and access must be confirmed. | Route identified; not submitted |
+| P1 | tiket.com Affiliate / B2B | https://www.tiket.com/en-id/affiliate ; https://www.tiket.com/id-id/business-partner ; partner@tiket.com | Ask about affiliate publisher onboarding, API access and inventory/deep-link/booking-report requirements; ask whether individual applicant can apply | Official page says Business Partner is for legal entities owning online platforms. Need written confirmation whether a separate individual affiliate route exists. | Eligibility inquiry draft prepared; not sent |
 | P2 | ShopeeFood Affiliate | https://help.shopee.co.id/portal/10/article/158534 | Separate written permission for website placement; restaurant/menu feed/API or other approved method; link tracking | Social/affiliate link program does not itself prove website/API rights. Keep demo until confirmed. | Include as separate question to Shopee |
 | P2 | Digital top-up / vouchers | Partner selection pending | Approved API/feed, denominations, fulfillment status, commission and reversal reporting | Select specific official provider before applying. | Discovery |
 | P2 | Other food delivery services | Partner selection pending | Website publisher and menu/deep-link API/feed permission | Do not scrape restaurant menus. | Discovery |
@@ -69,3 +69,23 @@ Do not place personal NIK, home address, bank account, or private NIB number in 
 - Integrated: tested production-authorized data and tracking are live.
 
 Current global status: **No new partner application has been submitted or sent by this tracker update.**
+
+
+## Draft status as of 18 December 2026
+
+The following email drafts were created in the RakitLabs Gmail account and are awaiting the user's review/send:
+- Shopee Affiliate: affiliates.id@shopee.com — request correct routing and individual Open API/media eligibility.
+- Lazada Affiliate: affiliate@lazada.co.id — website publisher and Datafeed Manager/API access.
+- Traveloka: partnership@traveloka.com — website/cashback publisher and approved integration options.
+- tiket.com: partner@tiket.com — ask whether an individual route exists because the public Business Partner criteria specify legal entities.
+
+No email has been sent. Drafts are not submissions.
+
+Blibli should be submitted through its official Blibli Tiket Affiliate portal after confirming the website media registration fields. TikTok Shop should be approached through Partner Center registration/contact form; the Affiliate API guide identifies the ISV category as App developer > Customer Engagement > Affiliate. Do not claim that this developer API provides unrestricted consumer product-feed access: seller authorization is part of the documented product API workflow.
+
+Official source checks:
+- Lazada Datafeed Manager and affiliate contact: https://pages.lazada.co.id/wow/i/id/corp/affiliate-advertising
+- Lazada affiliate support: https://pages.lazada.co.id/wow/i/id/corp/affiliate-support
+- TikTok Shop Affiliate API Solution Guide: https://partner.tiktokshop.com/docv2/page/affiliate-integration
+- TikTok Shop Partner Center contact: https://partner.tiktokshop.com/contact-us/create
+- tiket.com Business Partner eligibility/contact: https://www.tiket.com/id-id/business-partner
