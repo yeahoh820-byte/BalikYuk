@@ -80,6 +80,5 @@ Compare operator, denomination/quota, validity, region/eligibility, total price,
 - Blibli Tiket Affiliate: https://affiliate.bliblitiket.com/p/info?appsWebview=true
 - tiket.com Affiliate (business/platform): https://www.tiket.com/en-id/affiliate
 - Traveloka Affiliate: https://www.traveloka.com/en-id/p/affiliate
-- Toco app listing: https://play.google.com/store/apps/details?id= (verify exact listing before external outreach)
 
 Public program descriptions are not equivalent to approval for FixKembalian. Partner terms, current commission rates, media-property approval, API access and cashback use must be confirmed directly with each partner.
