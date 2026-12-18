@@ -273,7 +273,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
   </div>
   <div class="feature-heading"><strong>Jelajahi FixKembalian</strong><span class="small">Pilih fitur untuk melihat detail</span></div>
   <div class="feature-menu">
-    <button class="feature-button" onclick="showGuestFeature('products')"><span class="feature-symbol">⌕</span><span><strong>Produk</strong><small>Temukan barang pilihan</small></span><b>›</b></button>
+    <button class="feature-button" onclick="window.location.href='./catalog-demo.html'"><span class="feature-symbol">⌕</span><span><strong>Katalog</strong><small>Cari &amp; bandingkan produk</small></span><b>›</b></button>
     <button class="feature-button" onclick="showGuestFeature('cashback')"><span class="feature-symbol">↩</span><span><strong>Cashback</strong><small>Lihat cara saldo bertambah</small></span><b>›</b></button>
     <button class="feature-button" onclick="showGuestFeature('wallet')"><span class="feature-symbol">▣</span><span><strong>Dompet</strong><small>Saldo dan penarikan</small></span><b>›</b></button>
     <button class="feature-button" onclick="showGuestFeature('how')"><span class="feature-symbol">ⓘ</span><span><strong>Cara kerja</strong><small>4 langkah sederhana</small></span><b>›</b></button>
@@ -384,7 +384,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
   <div class="app-topline"><div><div class="small">FIXKEMBALIAN MEMBER</div><strong id="pageHeading">Ringkasan</strong></div><button class="secondary compact-logout" onclick="logout()">Keluar</button></div>
   <nav class="dashboard-nav" aria-label="Navigasi utama">
     <button class="nav-item active" data-page="home" onclick="showDashboardPage('home')"><span>⌂</span>Beranda</button>
-    <button class="nav-item" data-page="products" onclick="showDashboardPage('products')"><span>⌕</span>Produk</button>
+    <button class="nav-item" onclick="window.location.href='./catalog-demo.html'"><span>⌕</span>Katalog</button>
+    <button class="nav-item" data-page="products" onclick="showDashboardPage('products')"><span>▤</span>Pengajuan</button>
     <button class="nav-item" data-page="history" onclick="showDashboardPage('history')"><span>↩</span>Cashback</button>
     <button class="nav-item" data-page="wallet" onclick="showDashboardPage('wallet')"><span>▣</span>Dompet</button>
     <button class="nav-item hidden" id="adminNavBtn" data-page="admin" onclick="showDashboardPage('admin')"><span>⚙</span>Admin</button>
