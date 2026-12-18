@@ -5,10 +5,12 @@ on:
     branches:
       - feature/fixkembalian-login-preview
       - feature/fixkembalian-catalog-integration
+      - feature/fixkembalian-auto-affiliate
   pull_request:
     branches:
       - feature/balikyuk-public-polish-password-recovery
       - feature/fixkembalian-login-preview
+      - feature/fixkembalian-catalog-integration
 
 permissions:
   contents: read
