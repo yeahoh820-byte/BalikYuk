@@ -165,6 +165,9 @@ header{padding:5px 2px 14px}
 .app-page{animation:fadeUp .2s ease}
 .app-page.hidden{display:none!important}
 #page-home .card:first-child{margin-top:4px}
+body.admin-mode #walletCard,body.admin-mode #programCard{display:none!important}
+body.admin-mode #adminHomeCard{display:block!important}
+body.admin-mode #memberProductsNav,body.admin-mode #memberHistoryNav,body.admin-mode #memberWalletNav{display:none!important}
 #page-home #programCard{margin-top:12px}
 #page-products .card,#page-history .card,#page-wallet .card{margin-top:8px}
 #page-admin #admin{margin-top:8px}
@@ -400,12 +403,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
   <nav class="dashboard-nav" aria-label="Navigasi utama">
     <button class="nav-item active" data-page="home" onclick="showDashboardPage('home')"><span>⌂</span>Beranda</button>
     <button class="nav-item" data-page="catalog" onclick="showDashboardPage('catalog')"><span>⌕</span>Katalog</button>
-    <button class="nav-item" data-page="products" onclick="showDashboardPage('products')"><span>▤</span>Pengajuan</button>
-    <button class="nav-item" data-page="history" onclick="showDashboardPage('history')"><span>↩</span>Cashback</button>
-    <button class="nav-item" data-page="wallet" onclick="showDashboardPage('wallet')"><span>▣</span>Dompet</button>
-    <button class="nav-item hidden" id="adminNavBtn" data-page="admin" onclick="showDashboardPage('admin')"><span>⚙</span>Admin</button>
+    <button class="nav-item" id="memberProductsNav" data-page="products" onclick="showDashboardPage('products')"><span>▤</span>Pengajuan</button>
+    <button class="nav-item" id="memberHistoryNav" data-page="history" onclick="showDashboardPage('history')"><span>↩</span>Cashback</button>
+    <button class="nav-item" id="memberWalletNav" data-page="wallet" onclick="showDashboardPage('wallet')"><span>▣</span>Dompet</button>
+    <button class="nav-item hidden" id="adminNavBtn" data-page="admin" onclick="showDashboardPage('admin')"><span>⚙</span>Operasional</button>
   </nav>
   <section class="app-page" id="page-home">
+  <div class="card hidden" id="adminHomeCard"><p id="adminGreeting">Selamat datang, Owner!</p><h2>Ringkasan operasional</h2><p>Kelola pencocokan pesanan, periksa komisi, dan tinjau pekerjaan tim dari satu tempat.</p><div class="notice">Akun Owner tidak memiliki saldo cashback member. Gunakan menu Operasional untuk memeriksa transaksi dan persetujuan.</div><button type="button" onclick="showDashboardPage('admin')">Buka operasional →</button><button type="button" class="secondary" onclick="showDashboardPage('catalog')">Lihat katalog produk</button></div>
   <div class="card" id="walletCard">
     <p id="greeting">Halo!</p>
     <div class="small">SALDO CASHBACK TERSEDIA</div>
@@ -1403,93 +1407,65 @@ window.hideProduct = hideProduct;
 // MEMUAT DASHBOARD USER
 async function loadDashboard(user) {
   if (!db || !user) return;
-
   currentUser = user;
   clearMessage();
-
   el("welcome").classList.add("hidden");
   el("auth").classList.add("hidden");
   el("dashboard").classList.remove("hidden");
-
-  el("greeting").textContent =
-    "Halo, " + (user.user_metadata?.full_name || user.email);
-
-  el("balance").textContent = "Memuat...";
-  el("commissions").textContent = "Memuat...";
-
   try {
-    const profileResult = await db
-      .from("profiles")
-      .select("role")
-      .eq("id", user.id)
-      .maybeSingle();
-
+    const profileResult = await db.from("profiles").select("role,full_name").eq("id", user.id).maybeSingle();
     if (profileResult.error) throw profileResult.error;
-
-    await loadWalletBalance();
-
-    const commissionResult = await db
-      .from("affiliate_commissions")
-      .select("commission_amount,cashback_amount,status,created_at")
-      .eq("user_id", user.id)
-      .order("created_at", { ascending: false })
-      .limit(10);
-
-    if (commissionResult.error) throw commissionResult.error;
-
-    const commissions = commissionResult.data || [];
-
-    if (!commissions.length) {
-      el("commissions").textContent = "Belum ada transaksi komisi.";
-    } else {
-      el("commissions").innerHTML = commissions.map(item => {
-        const validated = item.status === "validated";
-        const pending = item.status === "pending";
-        const statusLabels = {
-          pending: "Menunggu validasi",
-          validated: "Tervalidasi",
-          rejected: "Ditolak"
-        };
-        const cashbackValue = validated
-          ? money(item.cashback_amount)
-          : pending ? "Belum dikreditkan" : "Tidak diberikan";
-        const cashbackLabel = validated
-          ? "Cashback diterima"
-          : "Estimasi cashback";
-        return `
-          <div class="item">
-            <strong>${cashbackValue}</strong>
-            <div class="small">${cashbackLabel}</div>
-            <div class="small">Status: ${escapeHTML(statusLabels[item.status] || item.status)}</div>
-            <div class="small">Tanggal: ${new Date(item.created_at).toLocaleString("id-ID")}</div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    await loadProducts();
-    await loadWithdrawalHistory();
-
-    if (profileResult.data?.role === "admin") {
+    const role = profileResult.data?.role || "user";
+    const isOwnerAdmin = role === "admin";
+    document.body.classList.toggle("admin-mode", isOwnerAdmin);
+    const displayName = profileResult.data?.full_name || user.user_metadata?.full_name || user.email || "Pengguna";
+    el("greeting").textContent = "Halo, " + displayName;
+    if (el("adminGreeting")) el("adminGreeting").textContent = "Selamat datang, " + displayName;
+    if (isOwnerAdmin) {
       el("admin").classList.remove("hidden");
       el("adminNavBtn").classList.remove("hidden");
+      el("memberProductsNav").classList.add("hidden");
+      el("memberHistoryNav").classList.add("hidden");
+      el("memberWalletNav").classList.add("hidden");
       await loadAdminUsers();
       await loadAdminSubmissions();
       await loadAdminWithdrawals();
       await loadAdminCommissions();
-    } else {
-      el("admin").classList.add("hidden");
-      el("adminNavBtn").classList.add("hidden");
+      const requestedPage = new URLSearchParams(window.location.search).get("appPage");
+      showDashboardPage(requestedPage === "catalog" ? "catalog" : "home");
+      return;
     }
+    document.body.classList.remove("admin-mode");
+    el("admin").classList.add("hidden");
+    el("adminNavBtn").classList.add("hidden");
+    el("memberProductsNav").classList.remove("hidden");
+    el("memberHistoryNav").classList.remove("hidden");
+    el("memberWalletNav").classList.remove("hidden");
+    el("balance").textContent = "Memuat...";
+    el("commissions").textContent = "Memuat...";
+    await loadWalletBalance();
+    const commissionResult = await db.from("affiliate_commissions").select("commission_amount,cashback_amount,status,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(10);
+    if (commissionResult.error) throw commissionResult.error;
+    const commissions = commissionResult.data || [];
+    if (!commissions.length) {
+      el("commissions").textContent = "Belum ada transaksi komisi.";
+    } else {
+      const statusLabels = {pending:"Menunggu validasi",validated:"Tervalidasi",rejected:"Ditolak"};
+      el("commissions").innerHTML = commissions.map(item => {
+        const validated = item.status === "validated";
+        const pending = item.status === "pending";
+        const cashbackValue = validated ? money(item.cashback_amount) : pending ? "Belum dikreditkan" : "Tidak diberikan";
+        const cashbackLabel = validated ? "Cashback diterima" : "Estimasi cashback";
+        return '<div class="item"><strong>' + cashbackValue + '</strong><div class="small">' + cashbackLabel + '</div><div class="small">Status: ' + escapeHTML(statusLabels[item.status] || item.status) + '</div><div class="small">Tanggal: ' + new Date(item.created_at).toLocaleString("id-ID") + '</div></div>';
+      }).join("");
+    }
+    await loadProducts();
+    await loadWithdrawalHistory();
     const requestedPage = new URLSearchParams(window.location.search).get("appPage");
     const allowedPages = ["home","catalog","products","history","wallet"];
     showDashboardPage(allowedPages.includes(requestedPage) ? requestedPage : "home");
-
-  } catch (error) {
-    message("Gagal memuat dashboard: " + error.message);
-  }
+  } catch (error) { message("Gagal memuat dashboard: " + error.message); }
 }
-
 
 // MEMUAT SALDO USER
 async function loadWalletBalance() {
