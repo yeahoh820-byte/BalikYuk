@@ -21,6 +21,7 @@ function loadResolver(fetchImpl = async () => {
 
   let code = source.slice(start, end);
   code = code
+    .replace("new Map<string, string>()", "new Map()")
     .replace("let url: URL;", "let url;")
     .replace("function isAllowedHost(host: string): boolean", "function isAllowedHost(host)")
     .replace("function isProductUrl(url: URL): boolean", "function isProductUrl(url)")
