@@ -518,7 +518,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
         <div><h3 id="reconcileTitle">Pencocokan pesanan manual</h3><p class="admin-help">Cari pengajuan member, cocokkan Sub ID dengan laporan Shopee, lalu catat nomor pesanan dan kode pesanan affiliate.</p></div>
         <button class="secondary" type="button" onclick="loadAdminReconciliation()">Muat ulang pengajuan</button>
       </div>
-      <label for="adminReconcileSearch">Cari email/nama, ID pengajuan, Sub ID, atau nama produk</label>
+      <label for="adminReconcileSearch">Cari nama member, ID pengajuan, Sub ID, atau nama produk</label>
       <input id="adminReconcileSearch" type="search" placeholder="Contoh: by_b9e9d90ecd504729 atau nama produk">
       <div id="adminReconcileStats" class="admin-kpi-grid"></div>
       <div id="adminReconcileList" class="admin-reconcile-grid"><div class="small">Memuat pengajuan member...</div></div>
@@ -2005,7 +2005,10 @@ el("commissionForm").addEventListener("submit", async event => {
   clearMessage();
   if (!db || !currentUser) return message("Silakan login sebagai admin.");
   const userId = el("commissionUser").value;
-  const sourceKey = el("commissionSourceKey").value.trim();
+  const baseSourceKey = el("commissionSourceKey").value.trim();
+  const orderReference = el("commissionOrder").value.trim();
+  const externalCommissionId = el("commissionExternalId").value.trim();
+  const sourceKey = [baseSourceKey, orderReference, externalCommissionId].filter(Boolean).join(":").slice(0, 220);
   const amount = Number(el("commissionAmount").value);
   if (!userId) return message("Pilih buyer terlebih dahulu.");
   if (!sourceKey || sourceKey.length > 220) return message("Kunci item sumber wajib diisi (maksimal 220 karakter).");
@@ -2016,17 +2019,19 @@ el("commissionForm").addEventListener("submit", async event => {
   try {
     const { data, error } = await db.rpc("admin_create_affiliate_commission", {
       p_user_id: userId,
-      p_order_reference: el("commissionOrder").value.trim() || null,
+      p_order_reference: orderReference || null,
       p_source_item_key: sourceKey,
       p_commission_amount: amount,
       p_product_id: null,
       p_provider_code: "shopee_direct",
-      p_external_commission_id: el("commissionExternalId").value.trim() || null,
+      p_external_commission_id: externalCommissionId || null,
       p_source_report_reference: el("commissionReportRef").value.trim() || null
     });
     if (error) throw error;
     if (!data || !data.success) throw new Error(data?.error || "Komisi gagal disimpan.");
     el("commissionForm").reset();
+    delete el("commissionSourceKey").dataset.submissionId;
+    delete el("commissionSourceKey").dataset.subId;
     message("Komisi berhasil dicatat dengan status pending. Belum ada cashback yang dikreditkan.");
     await loadAdminCommissions();
   } catch (error) {
