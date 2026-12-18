@@ -1150,7 +1150,7 @@ async function loadDashboard(user) {
       el("adminNavBtn").classList.add("hidden");
     }
     const requestedPage = new URLSearchParams(window.location.search).get("appPage");
-    const allowedPages = ["home","wallet"];
+    const allowedPages = ["home","products","history","wallet"];
     showDashboardPage(allowedPages.includes(requestedPage) ? requestedPage : "home");
 
   } catch (error) {
