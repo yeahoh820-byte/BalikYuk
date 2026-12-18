@@ -88,7 +88,7 @@ test('recovery event and URL recovery mode take priority over dashboard loading'
 });
 
 test('PWA cache version is bumped for the authentication fix', () => {
-  assert.match(sw, /fixkembalian-v27/);
+  assert.match(sw, /fixkembalian-v28/);
 });
 
 
@@ -102,7 +102,7 @@ test('new-password and confirmation fields have independent visibility toggles',
 });
 
 test('PWA cache version is bumped for reset password visibility controls', () => {
-  assert.match(sw, /fixkembalian-v27/);
+  assert.match(sw, /fixkembalian-v28/);
 });
 
 
