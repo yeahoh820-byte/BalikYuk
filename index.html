@@ -2297,9 +2297,17 @@ el("commissionForm").addEventListener("submit", async event => {
     delete el("commissionSourceKey").dataset.submissionId;
     delete el("commissionSourceKey").dataset.subId;
     message("Komisi berhasil dicatat dengan status pending. Belum ada cashback yang dikreditkan.");
-    await Promise.all([loadAdminCommissions(), loadAdminReconciliation()]);
+    await Promise.all([loadAdminCommissions(), loadAdminReconciliation(), loadOwnerWorkspace()]);
   } catch (error) {
-    message("Gagal menyimpan komisi: " + error.message);
+    const errorText = String(error?.message || "");
+    if (error?.code === "23505" || /duplicate key|unique constraint/i.test(errorText)) {
+      message("Komisi ini sudah pernah dicatat. Periksa antrean atau riwayat sebelum mencoba lagi agar tidak membuat catatan ganda.");
+    } else if (error?.code === "42501") {
+      message("Akses ditolak. Pastikan kamu masuk menggunakan akun Owner/Admin.");
+    } else {
+      console.error("Gagal menyimpan komisi:", error);
+      message("Komisi gagal disimpan. Periksa kembali data dan koneksi, lalu coba lagi.");
+    }
   } finally {
     button.disabled = false;
     button.textContent = "Simpan Komisi Pending";
@@ -2374,9 +2382,18 @@ async function reviewAffiliateCommission(id, action) {
     message(action === "validate"
       ? "Komisi tervalidasi. Cashback " + money(data.cashback_amount) + " berhasil dikreditkan."
       : "Komisi ditolak. Tidak ada cashback yang dikreditkan.");
-    await Promise.all([loadAdminCommissions(), loadAdminReconciliation()]);
+    await Promise.all([loadAdminCommissions(), loadAdminReconciliation(), loadOwnerWorkspace()]);
   } catch (error) {
-    message("Gagal mereview komisi: " + error.message);
+    const errorText = String(error?.message || "");
+    if (/only pending|status.*pending|not pending|already.*review/i.test(errorText)) {
+      message("Komisi ini sudah tidak berstatus pending. Antrean akan diperbarui; periksa riwayat sebelum mengambil tindakan lagi.");
+      await Promise.all([loadAdminCommissions(), loadAdminReconciliation(), loadOwnerWorkspace()]);
+    } else if (error?.code === "42501") {
+      message("Akses ditolak. Hanya Owner/Admin yang dapat mereview komisi.");
+    } else {
+      console.error("Gagal mereview komisi:", error);
+      message("Review komisi gagal. Muat ulang antrean dan coba lagi jika statusnya masih pending.");
+    }
   }
 }
 
