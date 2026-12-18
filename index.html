@@ -307,6 +307,26 @@ html[data-theme="dark"] #page-admin .owner-workspace-nav button.active{backgroun
 html[data-theme="dark"] .status{background:#293b30;color:#cce8d5}
 html[data-theme="dark"] .public-faq details,html[data-theme="dark"] .item{border-color:var(--line)}
 html[data-theme="dark"] .public-faq summary,html[data-theme="dark"] .logo{color:var(--ink)}
+html[data-theme="dark"] #page-admin .owner-note,
+html[data-theme="dark"] #page-admin .owner-note p{background:#20392b!important;border-color:#385a43!important;color:#d8e9dd!important}
+html[data-theme="dark"] #page-admin .owner-note strong{color:#f0f7f2!important}
+html[data-theme="dark"] #page-admin .owner-warning,
+html[data-theme="dark"] #page-admin .owner-warning p{background:#3a3020!important;border-color:#68552e!important;color:#f0dca8!important}
+html[data-theme="dark"] .hero{background:linear-gradient(130deg,#203b2d,#1b2921 70%)!important;border-color:#3a5143!important;color:#e5eee8}
+html[data-theme="dark"] .hero h1,html[data-theme="dark"] .hero h2{color:#e5eee8}
+html[data-theme="dark"] .cashback-rate{background:#203b30!important;border-color:#3d7257!important;color:#ccebd8!important}
+html[data-theme="dark"] .cashback-rate strong{color:#a7ebc5!important}
+html[data-theme="dark"] .cashback-footnote{color:#b7c8bc!important}
+html[data-theme="dark"] .public-trust article,
+html[data-theme="dark"] .info-tile,
+html[data-theme="dark"] .step{background:#1b2921!important;border-color:#3b4c41!important;color:#e5eee8!important}
+html[data-theme="dark"] .public-faq details{background:#1b2921!important;border-color:#3b4c41!important;color:#e5eee8}
+html[data-theme="dark"] .public-faq summary{color:#e5eee8}
+html[data-theme="dark"] #page-home .notice,
+html[data-theme="dark"] #page-products .notice,
+html[data-theme="dark"] #page-history .notice,
+html[data-theme="dark"] #page-wallet .notice{background:#20392b!important;border-color:#385a43!important;color:#d8e9dd!important}
+
 /* Owner operational records: keep every nested card readable in dark mode */
 html[data-theme="dark"] #page-admin .owner-tab-panel .notice,
 html[data-theme="dark"] #page-admin #adminCommissions .notice,
@@ -555,6 +575,52 @@ html[data-theme="dark"] footer{color:#91a297}
 #page-catalog .favorite-button{position:absolute;top:8px;right:8px;width:31px;height:31px;border:1px solid #e2e8f0;border-radius:50%;background:rgba(255,255,255,.94);color:#64748b;font-size:18px;line-height:1;display:grid;place-items:center}
 #page-catalog .favorite-button.active{color:#e11d48;background:#fff1f2;border-color:#fecdd3}
 @media(max-width:560px){#page-catalog .quick-guide span{max-width:100%}#page-catalog .favorite-filter{align-self:flex-start}}
+
+/* Catalog follows the app-wide theme instead of retaining its own light palette. */
+html[data-theme="dark"] #page-catalog{
+  --g:#55c995;--gd:#65d6a3;--mint:#203b30;--bg:#111a15;--ink:#e5eee8;
+  --muted:#a5b5aa;--line:#34483d;--white:#1d2a23
+}
+html[data-theme="dark"] #page-catalog .hero{background:linear-gradient(135deg,#1c382a,#1a2922 72%);border-color:#385544}
+html[data-theme="dark"] #page-catalog .hero h1,
+html[data-theme="dark"] #page-catalog .head h2,
+html[data-theme="dark"] #page-catalog .name,
+html[data-theme="dark"] #page-catalog .price,
+html[data-theme="dark"] #page-catalog .offer h3,
+html[data-theme="dark"] #page-catalog .offer-right strong{color:#e5eee8}
+html[data-theme="dark"] #page-catalog .search,
+html[data-theme="dark"] #page-catalog .chip,
+html[data-theme="dark"] #page-catalog .control,
+html[data-theme="dark"] #page-catalog .product,
+html[data-theme="dark"] #page-catalog .offer,
+html[data-theme="dark"] #page-catalog .empty,
+html[data-theme="dark"] #page-catalog .favorite-filter,
+html[data-theme="dark"] #page-catalog .market-chip{background:#1b2921;border-color:#3b4c41;color:#e5eee8}
+html[data-theme="dark"] #page-catalog .search input{background:transparent;color:#e5eee8}
+html[data-theme="dark"] #page-catalog .search input::placeholder{color:#91a397}
+html[data-theme="dark"] #page-catalog .thumb{background:linear-gradient(145deg,#24342c,#1d3a2d)}
+html[data-theme="dark"] #page-catalog .market{color:#d2e2d7}
+html[data-theme="dark"] #page-catalog .cashback,
+html[data-theme="dark"] #page-catalog .offer-cashback{background:#203b30;border-color:#3d7257;color:#a7ebc5}
+html[data-theme="dark"] #page-catalog .cashback em,
+html[data-theme="dark"] #page-catalog .effective-price{color:#b7d7c3}
+html[data-theme="dark"] #page-catalog .cashback .ratio,
+html[data-theme="dark"] #page-catalog .offer-badge{background:#294b38;color:#baf0cf}
+html[data-theme="dark"] #page-catalog .status{background:#293b30;color:#d4e9dd}
+html[data-theme="dark"] #page-catalog .notice{background:#3a3020;border-color:#68552e;color:#f0dca8}
+html[data-theme="dark"] #page-catalog .offer.best{background:#1d3528;border-color:#3e7657}
+html[data-theme="dark"] #page-catalog .catalog-bottom-nav{background:rgba(17,26,21,.97);border-color:#34483d}
+html[data-theme="dark"] #page-catalog .catalog-bottom-nav a{color:#a5b5aa}
+html[data-theme="dark"] #page-catalog .catalog-bottom-nav a.active{background:#254636;color:#8ee4b4}
+html[data-theme="dark"] #page-catalog .quick-guide{background:linear-gradient(110deg,#1c382a,#1b2921);border-color:#385544;color:#d6eee0}
+html[data-theme="dark"] #page-catalog .quick-guide span{color:#b7d7c3}
+html[data-theme="dark"] #page-catalog .favorite-filter span{background:#293b30;color:#d4e9dd}
+html[data-theme="dark"] #page-catalog .favorite-filter.active{background:#432631;border-color:#754052;color:#ffc0cf}
+html[data-theme="dark"] #page-catalog .favorite-button{background:rgba(29,42,35,.96);border-color:#405448;color:#d4e9dd}
+html[data-theme="dark"] #page-catalog .favorite-button.active{background:#432631;border-color:#754052;color:#ff9db5}
+html[data-theme="dark"] #page-catalog footer{border-color:#34483d;color:#a5b5aa}
+html[data-theme="dark"] #page-catalog footer a,
+html[data-theme="dark"] #page-catalog .tag a{color:#83dfb0}
 </style>
     <div class="demo"><b>PROTOTIPE DATA DEMO</b> — Harga, ongkir, rating, dan estimasi cashback hanya ilustrasi; belum terhubung ke marketplace.</div>
 <div class="wrap">
@@ -856,6 +922,7 @@ el('page-catalog').querySelectorAll('[data-query]').forEach(b=>b.addEventListene
 el('sort').addEventListener('change',render);el('market').addEventListener('change',render);el('category').addEventListener('change',()=>{syncSubcategories();render();});el('subcategory').addEventListener('change',render);el('back').addEventListener('click',()=>{el('detail').classList.add('hidden');el('products').scrollIntoView({behavior:'smooth'});});
 syncSubcategories();
 render();
+window.refreshCatalogView = () => { render(); };
 function showOwnerWorkspaceTab(tab){const allowed=["overview","matching","approval","payouts","team"];if(!allowed.includes(tab))tab="overview";document.querySelectorAll("#page-admin .owner-tab-panel").forEach(p=>p.classList.toggle("hidden",p.id!=="ownerTab-"+tab));document.querySelectorAll("#page-admin [data-owner-tab]").forEach(b=>b.classList.toggle("active",b.dataset.ownerTab===tab));}window.showOwnerWorkspaceTab=showOwnerWorkspaceTab;async function loadOwnerWorkspace(){if(!db||!currentUser)return;const q=await Promise.all([db.from("product_submissions").select("id,status",{count:"exact"}).limit(500),db.from("affiliate_commissions").select("id,status",{count:"exact"}).limit(500),db.from("withdrawals").select("id,status",{count:"exact"}).limit(500)]);const bad=q.find(x=>x.error);if(bad){message("Gagal memperbarui ringkasan: "+bad.error.message);return;}el("ownerSubmissionCount").textContent=String(q[0].count??(q[0].data||[]).length);el("ownerPendingCount").textContent=String((q[1].data||[]).filter(x=>x.status==="pending").length);el("ownerPayoutCount").textContent=String((q[2].data||[]).filter(x=>x.status==="pending").length);}window.loadOwnerWorkspace=loadOwnerWorkspace;
 })();
 </script>
@@ -2474,27 +2541,42 @@ async function startApp() {
   let startY = 0, distance = 0, tracking = false, refreshing = false;
   const threshold = 78;
   const ignored = "input,textarea,select,button,a,[contenteditable='true']";
+  function atTop(target) {
+    const scrolling = document.scrollingElement || document.documentElement;
+    if (window.scrollY > 1 || scrolling.scrollTop > 1) return false;
+    let node = target instanceof Element ? target.parentElement : null;
+    while (node && node !== document.body) {
+      const style = getComputedStyle(node);
+      const canScroll = /(auto|scroll)/.test(style.overflowY);
+      if (canScroll && node.scrollTop > 1) return false;
+      node = node.parentElement;
+    }
+    return true;
+  }
   function setState(next) {
     indicator.classList.toggle("visible", next !== "idle");
     indicator.classList.toggle("refreshing", next === "refreshing");
     label.textContent = next === "ready" ? "Lepaskan untuk memperbarui" : next === "refreshing" ? "Memperbarui data..." : "Tarik untuk memperbarui";
-    indicator.querySelector(".pull-refresh-icon").textContent = next === "refreshing" ? "↻" : next === "ready" ? "↓" : "↓";
+    indicator.querySelector(".pull-refresh-icon").textContent = next === "refreshing" ? "↻" : "↓";
   }
-  dashboard.addEventListener("touchstart", event => {
-    if (refreshing || dashboard.classList.contains("hidden") || window.scrollY > 0 || event.touches.length !== 1 || event.target.closest(ignored)) return;
+  document.addEventListener("touchstart", event => {
+    if (refreshing || dashboard.classList.contains("hidden") || event.touches.length !== 1 || !(event.target instanceof Element) || event.target.closest(ignored) || !atTop(event.target)) return;
     startY = event.touches[0].clientY;
     distance = 0;
     tracking = true;
-  }, {passive:true});
-  dashboard.addEventListener("touchmove", event => {
+  }, {passive:true,capture:true});
+  document.addEventListener("touchmove", event => {
     if (!tracking || refreshing || event.touches.length !== 1) return;
     distance = Math.max(0, event.touches[0].clientY - startY);
-    if (distance > 8 && window.scrollY <= 0) {
+    if (distance > 8 && atTop(event.target)) {
       if (event.cancelable) event.preventDefault();
       setState(distance >= threshold ? "ready" : "pull");
+    } else if (distance > 8) {
+      tracking = false;
+      setState("idle");
     }
-  }, {passive:false});
-  dashboard.addEventListener("touchend", async () => {
+  }, {passive:false,capture:true});
+  document.addEventListener("touchend", async () => {
     if (!tracking) return;
     tracking = false;
     if (distance < threshold || refreshing) { setState("idle"); return; }
@@ -2510,7 +2592,12 @@ async function startApp() {
           window.loadOwnerWorkspace?.()
         ]);
       } else if (typeof currentUser !== "undefined" && currentUser && typeof db !== "undefined" && db) {
-        await Promise.all([loadWalletBalance(), loadProducts(), loadWithdrawalHistory()]);
+        const jobs = [];
+        if (typeof loadWalletBalance === "function") jobs.push(loadWalletBalance());
+        if (typeof loadProducts === "function") jobs.push(loadProducts());
+        if (typeof loadWithdrawalHistory === "function") jobs.push(loadWithdrawalHistory());
+        if (typeof window.refreshCatalogView === "function") window.refreshCatalogView();
+        await Promise.all(jobs);
         const commissionResult = await db.from("affiliate_commissions")
           .select("commission_amount,cashback_amount,status,created_at")
           .eq("user_id", currentUser.id)
@@ -2529,16 +2616,18 @@ async function startApp() {
             return '<div class="item"><strong>' + cashbackValue + '</strong><div class="small">' + cashbackLabel + '</div><div class="small">Status: ' + escapeHTML(statusLabels[item.status] || item.status) + '</div><div class="small">Tanggal: ' + new Date(item.created_at).toLocaleString("id-ID") + '</div></div>';
           }).join("");
         }
+      } else if (typeof window.refreshCatalogView === "function") {
+        window.refreshCatalogView();
       }
     } catch (error) {
       console.error("Pull-to-refresh failed", error);
+      if (typeof message === "function") message("Gagal memperbarui data. Coba lagi.");
     } finally {
       refreshing = false;
-      setTimeout(() => setState("idle"), 450);
+      window.setTimeout(() => setState("idle"), 650);
     }
-  }, {passive:true});
-  dashboard.addEventListener("touchcancel", () => { tracking=false; distance=0; setState("idle"); }, {passive:true});
-})();
-</script>
+  }, {passive:true,capture:true});
+  document.addEventListener("touchcancel", () => { tracking=false; distance=0; setState("idle"); }, {passive:true,capture:true});
+})();</script>
 </body>
 </html>
