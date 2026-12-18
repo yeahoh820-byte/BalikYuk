@@ -1149,7 +1149,9 @@ async function loadDashboard(user) {
       el("admin").classList.add("hidden");
       el("adminNavBtn").classList.add("hidden");
     }
-    showDashboardPage("home");
+    const requestedPage = new URLSearchParams(window.location.search).get("appPage");
+    const allowedPages = ["home","wallet"];
+    showDashboardPage(allowedPages.includes(requestedPage) ? requestedPage : "home");
 
   } catch (error) {
     message("Gagal memuat dashboard: " + error.message);
