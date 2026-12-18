@@ -12,7 +12,7 @@
     hash.get("type") === "recovery";
   if (isRecovery) document.documentElement.dataset.recoveryMode = "true";
 })();
-function showOwnerWorkspaceTab(tab){const allowed=["overview","matching","approval","payouts","team"];if(!allowed.includes(tab))tab="overview";document.querySelectorAll("#page-admin .owner-tab-panel").forEach(p=>p.classList.toggle("hidden",p.id!=="ownerTab-"+tab));document.querySelectorAll("#page-admin [data-owner-tab]").forEach(b=>b.classList.toggle("active",b.dataset.ownerTab===tab));}window.showOwnerWorkspaceTab=showOwnerWorkspaceTab;async function loadOwnerWorkspace(){if(!db||!currentUser)return;const q=await Promise.all([db.from("product_submissions").select("id,status",{count:"exact"}).limit(500),db.from("affiliate_commissions").select("id,status",{count:"exact"}).limit(500),db.from("withdrawals").select("id,status",{count:"exact"}).limit(500)]);const bad=q.find(x=>x.error);if(bad){message("Gagal memperbarui ringkasan: "+bad.error.message);return;}el("ownerSubmissionCount").textContent=String(q[0].count??(q[0].data||[]).length);el("ownerPendingCount").textContent=String((q[1].data||[]).filter(x=>x.status==="pending").length);el("ownerPayoutCount").textContent=String((q[2].data||[]).filter(x=>x.status==="pending").length);}window.loadOwnerWorkspace=loadOwnerWorkspace;</script>
+</script>
 <meta name="theme-color" content="#159b67">
 <link rel="manifest" href="./manifest.json">
 <title>FixKembalian — Belanja, Cashback Kembali!</title>
@@ -741,6 +741,7 @@ el('page-catalog').querySelectorAll('[data-query]').forEach(b=>b.addEventListene
 el('sort').addEventListener('change',render);el('market').addEventListener('change',render);el('category').addEventListener('change',()=>{syncSubcategories();render();});el('subcategory').addEventListener('change',render);el('back').addEventListener('click',()=>{el('detail').classList.add('hidden');el('products').scrollIntoView({behavior:'smooth'});});
 syncSubcategories();
 render();
+function showOwnerWorkspaceTab(tab){const allowed=["overview","matching","approval","payouts","team"];if(!allowed.includes(tab))tab="overview";document.querySelectorAll("#page-admin .owner-tab-panel").forEach(p=>p.classList.toggle("hidden",p.id!=="ownerTab-"+tab));document.querySelectorAll("#page-admin [data-owner-tab]").forEach(b=>b.classList.toggle("active",b.dataset.ownerTab===tab));}window.showOwnerWorkspaceTab=showOwnerWorkspaceTab;async function loadOwnerWorkspace(){if(!db||!currentUser)return;const q=await Promise.all([db.from("product_submissions").select("id,status",{count:"exact"}).limit(500),db.from("affiliate_commissions").select("id,status",{count:"exact"}).limit(500),db.from("withdrawals").select("id,status",{count:"exact"}).limit(500)]);const bad=q.find(x=>x.error);if(bad){message("Gagal memperbarui ringkasan: "+bad.error.message);return;}el("ownerSubmissionCount").textContent=String(q[0].count??(q[0].data||[]).length);el("ownerPendingCount").textContent=String((q[1].data||[]).filter(x=>x.status==="pending").length);el("ownerPayoutCount").textContent=String((q[2].data||[]).filter(x=>x.status==="pending").length);}window.loadOwnerWorkspace=loadOwnerWorkspace;
 })();
 </script>
 <script>
