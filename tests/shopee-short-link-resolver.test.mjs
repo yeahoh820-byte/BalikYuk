@@ -36,7 +36,8 @@ function loadResolver(fetchImpl = async () => {
     .replace(
       "async function resolveProductUrl(input: string): Promise<string>",
       "async function resolveProductUrl(input)",
-    );
+    )
+    .replace(/:\\s*(?:string|URL|boolean)(?:\\s*\\|\\s*null)?(?=\\s*[,)=;{])/g, "");
 
   const context = {
     URL,
