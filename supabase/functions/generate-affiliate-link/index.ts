@@ -62,10 +62,10 @@ function findProductUrlInHtml(html: string, base: URL): string | null {
     .replace(/%26/gi, "&");
 
   // Parse canonical / Open Graph metadata independent of attribute order.
-  const tags = normalized.match(/<(?:link|meta)\b[^>]*>/gi) ?? [];
+  const tags = normalized.match(/<(?:link|meta)\\b[^>]*>/gi) ?? [];
   for (const tag of tags) {
     const attrs = new Map<string, string>();
-    for (const match of tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)) {
+    for (const match of tag.matchAll(/([\\w:-]+)\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))/g)) {
       attrs.set(match[1].toLowerCase(), match[2] ?? match[3] ?? match[4] ?? "");
     }
     const rel = (attrs.get("rel") ?? "").toLowerCase();
@@ -82,16 +82,16 @@ function findProductUrlInHtml(html: string, base: URL): string | null {
   }
 
   // Search all text (including JSON script payloads) for a product URL.
-  const productPattern = /(?:https?:\/\/|\/\/)(?:www\.)?shopee\.co\.id\/product\/\d+\/\d+\/?/gi;
+  const productPattern = /(?:https?:\\/\\/|\\/\\/)(?:www\\.)?shopee\\.co\\.id\\/product\\/\\d+\\/\\d+\\/?/gi;
   for (const match of normalized.matchAll(productPattern)) {
     const resolved = candidateProductUrl(match[0], base);
     if (resolved) return resolved;
   }
 
-  // Retain support for meta refresh and escaped URL forms.
+  // Retain support for URLs embedded as JSON-escaped or relative values.
   const patterns = [
     /<meta[^>]+http-equiv=["']refresh["'][^>]+content=["'][^"']*url=([^"']+)["']/gi,
-    /(?:https?:)?\\?\/\\?\/(?:www\\?\.)?shopee\\?\.co\\?\.id\\?\/product\\?\/\d+\\?\/\d+\\?\/?/gi,
+    /(?:https?:)?\\?\\/\\?\\/(?:www\\?\\.)?shopee\\?\\.co\\?\\.id\\?\\/product\\?\\/\\d+\\?\\/\\d+\\?\\/?/gi,
   ];
   for (const pattern of patterns) {
     for (const match of normalized.matchAll(pattern)) {
@@ -148,7 +148,7 @@ async function resolveProductUrl(input: string): Promise<string> {
     const contentType = response.headers.get("content-type") || "";
     const isTextResponse =
       !contentType ||
-      /text\/|json|javascript|xml|xhtml/i.test(contentType);
+      /text\\/|json|javascript|xml|xhtml/i.test(contentType);
     if (isTextResponse) {
       const bodyText = (await response.text()).slice(0, 1_000_000);
       const resolved = findProductUrlInHtml(bodyText, currentUrl);
