@@ -48,20 +48,54 @@ function candidateProductUrl(value: string, base: URL): string | null {
 }
 
 function findProductUrlInHtml(html: string, base: URL): string | null {
-  // Inspect only metadata and URL-like strings; never execute page scripts.
-  const patterns = [
-    /<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/gi,
-    /<meta[^>]+property=["']og:url["'][^>]+content=["']([^"']+)["']/gi,
-    /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:url["']/gi,
-    /<meta[^>]+http-equiv=["']refresh["'][^>]+content=["'][^"']*url=([^"']+)["']/gi,
-    /(?:https?:)?\\?\/\\?\/(?:www\\?\.)?shopee\\?\.co\\?\.id\\?\/product\\?\/\d+\\?\/\d+\\?\/?/gi,
-    /(?:https?:)?\\?\/\\?\/(?:s\\?\.shopee\\?\.co\\?\.id|s\\?\.shopee\\?\.com|shope\\?\.ee|id\\?\.shp\\?\.ee)\\?\/[^\s"'<>\\]+/gi,
-  ];
+  // Shopee may return HTML, JSON, or an interstitial containing escaped URLs.
+  // Normalize representations before extracting only an allowlisted product URL.
+  const normalized = html
+    .replace(/&amp;/gi, "&")
+    .replace(/\\u002f/gi, "/")
+    .replace(/\\u003a/gi, ":")
+    .replace(/\\u0026/gi, "&")
+    .replace(/\\\//g, "/")
+    .replace(/%3a/gi, ":")
+    .replace(/%2f/gi, "/")
+    .replace(/%3f/gi, "?")
+    .replace(/%26/gi, "&");
 
-  for (const pattern of patterns) {
-    for (const match of html.matchAll(pattern)) {
-      const value = match[1] ?? match[0];
+  // Parse canonical / Open Graph metadata independent of attribute order.
+  const tags = normalized.match(/<(?:link|meta)\\b[^>]*>/gi) ?? [];
+  for (const tag of tags) {
+    const attrs = new Map<string, string>();
+    for (const match of tag.matchAll(/([\\w:-]+)\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))/g)) {
+      attrs.set(match[1].toLowerCase(), match[2] ?? match[3] ?? match[4] ?? "");
+    }
+    const rel = (attrs.get("rel") ?? "").toLowerCase();
+    const property = (attrs.get("property") ?? attrs.get("name") ?? "").toLowerCase();
+    const value = rel === "canonical"
+      ? attrs.get("href")
+      : property === "og:url" || property === "twitter:url"
+        ? attrs.get("content")
+        : null;
+    if (value) {
       const resolved = candidateProductUrl(value, base);
+      if (resolved) return resolved;
+    }
+  }
+
+  // Search all text (including JSON script payloads) for a product URL.
+  const productPattern = /(?:https?:\\/\\/|\\/\\/)(?:www\\.)?shopee\\.co\\.id\\/product\\/\\d+\\/\\d+\\/?/gi;
+  for (const match of normalized.matchAll(productPattern)) {
+    const resolved = candidateProductUrl(match[0], base);
+    if (resolved) return resolved;
+  }
+
+  // Retain support for URLs embedded as JSON-escaped or relative values.
+  const patterns = [
+    /<meta[^>]+http-equiv=["']refresh["'][^>]+content=["'][^"']*url=([^"']+)["']/gi,
+    /(?:https?:)?\\?\\/\\?\\/(?:www\\?\\.)?shopee\\?\\.co\\?\\.id\\?\\/product\\?\\/\\d+\\?\\/\\d+\\?\\/?/gi,
+  ];
+  for (const pattern of patterns) {
+    for (const match of normalized.matchAll(pattern)) {
+      const resolved = candidateProductUrl(match[1] ?? match[0], base);
       if (resolved) return resolved;
     }
   }
@@ -108,13 +142,16 @@ async function resolveProductUrl(input: string): Promise<string> {
       continue;
     }
 
-    // Some Shopee short links return an HTML/JS interstitial instead of
-    // an HTTP Location header. Parse known URL-bearing fields without
-    // executing JavaScript or following untrusted destinations.
+    // Shopee short links may return HTML, JSON, or an interstitial without a
+    // Location header. Read a bounded text body and extract only a validated
+    // Shopee product URL; never execute scripts or follow arbitrary destinations.
     const contentType = response.headers.get("content-type") || "";
-    if (contentType.includes("text/html") || contentType.includes("application/xhtml+xml")) {
-      const html = (await response.text()).slice(0, 1_000_000);
-      const resolved = findProductUrlInHtml(html, currentUrl);
+    const isTextResponse =
+      !contentType ||
+      /text\\/|json|javascript|xml|xhtml/i.test(contentType);
+    if (isTextResponse) {
+      const bodyText = (await response.text()).slice(0, 1_000_000);
+      const resolved = findProductUrlInHtml(bodyText, currentUrl);
       if (resolved) return resolved;
     } else {
       await response.body?.cancel();

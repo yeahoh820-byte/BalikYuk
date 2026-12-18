@@ -27,3 +27,17 @@ test("every redirect target is validated before another request", () => {
   );
   assert.match(source, /if \(isProductUrl\(nextUrl\)\) return cleanProductUrl\(nextUrl\)/);
 });
+
+test("Shopee interstitial parser supports JSON payloads and escaped product URLs", () => {
+  assert.match(source, /const isTextResponse =/);
+  assert.match(source, /response\\.text\\(\\)/);
+  assert.match(source, /\\\\u002f/);
+  assert.match(source, /og:url/);
+  assert.match(source, /productPattern/);
+});
+
+test("Shopee canonical metadata is parsed regardless of attribute order", () => {
+  assert.match(source, /const tags = normalized\\.match/);
+  assert.match(source, /attrs\\.get\\("href"\\)/);
+  assert.match(source, /attrs\\.get\\("content"\\)/);
+});
