@@ -727,9 +727,10 @@ html[data-theme="dark"] #page-catalog .tag a{color:#83dfb0}
       </div>
       <button id="commissionBtn" type="submit">Simpan komisi pending</button>
     </form>
-    <div class="notice">Komisi dicatat sebagai pending. Nominal cashback final mengikuti aturan RPC setelah diselaraskan dan diuji.</div>
+    <div id="commissionPreview" class="notice hidden" aria-live="polite"></div>
+    <div class="notice">Simulasi pembagian hanya perkiraan berdasarkan angka yang dimasukkan. Komisi pending belum menambah saldo member atau pendapatan tersedia Owner.</div>
     <div id="adminData" class="hidden" aria-hidden="true"></div>
-    </section><section class="owner-tab-panel hidden" id="ownerTab-approval"><div class="owner-section-heading"><div><span class="owner-eyebrow">KONTROL OWNER</span><h3>Persetujuan cashback</h3><p>Periksa komisi dan nominal sebelum cashback dikreditkan ke member.</p></div><button class="secondary" onclick="loadAdminCommissions()">Muat ulang</button></div><div class="owner-warning">Perhatian: backend saat ini masih menghitung 30% untuk member dan 70% untuk platform. Kesepakatan 70:30 belum boleh diaktifkan hanya dari tampilan; RPC dan pencatatan pendapatan perlu migrasi serta pengujian.</div><div id="adminCommissions">Memuat komisi...</div></section>
+    </section><section class="owner-tab-panel hidden" id="ownerTab-approval"><div class="owner-section-heading"><div><span class="owner-eyebrow">KONTROL OWNER</span><h3>Persetujuan cashback</h3><p>Periksa komisi dan nominal sebelum cashback dikreditkan ke member.</p></div><button class="secondary" onclick="loadAdminCommissions()">Muat ulang</button></div><div class="owner-warning">Pembagian yang dituju: 70% untuk platform dan 30% untuk member. Komisi berstatus pending belum masuk saldo; kredit cashback hanya dilakukan setelah Owner memvalidasi komisi melalui RPC.</div><div id="adminCommissions">Memuat komisi...</div></section>
     <section class="owner-tab-panel hidden" id="ownerTab-payouts"><div class="owner-section-heading"><div><span class="owner-eyebrow">PEMBAYARAN MEMBER</span><h3>Pencairan cashback member</h3><p>Ini untuk memproses permintaan penarikan member, bukan dompet Owner.</p></div><button class="secondary" onclick="loadAdminWithdrawals()">Muat ulang</button></div><div id="adminWithdrawals">Memuat penarikan...</div></section>
     <section class="owner-tab-panel hidden" id="ownerTab-team">
       <div class="owner-section-heading"><div><span class="owner-eyebrow">ADAPTASI LONGFLOW ERP</span><h3>Manajemen karyawan</h3><p>Rancang tim operasional tanpa membuka akses Admin kepada akun karyawan.</p></div></div>
@@ -2237,6 +2238,30 @@ async function loadAdminUsers() {
   }
 }
 
+// SIMULASI PEMBAGIAN KOMISI: 70% PLATFORM, 30% MEMBER.
+// Nilai rupiah dibulatkan ke bawah untuk cashback member; sisa rupiah menjadi bagian platform.
+function updateCommissionPreview() {
+  const input = el("commissionAmount");
+  const preview = el("commissionPreview");
+  if (!input || !preview) return;
+  const amount = Number(input.value);
+  if (!input.value || !Number.isSafeInteger(amount) || amount < 10) {
+    preview.classList.add("hidden");
+    preview.textContent = "";
+    return;
+  }
+  const memberShare = Math.floor(amount * 0.30);
+  const platformShare = amount - memberShare;
+  preview.innerHTML =
+    '<strong>Estimasi pembagian (masih pending)</strong>' +
+    '<div>Cashback member · 30%: <strong>' + money(memberShare) + '</strong></div>' +
+    '<div>Pendapatan platform · 70%: <strong>' + money(platformShare) + '</strong></div>' +
+    '<div class="small">Pembulatan ke rupiah penuh. Saldo belum dikreditkan sampai komisi divalidasi Owner.</div>';
+  preview.classList.remove("hidden");
+}
+el("commissionAmount").addEventListener("input", updateCommissionPreview);
+el("commissionAmount").addEventListener("change", updateCommissionPreview);
+
 // ADMIN INPUT KOMISI DARI LAPORAN AFFILIATE
 el("commissionForm").addEventListener("submit", async event => {
   event.preventDefault();
@@ -2268,6 +2293,7 @@ el("commissionForm").addEventListener("submit", async event => {
     if (error) throw error;
     if (!data || !data.success) throw new Error(data?.error || "Komisi gagal disimpan.");
     el("commissionForm").reset();
+    updateCommissionPreview();
     delete el("commissionSourceKey").dataset.submissionId;
     delete el("commissionSourceKey").dataset.subId;
     message("Komisi berhasil dicatat dengan status pending. Belum ada cashback yang dikreditkan.");
