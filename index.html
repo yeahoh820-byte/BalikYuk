@@ -2066,6 +2066,7 @@ async function updateSubmission(id, status) {
 
 // ADMIN: PENCocokan MANUAL PENGAJUAN DENGAN LAPORAN SHOPEE
 let adminReconciliationRows = [];
+let adminReconciliationCompletedCount = 0;
 
 function getAffiliateSubId(affiliateUrl) {
   if (!affiliateUrl) return "";
@@ -2092,9 +2093,9 @@ function renderAdminReconciliation() {
   });
   const ready = adminReconciliationRows.filter(item => item.sub_id).length;
   stats.innerHTML = `
-    <div class="admin-kpi"><span class="small">Total pengajuan</span><strong>${adminReconciliationRows.length}</strong></div>
-    <div class="admin-kpi"><span class="small">Memiliki Sub ID</span><strong>${ready}</strong></div>
-    <div class="admin-kpi"><span class="small">Belum ada link</span><strong>${adminReconciliationRows.length-ready}</strong></div>`;
+    <div class="admin-kpi"><span class="small">Antrean aktif</span><strong>${adminReconciliationRows.length}</strong></div>
+    <div class="admin-kpi"><span class="small">Siap dicocokkan</span><strong>${ready}</strong></div>
+    <div class="admin-kpi"><span class="small">Sudah dicatat</span><strong>${adminReconciliationCompletedCount}</strong></div>`;
   if (!filtered.length) {
     list.innerHTML = '<div class="small">Tidak ada pengajuan yang cocok dengan pencarian.</div>';
     return;
@@ -2120,20 +2121,33 @@ async function loadAdminReconciliation() {
   const list = el("adminReconcileList");
   if (list) list.textContent = "Memuat pengajuan member...";
   try {
-    const [submissionsResult, profilesResult] = await Promise.all([
+    const [submissionsResult, profilesResult, commissionsResult] = await Promise.all([
       db.from("product_submissions")
         .select("id,user_id,product_url,affiliate_url,product_name,status,created_at")
         .order("created_at", { ascending: false }).limit(300),
-      db.from("profiles").select("id,full_name")
+      db.from("profiles").select("id,full_name"),
+      db.from("affiliate_commissions")
+        .select("source_item_key")
+        .order("created_at", { ascending: false }).limit(1000)
     ]);
     if (submissionsResult.error) throw submissionsResult.error;
     if (profilesResult.error) throw profilesResult.error;
+    if (commissionsResult.error) throw commissionsResult.error;
     const profiles = new Map((profilesResult.data || []).map(profile => [profile.id, profile.full_name || ""]));
-    adminReconciliationRows = (submissionsResult.data || []).map(item => ({
+    const recordedSubIds = new Set((commissionsResult.data || [])
+      .map(row => String(row.source_item_key || "").split(":")[0])
+      .filter(Boolean));
+    const allRows = (submissionsResult.data || []).map(item => ({
       ...item,
       full_name: profiles.get(item.user_id) || "",
       sub_id: getAffiliateSubId(item.affiliate_url)
     }));
+    adminReconciliationCompletedCount = allRows.filter(item =>
+      item.status === "approved" && item.sub_id && recordedSubIds.has(item.sub_id)
+    ).length;
+    adminReconciliationRows = allRows.filter(item =>
+      item.status === "approved" && item.sub_id && !recordedSubIds.has(item.sub_id)
+    );
     renderAdminReconciliation();
   } catch (error) {
     if (list) list.textContent = "Gagal memuat pencocokan: " + error.message;
@@ -2221,7 +2235,7 @@ el("commissionForm").addEventListener("submit", async event => {
     delete el("commissionSourceKey").dataset.submissionId;
     delete el("commissionSourceKey").dataset.subId;
     message("Komisi berhasil dicatat dengan status pending. Belum ada cashback yang dikreditkan.");
-    await loadAdminCommissions();
+    await Promise.all([loadAdminCommissions(), loadAdminReconciliation()]);
   } catch (error) {
     message("Gagal menyimpan komisi: " + error.message);
   } finally {
@@ -2240,12 +2254,13 @@ async function loadAdminCommissions() {
     const { data, error } = await db
       .from("affiliate_commissions")
       .select("id,user_id,provider_code,order_reference,source_item_key,external_commission_id,source_report_reference,commission_amount,cashback_amount,status,created_at")
+      .eq("status", "pending")
       .order("created_at", { ascending: false })
       .limit(50);
     if (error) throw error;
     const rows = data || [];
     if (!rows.length) {
-      container.textContent = "Belum ada komisi affiliate yang dicatat.";
+      container.innerHTML = '<div class="notice">Tidak ada komisi yang menunggu keputusan. Komisi yang sudah disetujui atau ditolak tidak ditampilkan di antrean ini; catatan transaksinya tetap tersimpan.</div>';
       return;
     }
     const ids = rows.map(row => row.id);
@@ -2259,7 +2274,6 @@ async function loadAdminCommissions() {
     const revenues = new Map((revenueResult.data || []).map(row => [row.commission_id, row.amount]));
     const names = new Map((profilesResult.data || []).map(row => [row.id, row.full_name || row.id.slice(0, 8)]));
     container.innerHTML = rows.map(item => {
-      const pending = item.status === "pending";
       return '<div class="item">' +
         '<strong>' + money(item.commission_amount) + '</strong>' +
         '<div class="small">Buyer: ' + escapeHTML(names.get(item.user_id) || item.user_id) + '</div>' +
@@ -2271,10 +2285,8 @@ async function loadAdminCommissions() {
         '<div class="small">Tanggal: ' + new Date(item.created_at).toLocaleString("id-ID") + '</div>' +
         '<div class="notice">Cashback buyer: ' + money(item.cashback_amount) +
         '<br>Pendapatan platform: ' + money(revenues.get(item.id) || 0) + '</div>' +
-        (pending ?
-          '<button onclick="reviewAffiliateCommission(\'' + item.id + '\',\'validate\')">Validasi & Kredit Cashback</button>' +
-          '<button class="danger" onclick="reviewAffiliateCommission(\'' + item.id + '\',\'reject\')">Tolak Komisi</button>'
-          : '') +
+        '<button onclick="reviewAffiliateCommission(\'' + item.id + '\',\'validate\')">Validasi & Kredit Cashback</button>' +
+        '<button class="danger" onclick="reviewAffiliateCommission(\'' + item.id + '\',\'reject\')">Tolak Komisi</button>' +
         '</div>';
     }).join("");
   } catch (error) {
@@ -2299,7 +2311,7 @@ async function reviewAffiliateCommission(id, action) {
     message(action === "validate"
       ? "Komisi tervalidasi. Cashback " + money(data.cashback_amount) + " berhasil dikreditkan."
       : "Komisi ditolak. Tidak ada cashback yang dikreditkan.");
-    await loadAdminCommissions();
+    await Promise.all([loadAdminCommissions(), loadAdminReconciliation()]);
   } catch (error) {
     message("Gagal mereview komisi: " + error.message);
   }
