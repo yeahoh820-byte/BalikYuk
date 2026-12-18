@@ -68,8 +68,8 @@ test('catalog supports marketplace shortcuts and keeps their filters scoped to t
 });
 
 test('catalog favorites can be saved and filtered without changing cashback calculations', () => {
-  assert.match(html, /const favorites=new Set\(\)/);
-  assert.match(html, /favorite\.addEventListener\('click'/);
+  assert.match(html, /const favorites=new Set\(\(\(\)=>\{try\{const saved=JSON\.parse\(localStorage\.getItem\('fk-catalog-favorites'/);
+  assert.match(html, /favorite\.addEventListener\('click'/);\n  assert.match(html, /localStorage\.setItem\('fk-catalog-favorites'/);
   assert.match(html, /favoritesOnly\|\|favorites\.has\(p\.id\)/);
   assert.match(html, /id="favoritesToggle"/);
   assert.match(html, /id="favoriteCount"/);
