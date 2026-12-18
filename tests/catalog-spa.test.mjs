@@ -89,6 +89,6 @@ test('catalog cards retain a two-column layout on small screens', () => {
 test('catalog shows only a cautious indicative cashback range, never a rupiah promise', () => {
   assert.match(html, /Sekitar 1–2%/);
   assert.match(html, /bukan nominal pasti/);
-  assert.match(html, /bukan estimasi khusus per produk atau janji cashback/);
+  assert.match(html, /Bukan estimasi khusus per produk atau janji cashback/);
   assert.doesNotMatch(html, /estimatedCashback|formatRatio|effectivePrice|Harga efektif terendah|Estimasi cashback tertinggi|Simulasi harga efektif/);
 });
