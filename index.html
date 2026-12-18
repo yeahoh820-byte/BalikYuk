@@ -608,6 +608,33 @@ html[data-theme="dark"] #page-catalog .cashback .ratio,
 html[data-theme="dark"] #page-catalog .offer-badge{background:#294b38;color:#baf0cf}
 html[data-theme="dark"] #page-catalog .status{background:#293b30;color:#d4e9dd}
 html[data-theme="dark"] #page-catalog .notice{background:#3a3020;border-color:#68552e;color:#f0dca8}
+/* Calm amber notification treatment in dark mode, shared across member and Owner views. */
+html[data-theme="dark"] .notice,
+html[data-theme="dark"] #message,
+html[data-theme="dark"] #page-admin .owner-warning,
+html[data-theme="dark"] #page-admin .owner-warning p{
+  background:#332b1d!important;
+  border:1px solid #76613a!important;
+  color:#ead9ae!important;
+}
+html[data-theme="dark"] .notice strong,
+html[data-theme="dark"] #message strong,
+html[data-theme="dark"] #page-admin .owner-warning strong{
+  color:#f5e8c8!important;
+}
+html[data-theme="dark"] .notice a,
+html[data-theme="dark"] #message a{
+  color:#f3cf83!important;
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+html[data-theme="dark"] #message{
+  box-shadow:0 12px 32px rgba(0,0,0,.28)!important;
+}
+html[data-theme="dark"] #page-catalog .notice{
+  background:#332b1d!important;border-color:#76613a!important;color:#ead9ae!important;
+}
+
 html[data-theme="dark"] #page-catalog .offer.best{background:#1d3528;border-color:#3e7657}
 html[data-theme="dark"] #page-catalog .catalog-bottom-nav{background:rgba(17,26,21,.97);border-color:#34483d}
 html[data-theme="dark"] #page-catalog .catalog-bottom-nav a{color:#a5b5aa}
