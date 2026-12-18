@@ -61,7 +61,8 @@ function candidateProductUrl(value: string, base: URL): string | null {
 
   try {
     const candidate = new URL(decoded.replace(/^['"]|['"]$/g, ""), base);
-    if (isProductUrl(candidate)) return cleanProductUrl(candidate);
+    const canonical = canonicalProductUrl(candidate);
+    if (canonical) return canonical;
   } catch {
     // Ignore non-URL fragments found in HTML or scripts.
   }
