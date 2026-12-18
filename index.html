@@ -511,7 +511,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
   </section>
   <section class="app-page hidden" id="page-admin">
   <section id="admin" class="card hidden">
-    <h2>Dashboard Admin</h2><p>Kelola pengajuan produk, komisi affiliate dan penarikan saldo buyer.</p>
+    <h2>Dashboard Admin</h2><p>Pantau member, cocokkan transaksi affiliate, validasi cashback, dan kelola pembayaran.</p>
     <div id="adminStats"></div>
     <section class="admin-reconcile" aria-labelledby="reconcileTitle">
       <div class="admin-reconcile-head">
@@ -538,7 +538,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
     </form>
     <div class="notice">Pembagian: 30% untuk cashback buyer dan 70% untuk pendapatan platform. Perhitungan dilakukan server saat komisi divalidasi.</div>
     <h3>Review komisi affiliate</h3><button class="secondary" onclick="loadAdminCommissions()">Muat ulang komisi</button><div id="adminCommissions">Memuat komisi...</div>
-    <h3>Daftar pengajuan produk</h3><button class="secondary" onclick="loadAdminSubmissions()">Muat ulang produk</button><div id="adminData">Memuat pengajuan...</div>
+    <div id="adminData" class="hidden" aria-hidden="true"></div>
     <hr style="border-color:#e5eee9;margin:25px 0">
     <h3>Daftar penarikan saldo</h3><button class="secondary" onclick="loadAdminWithdrawals()">Muat ulang penarikan</button><div id="adminWithdrawals">Memuat penarikan...</div>
   </section>
