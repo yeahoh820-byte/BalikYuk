@@ -703,7 +703,10 @@ html[data-theme="dark"] #page-catalog .tag a{color:#83dfb0}
     <section class="owner-tab-panel hidden" id="ownerTab-matching"><section class="admin-reconcile" aria-labelledby="reconcileTitle">
       <div class="admin-reconcile-head">
         <div><h3 id="reconcileTitle">Pencocokan pesanan manual</h3><p class="admin-help">Cari pengajuan member, cocokkan Sub ID dengan laporan Shopee, lalu catat nomor pesanan dan kode pesanan affiliate.</p></div>
-        <button type="button" onclick="loadAdminReconciliation()">Muat ulang pengajuan</button>
+        <div class="admin-reconcile-actions">
+          <button id="adminReconcileHistoryToggle" class="secondary" type="button" onclick="toggleAdminReconciliationHistory()">Lihat riwayat</button>
+          <button type="button" onclick="loadAdminReconciliation()">Muat ulang pengajuan</button>
+        </div>
       </div>
       <label for="adminReconcileSearch">Cari nama member, ID pengajuan, Sub ID, atau nama produk</label>
       <input id="adminReconcileSearch" type="search" placeholder="Contoh: by_b9e9d90ecd504729 atau nama produk">
@@ -2066,7 +2069,9 @@ async function updateSubmission(id, status) {
 
 // ADMIN: PENCocokan MANUAL PENGAJUAN DENGAN LAPORAN SHOPEE
 let adminReconciliationRows = [];
+let adminReconciliationHistoryRows = [];
 let adminReconciliationCompletedCount = 0;
+let adminReconciliationShowHistory = false;
 
 function getAffiliateSubId(affiliateUrl) {
   if (!affiliateUrl) return "";
@@ -2084,7 +2089,16 @@ function renderAdminReconciliation() {
   const stats = el("adminReconcileStats");
   const search = (el("adminReconcileSearch")?.value || "").trim().toLowerCase();
   if (!list || !stats) return;
-  const filtered = adminReconciliationRows.filter(item => {
+  const visibleRows = adminReconciliationShowHistory
+    ? adminReconciliationHistoryRows
+    : adminReconciliationRows;
+  const historyToggle = el("adminReconcileHistoryToggle");
+  if (historyToggle) {
+    historyToggle.textContent = adminReconciliationShowHistory
+      ? "Kembali ke antrean aktif"
+      : "Lihat riwayat (" + adminReconciliationHistoryRows.length + ")";
+  }
+  const filtered = visibleRows.filter(item => {
     const haystack = [
       item.id, item.user_id, item.full_name, item.product_name,
       item.sub_id, item.product_url, item.affiliate_url
@@ -2097,7 +2111,9 @@ function renderAdminReconciliation() {
     <div class="admin-kpi"><span class="small">Siap dicocokkan</span><strong>${ready}</strong></div>
     <div class="admin-kpi"><span class="small">Sudah dicatat</span><strong>${adminReconciliationCompletedCount}</strong></div>`;
   if (!filtered.length) {
-    list.innerHTML = '<div class="small">Tidak ada pengajuan yang cocok dengan pencarian.</div>';
+    list.innerHTML = adminReconciliationShowHistory
+      ? '<div class="small">Belum ada pengajuan yang masuk riwayat pencocokan.</div>'
+      : '<div class="small">Tidak ada pengajuan aktif yang perlu dicocokkan.</div>';
     return;
   }
   list.innerHTML = filtered.map(item => {
@@ -2108,10 +2124,11 @@ function renderAdminReconciliation() {
       <div class="small">ID pengajuan: ${escapeHTML(item.id)}</div>
       <div class="small">Tanggal: ${new Date(item.created_at).toLocaleString("id-ID")}</div>
       <div class="small">Status: ${escapeHTML(status)}</div>
+      ${item.hasRecordedCommission ? '<div class="small">Komisi sudah dicatat · bisa tambah pesanan lain</div>' : ""}
       <div class="small">Sub ID: <b>${escapeHTML(item.sub_id || "Belum tersedia")}</b></div>
       <div class="small"><a href="${escapeHTML(item.product_url)}" target="_blank" rel="noopener noreferrer">Buka produk ↗</a></div>
       ${item.affiliate_url ? '<div class="small"><a href="' + escapeHTML(item.affiliate_url) + '" target="_blank" rel="noopener noreferrer">Buka link affiliate ↗</a></div>' : ""}
-      <button type="button" ${!item.sub_id ? "disabled" : ""} onclick="selectSubmissionForReconciliation('${item.id}')">Pilih untuk pencocokan</button>
+      <button type="button" ${!item.sub_id ? "disabled" : ""} onclick="selectSubmissionForReconciliation('${item.id}')">${item.hasRecordedCommission ? "Catat pesanan tambahan" : "Pilih untuk pencocokan"}</button>
     </article>`;
   }).join("");
 }
@@ -2145,17 +2162,26 @@ async function loadAdminReconciliation() {
     adminReconciliationCompletedCount = allRows.filter(item =>
       item.status === "approved" && item.sub_id && recordedSubIds.has(item.sub_id)
     ).length;
-    adminReconciliationRows = allRows.filter(item =>
-      item.status === "approved" && item.sub_id && !recordedSubIds.has(item.sub_id)
-    );
+    adminReconciliationHistoryRows = allRows
+      .filter(item => item.status === "approved" && item.sub_id && recordedSubIds.has(item.sub_id))
+      .map(item => ({ ...item, hasRecordedCommission: true }));
+    adminReconciliationRows = allRows
+      .filter(item => item.status === "approved" && item.sub_id && !recordedSubIds.has(item.sub_id))
+      .map(item => ({ ...item, hasRecordedCommission: false }));
     renderAdminReconciliation();
   } catch (error) {
     if (list) list.textContent = "Gagal memuat pencocokan: " + error.message;
   }
 }
 
+function toggleAdminReconciliationHistory() {
+  adminReconciliationShowHistory = !adminReconciliationShowHistory;
+  renderAdminReconciliation();
+}
+
 function selectSubmissionForReconciliation(submissionId) {
-  const item = adminReconciliationRows.find(row => row.id === submissionId);
+  const item = [...adminReconciliationRows, ...adminReconciliationHistoryRows]
+    .find(row => row.id === submissionId);
   if (!item) return message("Pengajuan tidak ditemukan. Muat ulang daftar.");
   if (!item.sub_id) return message("Sub ID belum tersedia pada link affiliate pengajuan ini.");
   const userSelect = el("commissionUser");
@@ -2169,6 +2195,7 @@ function selectSubmissionForReconciliation(submissionId) {
   el("commissionForm").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 window.loadAdminReconciliation = loadAdminReconciliation;
+window.toggleAdminReconciliationHistory = toggleAdminReconciliationHistory;
 window.selectSubmissionForReconciliation = selectSubmissionForReconciliation;
 
 if (el("adminReconcileSearch")) el("adminReconcileSearch").addEventListener("input", renderAdminReconciliation);
