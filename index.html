@@ -333,7 +333,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
 <section id="auth" class="card hidden">
   <h2 id="authTitle">Masuk FixKembalian</h2>
   <form id="authForm">
-    <div id="nameField" class="hidden"><label for="name">Nama lengkap</label><input id="name" placeholder="Nama kamu" autocomplete="name"></div>
+    <div id="nameField" class="hidden"><label for="name">Nama panggilan</label><input id="name" placeholder="Mau dipanggil apa?" autocomplete="nickname"></div>
     <label for="email">Email</label><input id="email" type="email" required autocomplete="email" placeholder="nama@email.com">
     <label for="password">Password</label>
     <div class="password-field">
@@ -1043,7 +1043,7 @@ el("authForm").addEventListener("submit", async event => {
     if (mode === "signup") {
       const fullName = el("name").value.trim();
 
-      if (!fullName) throw new Error("Nama wajib diisi.");
+      if (!fullName) throw new Error("Isi nama panggilan dulu ya.");
 
       result = await db.auth.signUp({
         email,
