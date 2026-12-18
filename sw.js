@@ -1,4 +1,4 @@
-const CACHE_NAME = "balikyuk-v6";
+const CACHE_NAME = "fixkembalian-v17";
 
 const FILES_TO_CACHE = [
   "./",

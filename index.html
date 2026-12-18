@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#159b67">
 <link rel="manifest" href="./manifest.json">
-<title>BalikYuk — Belanja, Cashback Kembali!</title>
+<title>FixKembalian — Belanja, Cashback Kembali!</title>
+<meta name="description" content="Lihat estimasi cashback dari belanja produk pilihanmu. Nominal aktual mengikuti hasil transaksi dan proses validasi.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FixKembalian — Belanja, Cashback Kembali!">
+<meta property="og:description" content="Estimasi cashback belanja dari komisi affiliate aktual yang berhasil diterima dan divalidasi.">
+<meta name="twitter:card" content="summary">
 <style>
 :root{--green:#159b67;--green2:#0d8054;--mint:#e9f8f0;--ink:#172b25;--muted:#718078;--line:#e5eee9;--surface:#fff;--bg:#f5faf7;--navy:#102b22;--shadow:0 14px 40px rgba(20,65,45,.08)}
 *{box-sizing:border-box}
@@ -137,6 +142,62 @@ footer{padding-bottom:20px}
 @media(min-width:700px){main{padding-top:22px}.welcome-shell{min-height:calc(100vh - 150px)}.feature-button{min-height:88px}}
 @media(max-width:390px){.feature-menu{gap:8px}.feature-button{padding:11px 9px;gap:8px}.feature-button small{font-size:9px}.nav-item{min-width:52px;padding:7px 6px}}
 
+/* Public-facing polish */
+:root{--green:#12845b;--green2:#0c6d49;--mint:#e8f6ee;--ink:#183329;--muted:#6b7d73;--line:#e2ece5;--bg:#f6faf7;--shadow:0 18px 48px rgba(19,66,43,.075)}
+body{background:radial-gradient(ellipse at 50% -15%,#e5f6eb 0,transparent 42%),var(--bg)}
+main{max-width:1040px;padding:22px 24px 110px}
+header{padding:8px 2px 22px}
+.logo{font-size:30px;letter-spacing:-1.5px}
+.welcome-shell{min-height:auto;gap:20px}
+.welcome-hero{padding:clamp(30px,6vw,64px);border:1px solid #d4ebdc;border-radius:30px;box-shadow:0 22px 60px rgba(13,99,65,.12)}
+.welcome-hero h1{font-size:clamp(38px,6vw,62px);max-width:620px;letter-spacing:-2.4px}
+.welcome-hero p{font-size:16px;max-width:550px}
+.welcome-hero .hero-actions button{min-width:150px;padding:14px 20px}
+.feature-menu{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.feature-button{min-height:105px;padding:16px;align-items:flex-start;flex-wrap:wrap}
+.feature-button>span:nth-child(2){min-width:calc(100% - 50px)}
+.feature-button>b{margin-left:auto}
+.feature-symbol{width:42px;height:42px}
+.feature-heading{margin-top:6px}
+#auth{max-width:480px;padding:28px}
+#auth h2{font-size:24px}
+.auth-help{display:flex;justify-content:flex-end;margin:-7px 0 18px;font-size:13px}
+.auth-help button,.auth-switch{padding:0;background:transparent;color:var(--green2);box-shadow:none;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.auth-help button:hover,.auth-switch:hover{background:transparent;transform:none;box-shadow:none}
+.password-field{position:relative}
+.password-field input{padding-right:56px}
+.password-toggle{position:absolute;right:8px;top:31px;transform:translateY(-50%);width:40px;height:40px;padding:0;display:grid;place-items:center;background:transparent;color:#64756c;box-shadow:none;border-radius:10px}
+.password-toggle:hover{background:#edf5f0;color:var(--green2);box-shadow:none;transform:translateY(-50%)}
+.password-toggle:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+/* Keep password entry and the visibility control in separate touch targets. */
+#auth .password-field{display:flex;align-items:center;gap:8px}
+#auth .password-field input{flex:1;min-width:0;padding-right:14px;position:static;z-index:auto}
+#auth #toggleLoginPassword{position:static;transform:none;width:44px;min-width:44px;max-width:44px;height:44px;flex:0 0 44px;z-index:auto;pointer-events:auto}
+#auth #toggleLoginPassword:hover{transform:none}
+.public-faq{padding:22px 24px}
+.public-faq h2{margin-bottom:8px}
+.public-faq .faq-intro{margin-bottom:16px}
+.public-faq details{border-top:1px solid var(--line);padding:14px 0}
+.public-faq details:last-of-type{border-bottom:1px solid var(--line)}
+.public-faq summary{cursor:pointer;font-weight:750;color:var(--ink);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.public-faq summary::-webkit-details-marker{display:none}
+.public-faq summary:after{content:"+";font-size:20px;color:var(--green);font-weight:500}
+.public-faq details[open] summary:after{content:"−"}
+.public-faq details p{font-size:13px;margin:10px 0 0}
+.public-disclosure{font-size:12px;line-height:1.6;color:var(--muted);margin:16px 0 0}
+.public-contact{font-size:13px;margin:14px 0 0}
+.public-contact a{overflow-wrap:anywhere}
+.auth-secondary{margin-top:12px}
+#forgotPanel,#resetPanel{max-width:480px;margin:28px auto}
+#forgotPanel h2,#resetPanel h2{font-size:24px}
+.form-note{font-size:12px;color:var(--muted);line-height:1.6;margin:-6px 0 18px}
+.public-trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.public-trust article{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:18px;padding:17px}
+.public-trust strong{display:block;font-size:13px;margin-bottom:5px}
+.public-trust p{font-size:12px;line-height:1.5;margin:0}
+footer{max-width:720px;margin:20px auto 0;text-align:center;line-height:1.7}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c99a;outline-offset:3px}
+@media(max-width:700px){main{padding:14px 14px 100px}.welcome-hero{padding:27px 22px;border-radius:24px}.welcome-hero h1{font-size:clamp(34px,10vw,46px)}.feature-menu{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-button{min-height:90px}.public-trust{grid-template-columns:1fr}.public-trust article{padding:15px}}
 
 /* Signed-in welcome card: match the public green welcome hero */
 #walletCard{background:linear-gradient(145deg,#0e7650,#1aa873);border:0;color:#fff;position:relative;overflow:hidden;padding:24px 22px;box-shadow:0 14px 34px rgba(14,118,80,.18)}
@@ -170,7 +231,7 @@ footer{padding-bottom:20px}
 <body>
 <main>
 <header>
-  <div class="logo">Balik<span>Yuk</span></div>
+  <div class="logo">Fix<span>Kembalian</span></div>
   <div class="small"><strong>● CASHBACK BETA</strong></div>
 </header>
 
@@ -178,43 +239,123 @@ footer{padding-bottom:20px}
   <div class="welcome-hero">
     <div class="pill">CASHBACK DARI KOMISI AFFILIATE</div>
     <h1>Belanja nyaman,<br>cashback kembali.</h1>
-    <p>Belanja lewat BalikYuk. Cashback diberikan dari komisi affiliate yang berhasil diterima dan divalidasi.</p>
+    <p>Belanja lewat FixKembalian dan dapatkan kesempatan menerima cashback. Lihat estimasinya, lalu pantau saldo setelah transaksi divalidasi.</p>
     <div class="hero-actions">
       <button onclick="showAuth('signup')">Buat akun <span aria-hidden="true">→</span></button>
       <button class="secondary" onclick="showAuth('login')">Masuk</button>
     </div>
     <div class="welcome-footnote">Transparan · Tanpa janji cashback tetap</div>
   </div>
-  <div class="feature-heading"><strong>Jelajahi BalikYuk</strong><span class="small">Pilih fitur untuk melihat detail</span></div>
+  <div class="public-trust" aria-label="Prinsip FixKembalian">
+    <article><strong>Berbasis komisi aktual</strong><p>Cashback berasal dari komisi affiliate yang benar-benar diterima.</p></article>
+    <article><strong>Melalui proses validasi</strong><p>Saldo baru bertambah setelah transaksi dan komisi diperiksa.</p></article>
+    <article><strong>Tanpa janji berlebihan</strong><p>Nominal dapat berbeda sesuai produk, promo, dan hasil transaksi.</p></article>
+  </div>
+  <div class="feature-heading"><strong>Jelajahi FixKembalian</strong><span class="small">Pilih fitur untuk melihat detail</span></div>
   <div class="feature-menu">
     <button class="feature-button" onclick="showGuestFeature('products')"><span class="feature-symbol">⌕</span><span><strong>Produk</strong><small>Temukan barang pilihan</small></span><b>›</b></button>
     <button class="feature-button" onclick="showGuestFeature('cashback')"><span class="feature-symbol">↩</span><span><strong>Cashback</strong><small>Lihat cara saldo bertambah</small></span><b>›</b></button>
     <button class="feature-button" onclick="showGuestFeature('wallet')"><span class="feature-symbol">▣</span><span><strong>Dompet</strong><small>Saldo dan penarikan</small></span><b>›</b></button>
     <button class="feature-button" onclick="showGuestFeature('how')"><span class="feature-symbol">ⓘ</span><span><strong>Cara kerja</strong><small>4 langkah sederhana</small></span><b>›</b></button>
   </div>
+  <div class="card public-faq" id="faq">
+    <h2>Pertanyaan yang sering diajukan</h2>
+    <p class="faq-intro">Biar jelas sebelum kamu mulai menggunakan FixKembalian.</p>
+    <details>
+      <summary>Berapa estimasi cashback yang bisa didapat?</summary>
+      <p>Nominal cashback berbeda-beda untuk setiap produk dan transaksi. FixKembalian membagikan 30% dari komisi affiliate yang benar-benar diterima dan divalidasi. Estimasi terhadap harga produk hanya dapat ditampilkan jika tersedia data komisi yang terverifikasi. Jika transaksi tidak terlacak atau tidak menghasilkan komisi, tidak ada cashback.</p>
+    </details>
+    <details>
+      <summary>Bagaimana cara mendapatkan cashback?</summary>
+      <p>Pilih produk di Shopee, ajukan link produk melalui akun FixKembalian, lalu tunggu admin menyiapkan link affiliate. Lakukan pembelian melalui link yang disediakan agar transaksi berpeluang terlacak.</p>
+    </details>
+    <details>
+      <summary>Apakah setiap pembelian pasti mendapat cashback?</summary>
+      <p>Tidak. Cashback hanya bisa diberikan jika transaksi terlacak dan komisi affiliate benar-benar diterima serta divalidasi. Pembelian yang batal, dikembalikan, tidak terlacak, atau tidak menghasilkan komisi tidak menghasilkan cashback.</p>
+    </details>
+    <details>
+      <summary>Kapan cashback masuk ke saldo?</summary>
+      <p>Setelah laporan komisi tersedia, transaksi diperiksa, dan komisi dinyatakan valid. Waktunya dapat berbeda-beda mengikuti proses pelaporan dan verifikasi affiliate.</p>
+    </details>
+    <details>
+      <summary>Berapa minimal penarikan saldo?</summary>
+      <p>Minimal penarikan adalah Rp25.000. Pengajuan penarikan diperiksa dan diproses secara manual oleh admin.</p>
+    </details>
+    <details>
+      <summary>Apakah FixKembalian merupakan bagian resmi dari Shopee?</summary>
+      <p>Bukan. FixKembalian adalah layanan independen yang menggunakan program affiliate. FixKembalian tidak dimiliki, dioperasikan, atau didukung secara resmi oleh Shopee.</p>
+    </details>
+    <details>
+      <summary>Apakah FixKembalian meminta password atau OTP Shopee?</summary>
+      <p>Tidak pernah. Jangan berikan password, kode OTP, atau akses akun Shopee kepada siapa pun. FixKembalian hanya memerlukan akun FixKembalian dan link produk yang ingin diajukan.</p>
+    </details>
+    <details>
+      <summary>Data apa yang digunakan FixKembalian?</summary>
+      <p>Untuk menjalankan layanan, FixKembalian memproses nama dan email akun, link serta riwayat pengajuan produk, catatan komisi dan cashback, serta detail rekening atau dompet digital yang kamu masukkan saat mengajukan penarikan. Data tersebut digunakan untuk mengelola akun, memeriksa transaksi, memproses cashback dan penarikan, serta memberikan bantuan.</p>
+    </details>
+    <details>
+      <summary>Apa ketentuan penggunaan layanan?</summary>
+      <p>Gunakan akun sendiri dan berikan informasi yang benar. Pembelian harus dilakukan melalui link affiliate yang disediakan agar dapat terlacak. Transaksi yang dibatalkan, dikembalikan, tidak memenuhi ketentuan program affiliate, atau tidak menghasilkan komisi tidak memperoleh cashback. Harga, stok, pengiriman, dan layanan pesanan tetap mengikuti ketentuan penjual serta marketplace.</p>
+    </details>
+    <p class="public-disclosure">Transparansi affiliate: FixKembalian dapat menerima komisi dari transaksi melalui link affiliate. Cashback dihitung berdasarkan komisi aktual yang diterima dan divalidasi, bukan berdasarkan janji nominal tetap.</p>
+    <p class="public-contact">Butuh bantuan? Hubungi <a href="mailto:fixkembalian@gmail.com">FixKembalian Team</a>.</p>
+  </div>
 </section>
 <section id="guestFeature" class="card hidden guest-feature">
   <button class="text-back secondary" onclick="backGuestFeature()">← Kembali</button>
-  <div class="pill">FITUR BALIKYUK</div>
-  <h2 id="guestFeatureTitle">Fitur BalikYuk</h2>
+  <div class="pill">FITUR FIXKEMBALIAN</div>
+  <h2 id="guestFeatureTitle">Fitur FixKembalian</h2>
   <p id="guestFeatureText"></p>
   <div id="guestFeatureDetail" class="notice"></div>
   <button onclick="showAuth('signup')">Mulai sekarang</button>
 </section>
 
 <section id="auth" class="card hidden">
-  <h2 id="authTitle">Masuk BalikYuk</h2>
+  <h2 id="authTitle">Masuk FixKembalian</h2>
   <form id="authForm">
-    <div id="nameField" class="hidden"><label>Nama lengkap</label><input id="name" placeholder="Nama kamu"></div>
-    <label>Email</label><input id="email" type="email" required autocomplete="email">
-    <label>Password</label><input id="password" type="password" minlength="8" required autocomplete="current-password">
+    <div id="nameField" class="hidden"><label for="name">Nama lengkap</label><input id="name" placeholder="Nama kamu" autocomplete="name"></div>
+    <label for="email">Email</label><input id="email" type="email" required autocomplete="email" placeholder="nama@email.com">
+    <label for="password">Password</label>
+    <div class="password-field">
+      <input id="password" type="password" minlength="8" required autocomplete="current-password" placeholder="Minimal 8 karakter">
+      <button class="password-toggle" id="toggleLoginPassword" type="button" aria-label="Tampilkan password" aria-pressed="false" title="Tampilkan password" onclick="toggleLoginPassword()">
+        <svg class="eye-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg class="eye-off-icon hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.1 3.8"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/></svg>
+      </button>
+    </div>
+    <div id="forgotLink" class="auth-help"><button type="button" onclick="showForgotPassword()">Lupa password?</button></div>
     <button id="submitBtn" type="submit">Masuk</button>
   </form>
-  <button class="secondary" onclick="backHome()">Kembali ke halaman depan</button>
+  <button class="secondary auth-secondary" onclick="backHome()">Kembali ke halaman depan</button>
+</section>
+
+<section id="forgotPanel" class="card hidden">
+  <div class="pill">PEMULIHAN AKUN</div>
+  <h2>Lupa password?</h2>
+  <p>Masukkan email yang kamu gunakan saat mendaftar. Kami akan mengirim tautan untuk membuat password baru.</p>
+  <form id="forgotForm">
+    <label for="forgotEmail">Email terdaftar</label>
+    <input id="forgotEmail" type="email" required autocomplete="email" placeholder="nama@email.com">
+    <button id="forgotBtn" type="submit">Kirim tautan reset</button>
+  </form>
+  <button class="secondary auth-secondary" onclick="showAuth('login')">Kembali ke login</button>
+</section>
+
+<section id="resetPanel" class="card hidden">
+  <div class="pill">PEMULIHAN AKUN</div>
+  <h2>Buat password baru</h2>
+  <p>Gunakan password baru yang kuat dan mudah kamu ingat.</p>
+  <form id="resetForm">
+    <label for="newPassword">Password baru</label>
+    <input id="newPassword" type="password" minlength="8" required autocomplete="new-password" placeholder="Minimal 8 karakter">
+    <label for="confirmPassword">Ulangi password baru</label>
+    <input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password" placeholder="Ketik ulang password">
+    <button id="resetBtn" type="submit">Simpan password baru</button>
+  </form>
 </section>
 
 <section id="dashboard" class="hidden">
-  <div class="app-topline"><div><div class="small">BALIKYUK MEMBER</div><strong id="pageHeading">Ringkasan</strong></div><button class="secondary compact-logout" onclick="logout()">Keluar</button></div>
+  <div class="app-topline"><div><div class="small">FIXKEMBALIAN MEMBER</div><strong id="pageHeading">Ringkasan</strong></div><button class="secondary compact-logout" onclick="logout()">Keluar</button></div>
   <nav class="dashboard-nav" aria-label="Navigasi utama">
     <button class="nav-item active" data-page="home" onclick="showDashboardPage('home')"><span>⌂</span>Beranda</button>
     <button class="nav-item" data-page="products" onclick="showDashboardPage('products')"><span>⌕</span>Produk</button>
@@ -232,14 +373,14 @@ footer{padding-bottom:20px}
     <button class="secondary" onclick="logout()">Keluar akun</button>
   </div>
   <div class="card" id="programCard">
-    <h2>Cashback BalikYuk</h2>
-    <p>Belanja lewat BalikYuk dan nikmati cashback untuk transaksi yang memenuhi syarat.</p>
+    <h2>Cashback FixKembalian</h2>
+    <p>Belanja lewat FixKembalian dan nikmati cashback untuk transaksi yang memenuhi syarat.</p>
     <div class="cashback-rate">
-      <span>ESTIMASI CASHBACK</span>
-      <strong>1,5%–3%</strong>
-      <small>dari harga produk*</small>
+      <span>PEMBAGIAN CASHBACK</span>
+      <strong>30% dari komisi affiliate</strong>
+      <small>Bagian buyer dari komisi yang benar-benar diterima FixKembalian</small>
     </div>
-    <p class="cashback-footnote">*Estimasi ilustrasi. Persentase dan nominal akhir dapat berbeda mengikuti produk, promo, serta transaksi yang berhasil diverifikasi.</p>
+    <p class="cashback-footnote">Cashback dihitung sebesar 30% dari komisi affiliate aktual untuk transaksi yang memenuhi syarat. Estimasi persentase terhadap harga produk belum ditampilkan sampai data komisi produk tersedia. Cashback masuk ke saldo setelah komisi diterima dan divalidasi.</p>
   </div>
   </section>
   <section class="app-page hidden" id="page-products">
@@ -301,7 +442,7 @@ footer{padding-bottom:20px}
 </section>
 
 <div id="message" class="notice hidden"></div>
-<footer class="small">BalikYuk Beta · Cashback dihitung dari komisi affiliate aktual · Sistem masih dalam tahap pengujian.</footer>
+<footer class="small">FixKembalian Beta · Layanan affiliate independen, bukan bagian resmi dari Shopee · Cashback mengikuti komisi aktual yang tervalidasi · Bantuan: <a href="mailto:fixkembalian@gmail.com">FixKembalian Team</a>.</footer>
 </main>
 <script>
 const SUPABASE_URL =
@@ -313,11 +454,24 @@ const SUPABASE_KEY =
 let db = null;
 let mode = "login";
 let currentUser = null;
+let recoveryMode = new URLSearchParams(window.location.search).get("reset-password") === "1";
 
 let withdrawalRequestKey = null;
 let withdrawalRequestFingerprint = null;
 
 const el = id => document.getElementById(id);
+function toggleLoginPassword() {
+  const input = el("password");
+  const button = el("toggleLoginPassword");
+  const visible = input.type === "password";
+  input.type = visible ? "text" : "password";
+  button.setAttribute("aria-pressed", String(visible));
+  button.setAttribute("aria-label", visible ? "Sembunyikan password" : "Tampilkan password");
+  button.title = visible ? "Sembunyikan password" : "Tampilkan password";
+  button.querySelector(".eye-icon").classList.toggle("hidden", visible);
+  button.querySelector(".eye-off-icon").classList.toggle("hidden", !visible);
+}
+
 
 function message(text) {
   el("message").textContent = text;
@@ -333,7 +487,7 @@ function clearMessage() {
 function showGuestFeature(key) {
   const items = {
     products: ["Produk pilihan", "Ajukan produk Shopee yang ingin kamu beli. Admin akan memeriksa dan menyiapkan link belanja jika tersedia.", "Produk yang diajukan tidak otomatis menghasilkan cashback. Cashback hanya muncul jika transaksi terlacak dan komisi affiliate tervalidasi."],
-    cashback: ["Cashback transparan", "Cashback buyer dihitung sebesar 30% dari komisi affiliate yang benar-benar diterima dan divalidasi BalikYuk.", "Contoh: komisi Rp10.000 menghasilkan cashback Rp3.000. Jika komisi Rp0 atau ditolak, cashback juga Rp0."],
+    cashback: ["Estimasi cashback", "Nominal cashback berbeda-beda untuk setiap produk dan transaksi.", "Cashback buyer sebesar 30% dari komisi affiliate aktual yang diterima dan divalidasi. Estimasi terhadap harga produk hanya ditampilkan jika data komisi terverifikasi tersedia."],
     wallet: ["Dompet cashback", "Saldo menampilkan cashback yang sudah tervalidasi. Saldo dapat diajukan untuk penarikan sesuai ketentuan.", "Minimal penarikan Rp25.000. Proses penarikan dilakukan manual oleh admin."],
     how: ["Cara kerja", "Pilih produk, ajukan link, belanja melalui link affiliate yang disediakan, lalu tunggu validasi komisi.", "Setelah komisi diterima dan disetujui, cashback masuk ke saldo akunmu."]
   };
@@ -357,7 +511,7 @@ function showDashboardPage(page) {
   if (target) target.classList.remove("hidden");
   document.querySelectorAll(".nav-item").forEach(node => node.classList.toggle("active",node.dataset.page === page));
   const titles = {home:"Ringkasan",products:"Produk",history:"Riwayat Cashback",wallet:"Dompet",admin:"Dashboard Admin"};
-  el("pageHeading").textContent = titles[page] || "BalikYuk";
+  el("pageHeading").textContent = titles[page] || "FixKembalian";
   window.scrollTo({top:0,behavior:"instant"});
 }
 window.showGuestFeature = showGuestFeature;
@@ -369,13 +523,17 @@ function showAuth(type) {
   clearMessage();
 
   el("welcome").classList.add("hidden");
+  el("guestFeature").classList.add("hidden");
   el("auth").classList.remove("hidden");
+  el("forgotPanel").classList.add("hidden");
+  el("resetPanel").classList.add("hidden");
   el("dashboard").classList.add("hidden");
 
   el("nameField").classList.toggle("hidden", type !== "signup");
+  el("forgotLink").classList.toggle("hidden", type !== "login");
 
   el("authTitle").textContent =
-    type === "signup" ? "Daftar BalikYuk" : "Masuk BalikYuk";
+    type === "signup" ? "Daftar FixKembalian" : "Masuk FixKembalian";
 
   el("submitBtn").textContent =
     type === "signup" ? "Daftar" : "Masuk";
@@ -384,8 +542,38 @@ function showAuth(type) {
 function backHome() {
   clearMessage();
   el("auth").classList.add("hidden");
+  el("forgotPanel").classList.add("hidden");
+  el("resetPanel").classList.add("hidden");
+  el("guestFeature").classList.add("hidden");
   el("welcome").classList.remove("hidden");
 }
+
+function showForgotPassword() {
+  clearMessage();
+  el("auth").classList.add("hidden");
+  el("forgotPanel").classList.remove("hidden");
+  el("resetPanel").classList.add("hidden");
+  el("forgotEmail").value = el("email").value.trim();
+  el("welcome").classList.add("hidden");
+  el("dashboard").classList.add("hidden");
+}
+
+function showPasswordReset() {
+  recoveryMode = true;
+  clearMessage();
+  el("welcome").classList.add("hidden");
+  el("guestFeature").classList.add("hidden");
+  el("auth").classList.add("hidden");
+  el("forgotPanel").classList.add("hidden");
+  el("dashboard").classList.add("hidden");
+  el("resetPanel").classList.remove("hidden");
+}
+
+function clearRecoveryUrl() {
+  window.history.replaceState({}, document.title, window.location.pathname);
+}
+
+window.showForgotPassword = showForgotPassword;
 
 function money(value) {
   return new Intl.NumberFormat("id-ID", {
@@ -559,6 +747,60 @@ el("authForm").addEventListener("submit", async event => {
   }
 });
 
+// KIRIM EMAIL PEMULIHAN PASSWORD
+el("forgotForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearMessage();
+  if (!db) return message("Supabase belum tersambung. Muat ulang website.");
+  const email = el("forgotEmail").value.trim();
+  const button = el("forgotBtn");
+  button.disabled = true;
+  button.textContent = "Mengirim...";
+  try {
+    const { error } = await db.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + window.location.pathname + "?reset-password=1"
+    });
+    if (error) throw error;
+    message("Jika email tersebut terdaftar, tautan untuk membuat password baru akan dikirim. Periksa inbox dan folder spam.");
+  } catch (error) {
+    message("Tautan reset belum dapat dikirim: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Kirim tautan reset";
+  }
+});
+
+// SIMPAN PASSWORD BARU DARI TAUTAN PEMULIHAN SUPABASE
+el("resetForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearMessage();
+  if (!db) return message("Supabase belum tersambung. Muat ulang website.");
+  const password = el("newPassword").value;
+  const confirmation = el("confirmPassword").value;
+  if (password.length < 8) return message("Password minimal 8 karakter.");
+  if (password !== confirmation) return message("Konfirmasi password belum sama.");
+  const button = el("resetBtn");
+  button.disabled = true;
+  button.textContent = "Menyimpan...";
+  try {
+    const { error } = await db.auth.updateUser({ password });
+    if (error) throw error;
+    await db.auth.signOut();
+    currentUser = null;
+    recoveryMode = false;
+    clearRecoveryUrl();
+    el("resetForm").reset();
+    el("resetPanel").classList.add("hidden");
+    showAuth("login");
+    message("Password berhasil diperbarui. Silakan masuk menggunakan password baru.");
+  } catch (error) {
+    message("Password belum berhasil diperbarui: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Simpan password baru";
+  }
+});
+
 
 // PENGAJUAN PRODUK USER
 el("productForm").addEventListener("submit", async event => {
@@ -593,7 +835,7 @@ el("productForm").addEventListener("submit", async event => {
     if (error) throw error;
 
     el("productUrl").value = "";
-    message("Berhasil! Link produk sudah diajukan ke BalikYuk.");
+    message("Berhasil! Link produk sudah diajukan ke FixKembalian.");
 
     await loadProducts();
   } catch (error) {
@@ -794,12 +1036,29 @@ async function loadDashboard(user) {
     if (!commissions.length) {
       el("commissions").textContent = "Belum ada transaksi komisi.";
     } else {
-      el("commissions").innerHTML = commissions.map(item => `
-        <div class="item">
-          <strong>${money(item.cashback_amount)}</strong>
-          <div class="small">Status: ${escapeHTML(item.status)}</div>
-        </div>
-      `).join("");
+      el("commissions").innerHTML = commissions.map(item => {
+        const validated = item.status === "validated";
+        const pending = item.status === "pending";
+        const statusLabels = {
+          pending: "Menunggu validasi",
+          validated: "Tervalidasi",
+          rejected: "Ditolak"
+        };
+        const cashbackValue = validated
+          ? money(item.cashback_amount)
+          : pending ? "Belum dikreditkan" : "Tidak diberikan";
+        const cashbackLabel = validated
+          ? "Cashback diterima"
+          : "Estimasi cashback";
+        return `
+          <div class="item">
+            <strong>${cashbackValue}</strong>
+            <div class="small">${cashbackLabel}</div>
+            <div class="small">Status: ${escapeHTML(statusLabels[item.status] || item.status)}</div>
+            <div class="small">Tanggal: ${new Date(item.created_at).toLocaleString("id-ID")}</div>
+          </div>
+        `;
+      }).join("");
     }
 
     await loadProducts();
@@ -1143,14 +1402,19 @@ async function updateSubmission(id, status) {
 
   try {
     if (status === "approved") {
-      // Simpan catatan admin terlebih dahulu.
-      const { error: noteError } = await db
-        .from("product_submissions")
-        .update({ admin_note: note.trim() || null })
-        .eq("id", id)
-        .eq("status", "pending");
+      // Catatan admin hanya bisa diubah lewat RPC yang memeriksa role admin.
+      const { data: noteData, error: noteError } = await db.rpc(
+        "admin_update_product_submission_note",
+        {
+          p_submission_id: id,
+          p_admin_note: note.trim() || null
+        }
+      );
 
       if (noteError) throw noteError;
+      if (!noteData || !noteData.success) {
+        throw new Error("Catatan admin gagal disimpan.");
+      }
 
       // Persetujuan dilakukan oleh Edge Function.
       const { data, error } = await db.functions.invoke(
@@ -1171,7 +1435,7 @@ async function updateSubmission(id, status) {
       }
 
       message(
-        "Produk disetujui dan berhasil masuk katalog BalikYuk!"
+        "Produk disetujui dan berhasil masuk katalog FixKembalian!"
       );
 
     } else {
@@ -1325,7 +1589,7 @@ async function reviewAffiliateCommission(id, action) {
   if (!db || !currentUser) return;
   if (!["validate", "reject"].includes(action)) return message("Aksi review tidak valid.");
   const promptText = action === "validate"
-    ? "Validasi komisi ini? Cashback 30% akan dikreditkan ke saldo buyer dan 70% dicatat sebagai pendapatan platform (BalikYuk)."
+    ? "Validasi komisi ini? Cashback 30% akan dikreditkan ke saldo buyer dan 70% dicatat sebagai pendapatan platform (FixKembalian)."
     : "Tolak komisi ini? Tidak ada cashback yang diberikan.";
   if (!confirm(promptText)) return;
   try {
@@ -1493,6 +1757,8 @@ async function logout() {
   withdrawalRequestFingerprint = null;
 
   el("dashboard").classList.add("hidden");
+  el("forgotPanel").classList.add("hidden");
+  el("resetPanel").classList.add("hidden");
   el("admin").classList.add("hidden");
   el("adminNavBtn").classList.add("hidden");
   el("guestFeature").classList.add("hidden");
@@ -1542,6 +1808,12 @@ document.head.appendChild(supabaseScript);
 async function startApp() {
   if (!initSupabase()) return;
 
+  db.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY") {
+      showPasswordReset();
+    }
+  });
+
   const { data, error } = await db.auth.getSession();
 
   if (error) {
@@ -1549,7 +1821,9 @@ async function startApp() {
     return;
   }
 
-  if (data.session?.user) {
+  if (recoveryMode && data.session?.user) {
+    showPasswordReset();
+  } else if (data.session?.user) {
     await loadDashboard(data.session.user);
   }
 }

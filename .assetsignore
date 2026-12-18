@@ -1,0 +1,14 @@
+.git
+.git/**
+.wrangler
+.wrangler/**
+.github
+.github/**
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+wrangler.jsonc
+package.json
+package-lock.json
+README.md
