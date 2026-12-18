@@ -1,6 +1,6 @@
 {
-  "name": "FixKembalian Cashback",
-  "short_name": "FixKembali",
+  "name": "FixKembalian",
+  "short_name": "FixKembalian",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f6faf7",
