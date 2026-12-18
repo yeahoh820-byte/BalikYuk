@@ -49,3 +49,10 @@ test('catalog script is isolated in an IIFE and inline scripts remain parseable'
 test('service worker cache version is bumped for the integrated catalog', () => {
   assert.match(sw, /fixkembalian-v22/);
 });
+
+
+test('signup does not report success when Supabase returns an empty identity list', () => {
+  assert.match(html, /Array\.isArray\(signupUser\.identities\) && signupUser\.identities\.length === 0/);
+  assert.match(html, /Jika pendaftaran dapat diproses, instruksi verifikasi akan dikirim/);
+  assert.doesNotMatch(html, /Pendaftaran berhasil! Silakan verifikasi email\.[\s\S]{0,180}identities/);
+});
