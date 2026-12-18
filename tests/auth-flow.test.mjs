@@ -88,5 +88,5 @@ test('recovery event and URL recovery mode take priority over dashboard loading'
 });
 
 test('PWA cache version is bumped for the authentication fix', () => {
-  assert.match(sw, /fixkembalian-v17/);
+  assert.match(sw, /fixkembalian-v18/);
 });
