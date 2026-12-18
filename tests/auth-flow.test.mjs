@@ -119,3 +119,10 @@ test('login invalid credentials use a neutral Indonesian message', () => {
   assert.match(html, /Email atau password salah\. Periksa kembali data login lu, lalu coba lagi\./);
   assert.match(html, /if \(mode === "login" && \(/);
 });
+
+test('signup asks for a nickname instead of a full legal name', () => {
+  assert.match(html, /<label for="name">Nama panggilan<\/label>/);
+  assert.match(html, /id="name" placeholder="Mau dipanggil apa\?" autocomplete="nickname"/);
+  assert.match(html, /Isi nama panggilan dulu ya\./);
+  assert.doesNotMatch(html, /Nama lengkap/);
+});
