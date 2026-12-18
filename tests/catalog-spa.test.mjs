@@ -88,6 +88,7 @@ test('catalog cards retain a two-column layout on small screens', () => {
 
 test('catalog communicates 30% of validated affiliate commission without implying 30% of product price', () => {
   assert.match(html, /30% dari komisi affiliate/);
+  assert.match(html, /30% komisi affiliate balik ke kamu/);
   assert.match(html, /30% dari komisi affiliate yang benar-benar diterima FixKembalian/);
   assert.match(html, /Ini bukan 30% dari harga barang/);
   assert.match(html, /BAGIAN CASHBACK UNTUK KAMU/);
