@@ -7,37 +7,29 @@ const source = readFileSync(
   "utf8",
 );
 
-test("Shopee short-link resolver accepts only allowlisted HTTPS hosts", () => {
-  assert.match(source, /const ALLOWED_HOSTS = new Set\(/);
-  assert.match(source, /"s\.shopee\.co\.id"/);
-  assert.match(source, /url\.protocol !== "https:" \|\| !isAllowedHost\(url\.hostname\)/);
+test("Shopee resolver accepts only allowlisted HTTPS hosts", () => {
+  assert.ok(source.includes('const ALLOWED_HOSTS = new Set(['));
+  assert.ok(source.includes('"s.shopee.co.id"'));
+  assert.ok(source.includes('url.protocol !== "https:" || !isAllowedHost(url.hostname)'));
 });
 
-test("Shopee short-link resolver handles both HTTP redirects and HTML interstitials", () => {
-  assert.match(source, /redirect: "manual"/);
-  assert.match(source, /findProductUrlInHtml\(html, currentUrl\)/);
-  assert.match(source, /<meta\[\^>\]\+property=/);
-  assert.match(source, /response\.text\(\)/);
+test("Shopee resolver validates every redirect before following it", () => {
+  assert.ok(source.includes('redirect: "manual"'));
+  assert.ok(source.includes('nextUrl.protocol !== "https:" || !isAllowedHost(nextUrl.hostname)'));
+  assert.ok(source.includes("if (isProductUrl(nextUrl)) return cleanProductUrl(nextUrl)"));
 });
 
-test("every redirect target is validated before another request", () => {
-  assert.match(
-    source,
-    /nextUrl\.protocol !== "https:" \|\| !isAllowedHost\(nextUrl\.hostname\)/,
-  );
-  assert.match(source, /if \(isProductUrl\(nextUrl\)\) return cleanProductUrl\(nextUrl\)/);
+test("Shopee resolver reads text and JSON interstitial responses", () => {
+  assert.ok(source.includes("const isTextResponse ="));
+  assert.ok(source.includes("response.text()"));
+  assert.ok(source.includes("findProductUrlInHtml(bodyText, currentUrl)"));
+  assert.ok(source.includes("/text\\\\/|json|javascript|xml|xhtml/i"));
 });
 
-test("Shopee interstitial parser supports JSON payloads and escaped product URLs", () => {
-  assert.match(source, /const isTextResponse =/);
-  assert.match(source, /response\\.text\\(\\)/);
-  assert.match(source, /\\\\u002f/);
-  assert.match(source, /og:url/);
-  assert.match(source, /productPattern/);
-});
-
-test("Shopee canonical metadata is parsed regardless of attribute order", () => {
-  assert.match(source, /const tags = normalized\\.match/);
-  assert.match(source, /attrs\\.get\\("href"\\)/);
-  assert.match(source, /attrs\\.get\\("content"\\)/);
+test("Shopee parser handles escaped URLs and metadata attributes in either order", () => {
+  assert.ok(source.includes("const tags = normalized.match(/<(?:link|meta)\\\\b[^>]*>/gi)"));
+  assert.ok(source.includes('attrs.get("href")'));
+  assert.ok(source.includes('attrs.get("content")'));
+  assert.ok(source.includes("const productPattern ="));
+  assert.ok(source.includes(".replace(/%2f/gi, \\"/\\")"));
 });
