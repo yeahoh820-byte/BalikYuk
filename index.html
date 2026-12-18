@@ -1037,8 +1037,14 @@ el("authForm").addEventListener("submit", async event => {
 
       if (result.error) throw result.error;
 
+      const signupUser = result.data?.user;
+      if (!signupUser || (Array.isArray(signupUser.identities) && signupUser.identities.length === 0)) {
+        message("Jika pendaftaran dapat diproses, instruksi verifikasi akan dikirim ke email yang diberikan. Periksa inbox dan folder spam.");
+        return;
+      }
+
       if (result.data.session) {
-        await loadDashboard(result.data.user);
+        await loadDashboard(signupUser);
       } else {
         message("Pendaftaran berhasil! Silakan verifikasi email.");
       }
