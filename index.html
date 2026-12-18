@@ -76,6 +76,21 @@ footer{padding:28px 4px;color:#87958d}
 #admin{background:#fffdf8;border-color:#f0e6c9}
 #admin .notice{background:#fff8e7;border-color:#f2e6c4}
 #admin hr{border:0;border-top:1px solid var(--line)}
+.admin-reconcile{background:#fff;border:1px solid #e4ece7;border-radius:18px;padding:16px;margin:18px 0}
+.admin-reconcile-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.admin-reconcile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:14px}
+.admin-reconcile-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.admin-reconcile-card strong{display:block;overflow-wrap:anywhere}
+.admin-reconcile-card .small{overflow-wrap:anywhere;margin:5px 0}
+.admin-reconcile-card button{width:100%;margin-top:10px}
+.admin-kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:14px 0}
+.admin-kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.admin-kpi strong{display:block;font-size:22px}
+.admin-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 14px}
+.admin-form-grid label{display:block}
+.admin-form-grid input,.admin-form-grid select{width:100%}
+.admin-help{font-size:12px;color:var(--muted);line-height:1.55}
+
 #commissionForm,#withdrawalForm,#productForm{max-width:680px}
 .hero{background:linear-gradient(120deg,#e9f8ef 0%,#f6fcf8 56%,#e0f5e9 100%);border:1px solid #d9efe1;border-radius:30px;padding:clamp(26px,5vw,58px);position:relative;overflow:hidden;box-shadow:var(--shadow)}
 .hero:after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(22,163,106,.09);right:-105px;top:-120px}
@@ -496,22 +511,34 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
   </section>
   <section class="app-page hidden" id="page-admin">
   <section id="admin" class="card hidden">
-    <h2>Dashboard Admin</h2><p>Kelola pengajuan produk, komisi affiliate dan penarikan saldo buyer.</p>
+    <h2>Dashboard Admin</h2><p>Pantau member, cocokkan transaksi affiliate, validasi cashback, dan kelola pembayaran.</p>
     <div id="adminStats"></div>
+    <section class="admin-reconcile" aria-labelledby="reconcileTitle">
+      <div class="admin-reconcile-head">
+        <div><h3 id="reconcileTitle">Pencocokan pesanan manual</h3><p class="admin-help">Cari pengajuan member, cocokkan Sub ID dengan laporan Shopee, lalu catat nomor pesanan dan kode pesanan affiliate.</p></div>
+        <button class="secondary" type="button" onclick="loadAdminReconciliation()">Muat ulang pengajuan</button>
+      </div>
+      <label for="adminReconcileSearch">Cari nama member, ID pengajuan, Sub ID, atau nama produk</label>
+      <input id="adminReconcileSearch" type="search" placeholder="Contoh: by_b9e9d90ecd504729 atau nama produk">
+      <div id="adminReconcileStats" class="admin-kpi-grid"></div>
+      <div id="adminReconcileList" class="admin-reconcile-grid"><div class="small">Memuat pengajuan member...</div></div>
+    </section>
     <hr style="border-color:#e5eee9;margin:25px 0">
-    <h3>Input komisi affiliate</h3><p>Masukkan komisi dari laporan affiliate yang sudah diverifikasi. Cashback belum diberikan sampai admin melakukan validasi.</p>
+    <h3>Catat komisi dari laporan Shopee</h3><p class="admin-help">Pilih pengajuan di atas untuk mengisi member dan Sub ID otomatis. Masukkan nomor pesanan, kode pesanan affiliate, dan komisi aktual dari laporan. Catatan disimpan sebagai pending; cashback belum dikreditkan.</p>
     <form id="commissionForm">
-      <label>Buyer</label><select id="commissionUser" required><option value="">Memuat daftar buyer...</option></select>
-      <label>Nomor pesanan (opsional)</label><input id="commissionOrder" type="text" maxlength="180" placeholder="Nomor order dari laporan">
-      <label>Kunci item sumber (wajib unik)</label><input id="commissionSourceKey" type="text" maxlength="220" placeholder="Contoh: shopee-20261215-order123-item1" required>
-      <label>Nominal komisi (Rupiah)</label><input id="commissionAmount" type="number" min="10" step="1" placeholder="Contoh: 10000" required>
-      <label>ID komisi eksternal (opsional)</label><input id="commissionExternalId" type="text" maxlength="180" placeholder="ID dari jaringan affiliate jika tersedia">
-      <label>Referensi laporan (opsional)</label><input id="commissionReportRef" type="text" maxlength="220" placeholder="Nama file / batch laporan">
+      <div class="admin-form-grid">
+        <div><label>Member pemilik pengajuan</label><select id="commissionUser" required><option value="">Memuat daftar member...</option></select></div>
+        <div><label>Nomor pesanan Shopee</label><input id="commissionOrder" type="text" maxlength="180" placeholder="Contoh: 261215128Y15N6"></div>
+        <div><label>Sub ID / kunci transaksi unik</label><input id="commissionSourceKey" type="text" maxlength="220" placeholder="Pilih pengajuan agar Sub ID terisi" required></div>
+        <div><label>Kode pesanan affiliate</label><input id="commissionExternalId" type="text" maxlength="180" placeholder="Contoh: 251036808208306"></div>
+        <div><label>Komisi aktual (Rupiah)</label><input id="commissionAmount" type="number" min="10" step="1" placeholder="Contoh: 10000" required></div>
+        <div><label>Referensi laporan (opsional)</label><input id="commissionReportRef" type="text" maxlength="220" placeholder="Nama file / tanggal laporan"></div>
+      </div>
       <button id="commissionBtn" type="submit">Simpan komisi pending</button>
     </form>
     <div class="notice">Pembagian: 30% untuk cashback buyer dan 70% untuk pendapatan platform. Perhitungan dilakukan server saat komisi divalidasi.</div>
     <h3>Review komisi affiliate</h3><button class="secondary" onclick="loadAdminCommissions()">Muat ulang komisi</button><div id="adminCommissions">Memuat komisi...</div>
-    <h3>Daftar pengajuan produk</h3><button class="secondary" onclick="loadAdminSubmissions()">Muat ulang produk</button><div id="adminData">Memuat pengajuan...</div>
+    <div id="adminData" class="hidden" aria-hidden="true"></div>
     <hr style="border-color:#e5eee9;margin:25px 0">
     <h3>Daftar penarikan saldo</h3><button class="secondary" onclick="loadAdminWithdrawals()">Muat ulang penarikan</button><div id="adminWithdrawals">Memuat penarikan...</div>
   </section>
@@ -1620,6 +1647,7 @@ async function loadWithdrawalHistory() {
 // DASHBOARD ADMIN - PENGAJUAN PRODUK
 async function loadAdminSubmissions() {
   if (!db || !currentUser) return;
+  loadAdminReconciliation();
 
   const adminData = el("adminData");
   adminData.textContent = "Memuat pengajuan...";
@@ -1848,6 +1876,101 @@ async function updateSubmission(id, status) {
 
 
 
+// ADMIN: PENCocokan MANUAL PENGAJUAN DENGAN LAPORAN SHOPEE
+let adminReconciliationRows = [];
+
+function getAffiliateSubId(affiliateUrl) {
+  if (!affiliateUrl) return "";
+  try {
+    const parsed = new URL(affiliateUrl);
+    return parsed.searchParams.get("sub_id") || "";
+  } catch (_) {
+    const match = String(affiliateUrl).match(/[?&]sub_id=([^&]+)/i);
+    return match ? decodeURIComponent(match[1]) : "";
+  }
+}
+
+function renderAdminReconciliation() {
+  const list = el("adminReconcileList");
+  const stats = el("adminReconcileStats");
+  const search = (el("adminReconcileSearch")?.value || "").trim().toLowerCase();
+  if (!list || !stats) return;
+  const filtered = adminReconciliationRows.filter(item => {
+    const haystack = [
+      item.id, item.user_id, item.full_name, item.product_name,
+      item.sub_id, item.product_url, item.affiliate_url
+    ].join(" ").toLowerCase();
+    return !search || haystack.includes(search);
+  });
+  const ready = adminReconciliationRows.filter(item => item.sub_id).length;
+  stats.innerHTML = `
+    <div class="admin-kpi"><span class="small">Total pengajuan</span><strong>${adminReconciliationRows.length}</strong></div>
+    <div class="admin-kpi"><span class="small">Memiliki Sub ID</span><strong>${ready}</strong></div>
+    <div class="admin-kpi"><span class="small">Belum ada link</span><strong>${adminReconciliationRows.length-ready}</strong></div>`;
+  if (!filtered.length) {
+    list.innerHTML = '<div class="small">Tidak ada pengajuan yang cocok dengan pencarian.</div>';
+    return;
+  }
+  list.innerHTML = filtered.map(item => {
+    const status = item.status === "approved" ? "Link siap dipakai" : item.status === "pending" ? "Menunggu proses" : "Ditolak";
+    return `<article class="admin-reconcile-card">
+      <strong>${escapeHTML(item.product_name || "Produk Shopee")}</strong>
+      <div class="small">Member: ${escapeHTML(item.full_name || ("Member " + item.user_id.slice(0,8)))}</div>
+      <div class="small">ID pengajuan: ${escapeHTML(item.id)}</div>
+      <div class="small">Tanggal: ${new Date(item.created_at).toLocaleString("id-ID")}</div>
+      <div class="small">Status: ${escapeHTML(status)}</div>
+      <div class="small">Sub ID: <b>${escapeHTML(item.sub_id || "Belum tersedia")}</b></div>
+      <div class="small"><a href="${escapeHTML(item.product_url)}" target="_blank" rel="noopener noreferrer">Buka produk ↗</a></div>
+      ${item.affiliate_url ? '<div class="small"><a href="' + escapeHTML(item.affiliate_url) + '" target="_blank" rel="noopener noreferrer">Buka link affiliate ↗</a></div>' : ""}
+      <button type="button" ${!item.sub_id ? "disabled" : ""} onclick="selectSubmissionForReconciliation('${item.id}')">Pilih untuk pencocokan</button>
+    </article>`;
+  }).join("");
+}
+
+async function loadAdminReconciliation() {
+  if (!db || !currentUser) return;
+  const list = el("adminReconcileList");
+  if (list) list.textContent = "Memuat pengajuan member...";
+  try {
+    const [submissionsResult, profilesResult] = await Promise.all([
+      db.from("product_submissions")
+        .select("id,user_id,product_url,affiliate_url,product_name,status,created_at")
+        .order("created_at", { ascending: false }).limit(300),
+      db.from("profiles").select("id,full_name")
+    ]);
+    if (submissionsResult.error) throw submissionsResult.error;
+    if (profilesResult.error) throw profilesResult.error;
+    const profiles = new Map((profilesResult.data || []).map(profile => [profile.id, profile.full_name || ""]));
+    adminReconciliationRows = (submissionsResult.data || []).map(item => ({
+      ...item,
+      full_name: profiles.get(item.user_id) || "",
+      sub_id: getAffiliateSubId(item.affiliate_url)
+    }));
+    renderAdminReconciliation();
+  } catch (error) {
+    if (list) list.textContent = "Gagal memuat pencocokan: " + error.message;
+  }
+}
+
+function selectSubmissionForReconciliation(submissionId) {
+  const item = adminReconciliationRows.find(row => row.id === submissionId);
+  if (!item) return message("Pengajuan tidak ditemukan. Muat ulang daftar.");
+  if (!item.sub_id) return message("Sub ID belum tersedia pada link affiliate pengajuan ini.");
+  const userSelect = el("commissionUser");
+  if (userSelect) userSelect.value = item.user_id;
+  el("commissionSourceKey").value = item.sub_id;
+  el("commissionSourceKey").dataset.submissionId = item.id;
+  el("commissionSourceKey").dataset.subId = item.sub_id;
+  el("commissionReportRef").value = "Manual Shopee · " + item.id;
+  el("commissionOrder").focus();
+  message("Pengajuan terpilih. Isi nomor pesanan, kode pesanan affiliate, dan komisi aktual dari laporan Shopee.");
+  el("commissionForm").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+window.loadAdminReconciliation = loadAdminReconciliation;
+window.selectSubmissionForReconciliation = selectSubmissionForReconciliation;
+
+if (el("adminReconcileSearch")) el("adminReconcileSearch").addEventListener("input", renderAdminReconciliation);
+
 // ADMIN MEMUAT DAFTAR BUYER UNTUK INPUT KOMISI
 async function loadAdminUsers() {
   if (!db || !currentUser) return;
@@ -1882,7 +2005,10 @@ el("commissionForm").addEventListener("submit", async event => {
   clearMessage();
   if (!db || !currentUser) return message("Silakan login sebagai admin.");
   const userId = el("commissionUser").value;
-  const sourceKey = el("commissionSourceKey").value.trim();
+  const baseSourceKey = el("commissionSourceKey").value.trim();
+  const orderReference = el("commissionOrder").value.trim();
+  const externalCommissionId = el("commissionExternalId").value.trim();
+  const sourceKey = [baseSourceKey, orderReference, externalCommissionId].filter(Boolean).join(":").slice(0, 220);
   const amount = Number(el("commissionAmount").value);
   if (!userId) return message("Pilih buyer terlebih dahulu.");
   if (!sourceKey || sourceKey.length > 220) return message("Kunci item sumber wajib diisi (maksimal 220 karakter).");
@@ -1893,17 +2019,19 @@ el("commissionForm").addEventListener("submit", async event => {
   try {
     const { data, error } = await db.rpc("admin_create_affiliate_commission", {
       p_user_id: userId,
-      p_order_reference: el("commissionOrder").value.trim() || null,
+      p_order_reference: orderReference || null,
       p_source_item_key: sourceKey,
       p_commission_amount: amount,
       p_product_id: null,
       p_provider_code: "shopee_direct",
-      p_external_commission_id: el("commissionExternalId").value.trim() || null,
+      p_external_commission_id: externalCommissionId || null,
       p_source_report_reference: el("commissionReportRef").value.trim() || null
     });
     if (error) throw error;
     if (!data || !data.success) throw new Error(data?.error || "Komisi gagal disimpan.");
     el("commissionForm").reset();
+    delete el("commissionSourceKey").dataset.submissionId;
+    delete el("commissionSourceKey").dataset.subId;
     message("Komisi berhasil dicatat dengan status pending. Belum ada cashback yang dikreditkan.");
     await loadAdminCommissions();
   } catch (error) {
