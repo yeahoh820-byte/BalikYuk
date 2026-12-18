@@ -90,3 +90,17 @@ test('recovery event and URL recovery mode take priority over dashboard loading'
 test('PWA cache version is bumped for the authentication fix', () => {
   assert.match(sw, /fixkembalian-v18/);
 });
+
+
+test('new-password and confirmation fields have independent visibility toggles', () => {
+  assert.match(html, /id="toggleNewPassword"/);
+  assert.match(html, /id="toggleConfirmPassword"/);
+  assert.match(html, /function toggleRecoveryPassword\(inputId, buttonId\)/);
+  assert.match(html, /\["newPassword", "toggleNewPassword"\]/);
+  assert.match(html, /\["confirmPassword", "toggleConfirmPassword"\]/);
+  assert.match(html, /#resetPanel \.reset-password-field/);
+});
+
+test('PWA cache version is bumped for reset password visibility controls', () => {
+  assert.match(sw, /fixkembalian-v19/);
+});
