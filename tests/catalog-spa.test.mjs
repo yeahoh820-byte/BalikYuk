@@ -47,7 +47,7 @@ test('catalog script is isolated in an IIFE and inline scripts remain parseable'
 });
 
 test('service worker cache version is bumped for the integrated catalog', () => {
-  assert.match(sw, /fixkembalian-v27/);
+  assert.match(sw, /fixkembalian-v28/);
 });
 
 
@@ -83,4 +83,12 @@ test('pasted marketplace URLs are not falsely treated as live product results', 
 
 test('catalog cards retain a two-column layout on small screens', () => {
   assert.match(html, /#page-catalog \.grid\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:9px\}/);
+});
+
+
+test('catalog shows only a cautious indicative cashback range, never a rupiah promise', () => {
+  assert.match(html, /Sekitar 1–2%/);
+  assert.match(html, /bukan nominal pasti/);
+  assert.match(html, /bukan estimasi khusus per produk atau janji cashback/);
+  assert.doesNotMatch(html, /estimatedCashback|formatRatio|effectivePrice|Harga efektif terendah|Estimasi cashback tertinggi|Simulasi harga efektif/);
 });
