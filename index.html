@@ -463,8 +463,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
   <section class="app-page hidden" id="page-products">
   <div class="card" id="productCard">
     <h2>Ajukan produk pilihanmu</h2>
-    <p>Temukan produk di Shopee, lalu kirim link-nya. Admin akan memeriksa dan menyiapkan link belanja.</p>
-    <form id="productForm"><label>Link produk Shopee</label><input id="productUrl" type="url" placeholder="https://shopee.co.id/..." required><button id="productBtn" type="submit">Kirim pengajuan produk</button></form>
+    <p>Tempel link produk Shopee. FixKembalian akan memvalidasi dan membuat link affiliate secara otomatis.</p>
+    <form id="productForm"><label>Link produk Shopee</label><input id="productUrl" type="url" placeholder="https://shopee.co.id/..." required><button id="productBtn" type="submit">Ajukan &amp; Buat Link Otomatis</button></form>
     <div class="notice">Pengajuan belum menjamin cashback. Cashback hanya diberikan jika komisi affiliate berhasil diverifikasi.</div>
   </div>
   <div class="card" id="myProductsCard">
@@ -1148,29 +1148,43 @@ el("productForm").addEventListener("submit", async event => {
   }
 
   el("productBtn").disabled = true;
-  el("productBtn").textContent = "Mengirim...";
+  el("productBtn").textContent = "Membuat link...";
 
   try {
-    const { error } = await db
+    const { data: submission, error: insertError } = await db
       .from("product_submissions")
       .insert({
         user_id: currentUser.id,
         product_url: productUrl,
         platform: "shopee",
         status: "pending"
-      });
+      })
+      .select("id")
+      .single();
 
-    if (error) throw error;
+    if (insertError) throw insertError;
+
+    const { data: generated, error: generateError } = await db.functions.invoke(
+      "generate-affiliate-link",
+      { body: { submissionId: submission.id } }
+    );
 
     el("productUrl").value = "";
-    message("Berhasil! Link produk sudah diajukan ke FixKembalian.");
 
+    if (generateError || !generated?.success) {
+      const detail = generateError?.message || generated?.error || "Proses otomatis belum berhasil.";
+      await loadProducts();
+      message("Pengajuan tersimpan, tetapi link belum berhasil dibuat. Kamu tidak perlu mengajukan ulang. Tekan tombol Coba Lagi pada pengajuan tersebut. Detail: " + detail);
+      return;
+    }
+
+    message("Link affiliate berhasil dibuat! Buka daftar pengajuan untuk mulai belanja.");
     await loadProducts();
   } catch (error) {
     message("Pengajuan gagal: " + error.message);
   } finally {
     el("productBtn").disabled = false;
-    el("productBtn").textContent = "Ajukan Produk";
+    el("productBtn").textContent = "Ajukan & Buat Link Otomatis";
   }
 });
 
@@ -1221,7 +1235,7 @@ async function loadProducts() {
     }
 
     const statusLabels = {
-      pending: "Menunggu Verifikasi",
+      pending: "Sedang diproses",
       approved: "Disetujui",
       rejected: "Ditolak"
     };
@@ -1232,15 +1246,20 @@ async function loadProducts() {
         item.affiliate_url &&
         validateAffiliateUrl(item.affiliate_url);
 
-      const actionButton = item.archived_at
-        ? `<button class="secondary product-action" onclick="archiveProduct('${item.id}', false)">Kembalikan ke daftar aktif</button>
-           <button class="danger product-action" onclick="hideProduct('${item.id}')">Hapus dari daftar</button>`
-        : `<button class="secondary product-action" onclick="archiveProduct('${item.id}', true)">Arsipkan</button>
-           <button class="danger product-action" onclick="hideProduct('${item.id}')">Hapus dari daftar</button>`;
+      const retryButton = item.status === "pending"
+        ? `<button class="secondary product-action" onclick="retryAffiliateGeneration('${item.id}')">Coba Lagi</button>`
+        : "";
+      const archiveButton = ["approved", "rejected"].includes(item.status)
+        ? (item.archived_at
+            ? `<button class="secondary product-action" onclick="archiveProduct('${item.id}', false)">Kembalikan ke daftar aktif</button>`
+            : `<button class="secondary product-action" onclick="archiveProduct('${item.id}', true)">Arsipkan</button>`)
+        : "";
+      const actionButton = `${retryButton}${archiveButton}
+        <button class="danger product-action" onclick="hideProduct('${item.id}')">Hapus dari daftar</button>`;
 
       let statusNotice = "";
       if (item.status === "pending") {
-        statusNotice = '<div class="notice">Pengajuan sedang diperiksa admin. Link belanja belum tersedia.</div>';
+        statusNotice = '<div class="notice">Sistem sedang membuat link secara otomatis. Jika belum berhasil, tekan tombol Coba Lagi.</div>';
       } else if (item.status === "rejected") {
         statusNotice = '<div class="notice rejected-notice">Pengajuan ini ditolak dan tidak dapat digunakan untuk belanja cashback.</div>';
       } else if (item.status === "approved" && !hasAffiliateLink) {
@@ -1273,6 +1292,38 @@ async function loadProducts() {
       "Gagal memuat pengajuan: " + error.message;
   }
 }
+
+// COBA ULANG GENERATE LINK UNTUK PENGAJUAN MILIK MEMBER
+async function retryAffiliateGeneration(id) {
+  if (!db || !currentUser) return;
+
+  const button = document.querySelector(`[onclick="retryAffiliateGeneration('${id}')"]`);
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Mencoba...";
+  }
+
+  try {
+    const { data, error } = await db.functions.invoke(
+      "generate-affiliate-link",
+      { body: { submissionId: id } }
+    );
+
+    if (error) throw error;
+    if (!data?.success) throw new Error(data?.error || "Link belum berhasil dibuat.");
+
+    message("Link affiliate berhasil dibuat. Silakan gunakan tombol Belanja Sekarang.");
+    await loadProducts();
+  } catch (error) {
+    message("Link belum berhasil dibuat: " + error.message + ". Kamu bisa mencoba lagi nanti.");
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.textContent = "Coba Lagi";
+    }
+  }
+}
+window.retryAffiliateGeneration = retryAffiliateGeneration;
 
 // ARSIPKAN / KEMBALIKAN PRODUK TANPA MENGHAPUS RIWAYAT
 async function archiveProduct(id, shouldArchive) {
@@ -1649,7 +1700,7 @@ async function loadAdminSubmissions() {
 
         ${item.status === "pending" ? `
           <button onclick="updateSubmission('${item.id}','approved')">
-            Setujui
+            Coba Generate Ulang
           </button>
 
           <button class="secondary"
