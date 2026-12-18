@@ -36,7 +36,7 @@ function canonicalProductUrl(url: URL): string | null {
     url.protocol === "https:" &&
     ["shopee.co.id", "www.shopee.co.id"].includes(url.hostname.toLowerCase())
   ) {
-    const match = url.pathname.match(/^\\/opaanlp\\/(\\d+)\\/(\\d+)\\/?$/);
+    const match = url.pathname.match(/^\/opaanlp\/(\d+)\/(\d+)\/?$/);
     if (match) {
       return `https://shopee.co.id/product/${match[1]}/${match[2]}`;
     }
@@ -103,7 +103,7 @@ function findProductUrlInHtml(html: string, base: URL): string | null {
   }
 
   // Search all text (including JSON script payloads) for a product URL.
-  const (?:product|opaanlp)Pattern = /(?:https?:\/\/|\/\/)(?:www\.)?shopee\.co\.id\/product\/\d+\/\d+\/?/gi;
+  const productPattern = /(?:https?:\/\/|\/\/)(?:www\.)?shopee\.co\.id\/(?:product|opaanlp)\/\d+\/\d+\/?/gi;
   for (const match of normalized.matchAll(productPattern)) {
     const resolved = candidateProductUrl(match[0], base);
     if (resolved) return resolved;
