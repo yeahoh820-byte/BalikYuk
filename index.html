@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#159b67">
 <link rel="manifest" href="./manifest.json">
 <title>FixKembalian — Belanja, Cashback Kembali!</title>
-<meta name="description" content="Lihat estimasi cashback dari belanja produk pilihanmu. Nominal aktual mengikuti hasil transaksi dan proses validasi.">
+<meta name="description" content="Dapatkan 30% dari komisi affiliate yang benar-benar diterima dan divalidasi FixKembalian. Bukan 30% dari harga produk.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="FixKembalian — Belanja, Cashback Kembali!">
 <meta property="og:description" content="Estimasi cashback belanja dari komisi affiliate aktual yang berhasil diterima dan divalidasi.">
@@ -258,8 +258,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
 <section id="welcome" class="welcome-shell">
   <div class="welcome-hero">
     <div class="pill">CASHBACK DARI KOMISI AFFILIATE</div>
-    <h1>Belanja nyaman,<br>cashback kembali.</h1>
-    <p>Belanja lewat FixKembalian dan dapatkan kesempatan menerima cashback. Lihat estimasinya, lalu pantau saldo setelah transaksi divalidasi.</p>
+    <h1>Belanja nyaman,<br>30% komisi balik ke kamu!</h1>
+    <p>Kamu berhak mendapat 30% dari komisi affiliate yang benar-benar diterima FixKembalian. Pantau cashback setelah transaksi dan komisi berhasil divalidasi.</p>
     <div class="hero-actions">
       <button onclick="showAuth('signup')">Buat akun <span aria-hidden="true">→</span></button>
       <button class="secondary" onclick="showAuth('login')">Masuk</button>
@@ -267,7 +267,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
     <div class="welcome-footnote">Transparan · Tanpa janji cashback tetap</div>
   </div>
   <div class="public-trust" aria-label="Prinsip FixKembalian">
-    <article><strong>Berbasis komisi aktual</strong><p>Cashback berasal dari komisi affiliate yang benar-benar diterima.</p></article>
+    <article><strong>30% komisi untuk kamu</strong><p>Kamu menerima 30% dari komisi affiliate aktual yang berhasil diterima dan divalidasi.</p></article>
     <article><strong>Melalui proses validasi</strong><p>Saldo baru bertambah setelah transaksi dan komisi diperiksa.</p></article>
     <article><strong>Tanpa janji berlebihan</strong><p>Nominal dapat berbeda sesuai produk, promo, dan hasil transaksi.</p></article>
   </div>
@@ -283,7 +283,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
     <p class="faq-intro">Biar jelas sebelum kamu mulai menggunakan FixKembalian.</p>
     <details>
       <summary>Berapa estimasi cashback yang bisa didapat?</summary>
-      <p>Nominal cashback berbeda-beda untuk setiap produk dan transaksi. FixKembalian membagikan 30% dari komisi affiliate yang benar-benar diterima dan divalidasi. Estimasi terhadap harga produk hanya dapat ditampilkan jika tersedia data komisi yang terverifikasi. Jika transaksi tidak terlacak atau tidak menghasilkan komisi, tidak ada cashback.</p>
+      <p>Kamu mendapatkan 30% dari komisi affiliate yang benar-benar diterima dan divalidasi FixKembalian. Ini bukan 30% dari harga produk. Nominalnya berbeda untuk setiap produk dan transaksi. Jika transaksi tidak terlacak atau tidak menghasilkan komisi, tidak ada cashback.</p>
     </details>
     <details>
       <summary>Bagaimana cara mendapatkan cashback?</summary>
@@ -405,9 +405,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
     <div class="cashback-rate">
       <span>PEMBAGIAN CASHBACK</span>
       <strong>30% dari komisi affiliate</strong>
-      <small>Bagian buyer dari komisi yang benar-benar diterima FixKembalian</small>
+      <small>30% untuk pembeli · 70% untuk platform dari komisi aktual</small>
     </div>
-    <p class="cashback-footnote">Cashback dihitung sebesar 30% dari komisi affiliate aktual untuk transaksi yang memenuhi syarat. Estimasi persentase terhadap harga produk belum ditampilkan sampai data komisi produk tersedia. Cashback masuk ke saldo setelah komisi diterima dan divalidasi.</p>
+    <p class="cashback-footnote">Kamu mendapat 30% dari komisi affiliate yang benar-benar diterima FixKembalian. Bukan 30% dari harga barang. Cashback masuk ke saldo setelah transaksi terlacak dan komisi diterima serta divalidasi.</p>
   </div>
   </section>
 
@@ -662,8 +662,8 @@ const freshnessFor=p=>{
  if(age>24*60*60*1000)return {label:'Data lama · diperbarui '+new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short'}).format(observed),state:'stale'};
  return {label:'Diperbarui '+new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short'}).format(observed),state:'fresh'};
 };
-// Kisaran indikatif: komisi affiliate 4–6% × porsi buyer 30% ≈ 1,2–1,8% dari harga.
-const indicativeCashbackLabel='Sekitar 1–2%';
+// Skema pembagian: buyer menerima 30% dari komisi affiliate aktual yang diterima dan divalidasi.
+const indicativeCashbackLabel='30% dari komisi affiliate';
 let activeQuery='',activeGroup=null,lastView='grid';
 const favorites=new Set((()=>{try{const saved=JSON.parse(localStorage.getItem('fk-catalog-favorites')||'[]');return Array.isArray(saved)?saved.filter(id=>typeof id==='string'):[];}catch{return[];}})());
 let favoritesOnly=false;
@@ -672,7 +672,7 @@ function matches(p,q){if(!q)return true;const terms=q.toLowerCase().normalize('N
 function search(query){const value=String(query||'').trim();el('query').value=value;el('detail').classList.add('hidden');if(/^https?:\/\//i.test(value)||/^www\./i.test(value)){activeQuery='';el('searchFeedback').textContent='Link-nya sudah masuk, bre. Fitur baca link marketplace belum aktif di versi demo ini. Coba cari nama produknya dulu ya.';render();return;}activeQuery=value;el('searchFeedback').textContent=value?'Lagi cari “'+value+'” di katalog demo.':'Ketik nama produk atau tempel link marketplace.';render();el('products').scrollIntoView({behavior:'smooth',block:'start'});}
 function productCard(p){const card=document.createElement('article');card.className='product';const thumb=document.createElement('div');thumb.className='thumb';thumb.textContent=p.icon;const favorite=document.createElement('button');favorite.type='button';favorite.className='favorite-button'+(favorites.has(p.id)?' active':'');favorite.textContent=favorites.has(p.id)?'♥':'♡';favorite.setAttribute('aria-label',favorites.has(p.id)?'Hapus dari favorit':'Simpan ke favorit');favorite.setAttribute('aria-pressed',String(favorites.has(p.id)));favorite.addEventListener('click',()=>{if(favorites.has(p.id))favorites.delete(p.id);else favorites.add(p.id);try{localStorage.setItem('fk-catalog-favorites',JSON.stringify([...favorites]));}catch{}render();});thumb.append(favorite);const body=document.createElement('div');body.className='body';
 const meta=document.createElement('div');meta.className='meta';const market=document.createElement('span');market.className='market';market.textContent=p.market;const rating=document.createElement('span');rating.textContent='★ '+p.rating;const category=document.createElement('span');category.textContent=(p.categoryLabel||categoryNames[p.category]||p.category)+' · '+p.subcategoryLabel;meta.append(market,category,rating);
-const name=document.createElement('div');name.className='name';name.textContent=p.name;const freshness=document.createElement('div');freshness.className='muted';freshness.textContent=freshnessFor(p).label;const variant=document.createElement('div');variant.className='muted';variant.textContent='Varian: '+p.identity.variant;const price=document.createElement('div');price.className='price';price.textContent=money(p.price);const cb=document.createElement('div');cb.className='cashback';const cbLabel=document.createElement('small');cbLabel.textContent='Potensi cashback indikatif';const cbValue=document.createElement('strong');cbValue.textContent=indicativeCashbackLabel;const cbNote=document.createElement('em');cbNote.textContent='Ilustrasi umum · bukan nominal pasti';cb.append(cbLabel,cbValue,cbNote);const btn=document.createElement('button');btn.className='btn';btn.textContent='Bandingkan harga';btn.addEventListener('click',()=>showDetail(p.group));
+const name=document.createElement('div');name.className='name';name.textContent=p.name;const freshness=document.createElement('div');freshness.className='muted';freshness.textContent=freshnessFor(p).label;const variant=document.createElement('div');variant.className='muted';variant.textContent='Varian: '+p.identity.variant;const price=document.createElement('div');price.className='price';price.textContent=money(p.price);const cb=document.createElement('div');cb.className='cashback';const cbLabel=document.createElement('small');cbLabel.textContent='BAGIAN CASHBACK UNTUK KAMU';const cbValue=document.createElement('strong');cbValue.textContent=indicativeCashbackLabel;const cbNote=document.createElement('em');cbNote.textContent='Dari komisi aktual yang diterima & divalidasi';cb.append(cbLabel,cbValue,cbNote);const btn=document.createElement('button');btn.className='btn';btn.textContent='Bandingkan harga';btn.addEventListener('click',()=>showDetail(p.group));
 body.append(meta,name,variant,freshness,price,cb,btn);card.append(thumb,body);return card;}
 function render(){const q=activeQuery;let list=products.filter(p=>(!favoritesOnly||favorites.has(p.id))&&matches(p,q)&&(el('category').value==='all'||(el('category').value==='electronics'?['keyboard','mouse','tws'].includes(p.category):p.category===el('category').value))&&(el('market').value==='all'||p.market===el('market').value)&&(el('subcategory').value==='all'||p.subcategory===el('subcategory').value));const sort=el('sort').value;if(sort==='price')list.sort((a,b)=>a.price-b.price);else list.sort((a,b)=>b.relevance-a.relevance);
 el('products').replaceChildren(...list.map(productCard));el('favoriteCount').textContent=String(favorites.size);el('favoritesToggle').classList.toggle('active',favoritesOnly);el('favoritesToggle').setAttribute('aria-pressed',String(favoritesOnly));el('count').textContent='Menampilkan '+list.length+' penawaran'+(el('category').value!=='all'?' dalam kategori '+(categoryNames[el('category').value]||'pilihan'):' lintas kategori')+(q?' untuk “'+q+'”':' lintas marketplace');el('heading').textContent=q?'Hasil pencarian':'Rekomendasi produk';if(!list.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Produk belum ditemukan. Coba kata kunci lain.';el('products').append(empty);}}
@@ -685,7 +685,7 @@ const lowestListing=Math.min(...peers.map(p=>p.price));
 peers.sort((a,b)=>a.price-b.price);
 el('detailTitle').textContent=peers[0]?.name||'Perbandingan produk';
 const box=el('offers');box.replaceChildren();
-const intro=document.createElement('div');intro.className='notice';intro.textContent='Bandingkan harga listing untuk model yang sama. Kisaran 1–2% hanya ilustrasi umum porsi pembeli berdasarkan asumsi komisi affiliate 4–6% dan pembagian 30%; bukan estimasi khusus produk atau jaminan. Nominal cashback bergantung komisi aktual yang diterima dan baru dapat dipastikan setelah transaksi tervalidasi.';box.append(intro);
+const intro=document.createElement('div');intro.className='notice';intro.textContent='Kamu mendapat 30% dari komisi affiliate yang benar-benar diterima FixKembalian untuk transaksi yang memenuhi syarat. Ini bukan 30% dari harga barang. Nominal hanya dapat dipastikan setelah transaksi terlacak dan komisi diterima serta divalidasi.';box.append(intro);
 const summary=document.createElement('div');summary.className='notice';summary.textContent='Harga listing terendah: '+money(lowestListing)+'. Cashback tidak dikonversi menjadi nominal atau potongan harga sebelum komisi tervalidasi.';box.append(summary);
 el('detail').classList.remove('hidden');el('detail').scrollIntoView({behavior:'smooth',block:'start'});
 peers.forEach(p=>{
@@ -700,7 +700,7 @@ const right=document.createElement('div');right.className='offer-right';
 const cashback=document.createElement('div');cashback.className='offer-cashback';
 const cbLabel=document.createElement('small');cbLabel.textContent='POTENSI CASHBACK';cashback.append(cbLabel);
 const cbValue=document.createElement('b');cbValue.textContent=indicativeCashbackLabel;
-const cbNote=document.createElement('small');cbNote.textContent='Ilustrasi umum · bukan nominal pasti';cashback.append(cbValue,cbNote);
+const cbNote=document.createElement('small');cbNote.textContent='Dari komisi aktual yang diterima & divalidasi';cashback.append(cbValue,cbNote);
 const state=document.createElement('span');state.className='status';state.textContent='BELUM DIJAMIN · MENUNGGU VALIDASI';right.append(cashback,state);
 row.append(left,right);box.append(row);
 });
