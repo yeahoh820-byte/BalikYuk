@@ -70,15 +70,15 @@ test('password visibility control toggles input type, accessible label, and icon
   assert.equal(attrs['aria-pressed'], 'true');
   assert.equal(attrs['aria-label'], 'Sembunyikan password');
   assert.equal(button.title, 'Sembunyikan password');
-  assert.equal(eye.hidden, true);
-  assert.equal(eyeOff.hidden, false);
+  assert.equal(eye.hidden, false);
+  assert.equal(eyeOff.hidden, true);
 
   toggle();
   assert.equal(input.type, 'password');
   assert.equal(attrs['aria-pressed'], 'false');
   assert.equal(attrs['aria-label'], 'Tampilkan password');
-  assert.equal(eye.hidden, false);
-  assert.equal(eyeOff.hidden, true);
+  assert.equal(eye.hidden, true);
+  assert.equal(eyeOff.hidden, false);
 });
 
 test('recovery event and URL recovery mode take priority over dashboard loading', () => {
