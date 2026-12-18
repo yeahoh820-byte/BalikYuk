@@ -307,6 +307,48 @@ html[data-theme="dark"] #page-admin .owner-workspace-nav button.active{backgroun
 html[data-theme="dark"] .status{background:#293b30;color:#cce8d5}
 html[data-theme="dark"] .public-faq details,html[data-theme="dark"] .item{border-color:var(--line)}
 html[data-theme="dark"] .public-faq summary,html[data-theme="dark"] .logo{color:var(--ink)}
+/* Owner operational records: keep every nested card readable in dark mode */
+html[data-theme="dark"] #page-admin .owner-tab-panel .notice,
+html[data-theme="dark"] #page-admin #adminCommissions .notice,
+html[data-theme="dark"] #page-admin #adminWithdrawals .notice{
+  background:#20392b!important;border-color:#385a43!important;color:#d8e9dd!important
+}
+html[data-theme="dark"] #page-admin .owner-tab-panel .item,
+html[data-theme="dark"] #page-admin #adminCommissions .item,
+html[data-theme="dark"] #page-admin #adminWithdrawals .item{
+  background:#1b2921!important;border:1px solid #3b4c41!important;border-radius:14px!important;
+  padding:15px!important;margin:10px 0!important;color:#e5eee8!important
+}
+html[data-theme="dark"] #page-admin .owner-tab-panel .item strong,
+html[data-theme="dark"] #page-admin #adminCommissions .item strong,
+html[data-theme="dark"] #page-admin #adminWithdrawals .item strong{color:#f0f7f2!important}
+html[data-theme="dark"] #page-admin .owner-tab-panel .item .small,
+html[data-theme="dark"] #page-admin #adminCommissions .item .small,
+html[data-theme="dark"] #page-admin #adminWithdrawals .item .small{color:#bdcec2!important}
+html[data-theme="dark"] #page-admin .owner-tab-panel .item .status,
+html[data-theme="dark"] #page-admin #adminCommissions .item .status,
+html[data-theme="dark"] #page-admin #adminWithdrawals .item .status{
+  background:#293b30!important;color:#d4e9d9!important;border:1px solid #405448
+}
+html[data-theme="dark"] #page-admin .owner-tab-panel .item button{margin:8px 7px 0 0}
+html[data-theme="dark"] #page-admin .owner-team-grid article{background:#1b2921!important;border-color:#3b4c41!important}
+html[data-theme="dark"] #page-admin .owner-team-grid h4{color:#e5eee8}
+html[data-theme="dark"] #page-admin .owner-team-grid p{color:#bdcec2}
+#page-admin .owner-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:14px}
+#page-admin .owner-flow article{padding:13px;border:1px solid #e3ece7;border-radius:13px;background:#f8fbf9;min-width:0}
+#page-admin .owner-flow b{display:block;font-size:12px;margin:5px 0}
+#page-admin .owner-flow span{font-size:11px;color:#64756f;line-height:1.5}
+#page-admin .owner-team-grid .team-icon{font-size:20px}
+#page-admin .owner-permission-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px}
+#page-admin .owner-permission-table th,#page-admin .owner-permission-table td{padding:10px 8px;text-align:left;border-bottom:1px solid #e3ece7;vertical-align:top}
+#page-admin .owner-permission-table th{color:#64756f;font-weight:750}
+html[data-theme="dark"] #page-admin .owner-flow article{background:#1b2921;border-color:#3b4c41}
+html[data-theme="dark"] #page-admin .owner-flow b{color:#e5eee8}
+html[data-theme="dark"] #page-admin .owner-flow span{color:#bdcec2}
+html[data-theme="dark"] #page-admin .owner-permission-table th,
+html[data-theme="dark"] #page-admin .owner-permission-table td{border-color:#3b4c41;color:#cbd9cf}
+@media(max-width:680px){#page-admin .owner-flow{grid-template-columns:repeat(2,minmax(0,1fr))}#page-admin .owner-permission-table{font-size:11px}#page-admin .owner-permission-table th,#page-admin .owner-permission-table td{padding:8px 5px}}
+
 html[data-theme="dark"] .welcome-hero{border-color:#315b43}
 html[data-theme="dark"] .feature-button small{color:#a5b5aa}
 html[data-theme="dark"] footer{color:#91a297}
@@ -592,7 +634,32 @@ html[data-theme="dark"] footer{color:#91a297}
     <div id="adminData" class="hidden" aria-hidden="true"></div>
     </section><section class="owner-tab-panel hidden" id="ownerTab-approval"><div class="owner-section-heading"><div><span class="owner-eyebrow">KONTROL OWNER</span><h3>Persetujuan cashback</h3><p>Periksa komisi dan nominal sebelum cashback dikreditkan ke member.</p></div><button class="secondary" onclick="loadAdminCommissions()">Muat ulang</button></div><div class="owner-warning">Perhatian: backend saat ini masih menghitung 30% untuk member dan 70% untuk platform. Kesepakatan 70:30 belum boleh diaktifkan hanya dari tampilan; RPC dan pencatatan pendapatan perlu migrasi serta pengujian.</div><div id="adminCommissions">Memuat komisi...</div></section>
     <section class="owner-tab-panel hidden" id="ownerTab-payouts"><div class="owner-section-heading"><div><span class="owner-eyebrow">PEMBAYARAN MEMBER</span><h3>Pencairan cashback member</h3><p>Ini untuk memproses permintaan penarikan member, bukan dompet Owner.</p></div><button class="secondary" onclick="loadAdminWithdrawals()">Muat ulang</button></div><div id="adminWithdrawals">Memuat penarikan...</div></section>
-    <section class="owner-tab-panel hidden" id="ownerTab-team"><div class="owner-section-heading"><div><span class="owner-eyebrow">ADAPTASI LONGFLOW ERP</span><h3>Manajemen karyawan</h3><p>Owner merekrut dan mengundang karyawan. Pendaftaran Admin tidak dibuka untuk umum.</p></div></div><div class="owner-team-grid"><article><h4>Tambah karyawan</h4><p>Isi identitas, email undangan, jabatan, dan ID internal.</p><button type="button" disabled>Segera tersedia</button></article><article><h4>Penugasan & pemantauan</h4><p>Pantau tugas pencocokan, status pekerjaan, waktu pengerjaan, dan hasil yang menunggu persetujuan.</p><button type="button" disabled>Segera tersedia</button></article><article><h4>Aktivitas & audit log</h4><p>Catat siapa melakukan apa, kapan, dan alasan koreksi.</p><button type="button" disabled>Segera tersedia</button></article><article><h4>Role & keamanan</h4><p>Operator hanya boleh mencocokkan. Tidak bisa mengubah saldo, menyetujui cashback, mengatur komisi, atau mengelola akun.</p><button type="button" disabled>Segera tersedia</button></article></div><div class="owner-warning">Undangan belum diaktifkan karena backend saat ini hanya mengenal role admin. Membuat akun karyawan sebelum role operator, pemeriksaan server-side, RLS/RPC, dan pencabutan sesi dibuat bisa memberi akses Owner terlalu luas.</div></section>
+    <section class="owner-tab-panel hidden" id="ownerTab-team">
+      <div class="owner-section-heading"><div><span class="owner-eyebrow">ADAPTASI LONGFLOW ERP</span><h3>Manajemen karyawan</h3><p>Rancang tim operasional tanpa membuka akses Admin kepada akun karyawan.</p></div></div>
+      <div class="owner-team-grid">
+        <article><div class="team-icon">👤</div><h4>Data & undangan karyawan</h4><p>Nama, email kerja, ID internal otomatis, jabatan, tanggal bergabung, status aktif/nonaktif, dan riwayat perubahan profil.</p><button type="button" disabled>Undangan terkunci</button></article>
+        <article><div class="team-icon">📋</div><h4>Penugasan & antrean kerja</h4><p>Owner membagikan tugas pencocokan, operator mengambil antrean, menyimpan bukti, lalu mengirim hasil untuk persetujuan Owner.</p><button type="button" disabled>Antrean belum aktif</button></article>
+        <article><div class="team-icon">📈</div><h4>Kinerja & target operasional</h4><p>Pantau tugas selesai, tertunda, dikoreksi, waktu penyelesaian, dan tingkat kecocokan. Angka hanya muncul dari data aktivitas nyata.</p><button type="button" disabled>Monitoring belum aktif</button></article>
+        <article><div class="team-icon">🧾</div><h4>Aktivitas & audit trail</h4><p>Catat pelaku, waktu, tindakan, data sebelum/sesudah, alasan koreksi, dan ID transaksi terkait. Log sensitif tidak bisa diubah operator.</p><button type="button" disabled>Audit log belum aktif</button></article>
+        <article><div class="team-icon">🛡️</div><h4>Role & batas akses</h4><p>Hak akses ditentukan server dan database, bukan sekadar menyembunyikan tombol di layar.</p><button type="button" disabled>Role operator belum tersedia</button></article>
+        <article><div class="team-icon">🔒</div><h4>Nonaktifkan & cabut sesi</h4><p>Owner dapat menonaktifkan akun, mencabut sesi aktif, memindahkan tugas, dan menyimpan alasan penonaktifan.</p><button type="button" disabled>Kontrol keamanan belum aktif</button></article>
+      </div>
+      <div class="owner-panel-card" style="margin-top:14px"><h3>Alur kerja yang direncanakan</h3><div class="owner-flow">
+        <article><span>01 · OWNER</span><b>Buat tugas</b><span>Pilih transaksi dan tetapkan operator.</span></article>
+        <article><span>02 · OPERATOR</span><b>Cocokkan data</b><span>Periksa Sub ID, order, dan komisi aktual.</span></article>
+        <article><span>03 · OPERATOR</span><b>Kirim hasil</b><span>Hasil masuk antrean review, belum mengubah saldo.</span></article>
+        <article><span>04 · OWNER</span><b>Setujui / tolak</b><span>RPC memvalidasi dan mencatat dampak keuangan.</span></article>
+      </div></div>
+      <div class="owner-panel-card" style="margin-top:14px"><h3>Matriks kewenangan awal</h3><p>Rancangan minimum sebelum akun operator boleh dibuat.</p><table class="owner-permission-table"><thead><tr><th>Aksi</th><th>Owner</th><th>Operator</th></tr></thead><tbody>
+        <tr><td>Lihat antrean tugas</td><td>Semua</td><td>Tugas yang ditetapkan</td></tr>
+        <tr><td>Input hasil pencocokan</td><td>Ya</td><td>Ya</td></tr>
+        <tr><td>Setujui / tolak komisi</td><td>Ya</td><td>Tidak</td></tr>
+        <tr><td>Ubah saldo / proses payout</td><td>Ya</td><td>Tidak</td></tr>
+        <tr><td>Atur persentase komisi</td><td>Ya</td><td>Tidak</td></tr>
+        <tr><td>Undang / nonaktifkan karyawan</td><td>Ya</td><td>Tidak</td></tr>
+      </tbody></table></div>
+      <div class="owner-warning">Undangan tetap terkunci. Backend saat ini hanya mengenal role admin. Sebelum operator aktif, wajib tersedia role terpisah, pemeriksaan server-side, RLS/RPC least-privilege, undangan satu kali yang kedaluwarsa, pencabutan sesi, audit log, dan pengujian negatif bahwa operator tidak bisa menyetujui cashback, mengubah saldo, memproses payout, atau mengelola akun.</div>
+    </section>
   </section>
   </section>
 </section>
