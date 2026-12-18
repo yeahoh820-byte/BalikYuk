@@ -2442,8 +2442,26 @@ async function startApp() {
           window.loadAdminCommissions?.(),
           window.loadOwnerWorkspace?.()
         ]);
-      } else if (window.currentUser) {
-        await window.loadDashboardRefresh?.();
+      } else if (typeof currentUser !== "undefined" && currentUser && typeof db !== "undefined" && db) {
+        await Promise.all([loadWalletBalance(), loadProducts(), loadWithdrawalHistory()]);
+        const commissionResult = await db.from("affiliate_commissions")
+          .select("commission_amount,cashback_amount,status,created_at")
+          .eq("user_id", currentUser.id)
+          .order("created_at", { ascending: false }).limit(10);
+        if (commissionResult.error) throw commissionResult.error;
+        const commissions = commissionResult.data || [];
+        if (!commissions.length) {
+          el("commissions").textContent = "Belum ada transaksi komisi.";
+        } else {
+          const statusLabels = {pending:"Menunggu validasi",validated:"Tervalidasi",rejected:"Ditolak"};
+          el("commissions").innerHTML = commissions.map(item => {
+            const validated = item.status === "validated";
+            const pending = item.status === "pending";
+            const cashbackValue = validated ? money(item.cashback_amount) : pending ? "Belum dikreditkan" : "Tidak diberikan";
+            const cashbackLabel = validated ? "Cashback diterima" : "Estimasi cashback";
+            return '<div class="item"><strong>' + cashbackValue + '</strong><div class="small">' + cashbackLabel + '</div><div class="small">Status: ' + escapeHTML(statusLabels[item.status] || item.status) + '</div><div class="small">Tanggal: ' + new Date(item.created_at).toLocaleString("id-ID") + '</div></div>';
+          }).join("");
+        }
       }
     } catch (error) {
       console.error("Pull-to-refresh failed", error);
