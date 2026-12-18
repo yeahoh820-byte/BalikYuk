@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#059669">
+<title>FixKembalian — Cari Sekali, Bandingkan Otomatis</title>
+<style>
+:root{--g:#059669;--gd:#047857;--mint:#ecfdf5;--bg:#f8fafc;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.demo{padding:9px 14px;text-align:center;background:#0f172a;color:#e2e8f0;font-size:12px}.demo b{color:#6ee7b7}
+.wrap{max-width:1100px;margin:auto;padding:20px 18px 70px}.top{display:flex;align-items:center;gap:14px;margin-bottom:28px}.brand{font-weight:850;font-size:23px;letter-spacing:-1px}.brand span{color:var(--g)}.tag{margin-left:auto;color:var(--muted);font-size:12px}
+.hero{background:linear-gradient(135deg,#e9fbf2,#fff);border:1px solid #d1fae5;border-radius:24px;padding:30px;margin-bottom:25px}.hero h1{font-size:clamp(27px,5vw,42px);letter-spacing:-1.5px;margin:0 0 9px}.hero p{color:var(--muted);margin:0 0 20px;line-height:1.6}
+.search{display:flex;gap:9px;background:white;border:1px solid var(--line);padding:7px;border-radius:15px;max-width:720px}.search input{min-width:0;flex:1;border:0;outline:0;padding:10px}.btn{border:0;border-radius:11px;background:var(--g);color:white;font-weight:700;padding:11px 17px}.btn:hover{background:var(--gd)}.btn.secondary{background:var(--mint);color:var(--gd)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 11px;color:#475569;font-size:12px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:26px 0 13px}.head h2{font-size:19px;margin:0 0 5px}.sub{font-size:12px;color:var(--muted);margin:0}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.control{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;color:var(--ink);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.product{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column;min-width:0}.product:hover{border-color:#6ee7b7}.thumb{height:150px;display:grid;place-items:center;background:linear-gradient(145deg,#f1f5f9,#ecfdf5);font-size:47px}.body{padding:13px;display:flex;flex-direction:column;flex:1}.meta{display:flex;justify-content:space-between;gap:5px;align-items:center;font-size:11px;color:var(--muted)}.market{font-weight:700;color:#475569}.name{font-size:13px;line-height:1.4;min-height:37px;margin:9px 0}.price{font-weight:850;font-size:17px;font-variant-numeric:tabular-nums}.muted{font-size:11px;color:var(--muted);margin-top:4px}.total{display:none}.cashback{margin-top:10px;padding:10px 11px;border-radius:11px;background:var(--mint);color:var(--gd);text-align:left;border:1px solid #a7f3d0}.cashback small{display:block;font-size:10px;font-weight:800;letter-spacing:.45px;text-transform:uppercase;opacity:.85}.cashback strong{display:block;font-size:19px;line-height:1.25;margin-top:2px;font-variant-numeric:tabular-nums}.cashback em{display:block;font-size:10px;font-style:normal;font-weight:500;margin-top:2px;color:#477963}.cashback .ratio{display:inline-flex;align-items:center;margin-top:7px;padding:3px 7px;border-radius:99px;background:#d1fae5;color:#065f46;font-size:10px;font-weight:800}.product .btn{margin-top:10px;width:100%;font-size:12px;padding:9px}
+.status{display:inline-block;border-radius:99px;padding:5px 8px;background:#f1f5f9;color:#475569;font-size:10px;font-weight:700}.section{margin-top:26px}.hidden{display:none!important}.notice{padding:13px 15px;border:1px solid #fde68a;background:#fffbeb;border-radius:12px;color:#92400e;font-size:12px;line-height:1.5;margin:14px 0}
+.offer{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0}.offer.best{border-color:#34d399;background:#f0fdf4}.offer-badges{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}.offer-badge{display:inline-flex;padding:4px 7px;border-radius:99px;background:#e8f7ee;color:#14764d;font-size:9px;font-weight:800}.effective-price{margin-top:8px;font-size:11px;color:#365746}.effective-price strong{display:block;font-size:15px;color:#0d8054}.offer h3{font-size:13px;margin:0 0 6px}.offer p{font-size:11px;color:var(--muted);margin:4px 0}.offer-right{text-align:right;min-width:140px}.offer-right strong{display:block;font-size:16px}.offer-cashback{background:var(--mint);border:1px solid #a7f3d0;border-radius:11px;padding:9px 10px;color:var(--gd);margin-bottom:8px}.offer-cashback small{display:block;font-size:9px;font-weight:800;letter-spacing:.4px}.offer-cashback b{display:block;font-size:17px;font-variant-numeric:tabular-nums}.offer-total-label{font-size:10px;color:var(--muted);font-weight:600}.empty{padding:32px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:16px;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;color:var(--muted);font-size:11px;line-height:1.6}footer a,.tag a{color:var(--gd);text-decoration:none;font-weight:700}
+.catalog-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-around;gap:2px;padding:8px max(6px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);backdrop-filter:blur(16px);box-shadow:0 -8px 24px rgba(15,50,34,.08)}
+.catalog-bottom-nav a{display:flex;flex:1;min-width:0;align-items:center;justify-content:center;flex-direction:column;gap:3px;padding:7px 3px;border-radius:12px;background:transparent;color:#74837a;font-size:10px;font-weight:750;text-decoration:none;white-space:nowrap}
+.catalog-bottom-nav a.active{background:var(--mint);color:var(--gd)}
+.catalog-bottom-nav a span{font-size:19px;line-height:1}
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+
+@media(max-width:800px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.wrap{padding:14px 12px 55px}.hero{padding:22px 17px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.thumb{height:120px}.body{padding:10px}.name{font-size:12px}.head{align-items:start;flex-direction:column}.offer{align-items:flex-start}.offer-right{min-width:110px}.tag{display:none}}
+</style>
+</head>
+<body>
+<div class="demo"><b>PROTOTIPE DATA DEMO</b> — Harga, ongkir, rating, dan estimasi cashback hanya ilustrasi; belum terhubung ke marketplace.</div>
+<div class="wrap">
+<header class="top"><a class="brand" href="./">Fix<span>Kembalian</span></a><div class="tag"><a href="./">Kembali ke Beranda</a></div></header>
+<section class="hero"><h1>Cari produk, temukan cashback-nya.</h1><p>FixKembalian membantu kamu membandingkan penawaran lintas marketplace sekaligus melihat estimasi cashback yang bisa kamu dapatkan. Belanja cerdas, cashback jangan kelewat.</p>
+<form class="search" id="searchForm"><input id="query" aria-label="Cari produk" placeholder="Cari produk, misalnya keyboard mini..." autocomplete="off"><button class="btn">Cari</button></form>
+<div class="chips"><button class="chip" data-category="fashion">👕 Pakaian</button><button class="chip" data-category="automotive">🏍️ Otomotif</button><button class="chip" data-category="home">🏠 Rumah tangga</button><button class="chip" data-category="beauty">✨ Kecantikan</button><button class="chip" data-category="sports">⚽ Olahraga</button><button class="chip" data-category="baby">🧸 Ibu &amp; anak</button><button class="chip" data-category="daily">🛒 Harian</button><button class="chip" data-category="all">Semua kategori</button></div></section>
+<div class="head"><div><h2 id="heading">Rekomendasi produk</h2><p class="sub" id="count">Pilihan demo dari beberapa marketplace</p></div><div class="toolbar"><select class="control" id="sort" aria-label="Urutkan"><option value="relevance">Paling relevan</option><option value="price">Harga barang termurah</option></select><select class="control" id="category" aria-label="Filter kategori"><option value="all">Semua kategori</option><option value="electronics">Elektronik</option><option value="fashion">Pakaian</option><option value="footwear">Sepatu</option><option value="automotive">Otomotif</option><option value="home">Rumah tangga</option><option value="beauty">Kecantikan</option><option value="sports">Olahraga</option><option value="baby">Ibu &amp; anak</option><option value="daily">Kebutuhan harian</option></select><select class="control" id="subcategory" aria-label="Filter subkategori" disabled><option value="all">Semua subkategori</option></select><select class="control" id="market" aria-label="Filter marketplace"><option value="all">Semua marketplace</option><option>Shopee</option><option>Tokopedia</option><option>Lazada</option><option>TikTok Shop</option><option>Blibli</option></select></div></div>
+<div class="notice"><strong>30% komisi affiliate balik ke kamu.</strong> FixKembalian membagikan 30% dari komisi affiliate yang benar-benar diterima dan divalidasi. Ini bukan 30% dari harga produk. Nominal mengikuti komisi aktual tiap transaksi.</div>
+<div id="products" class="grid" aria-live="polite"></div>
+<section id="detail" class="section hidden"><div class="head"><div><h2 id="detailTitle">Bandingkan produk</h2><p class="sub">Penawaran untuk model yang sama dalam data demo.</p></div><button class="btn secondary" id="back">← Kembali</button></div><div id="offers"></div></section>
+<footer>FixKembalian adalah konsep platform pembanding independen. Nama marketplace hanya ditampilkan sebagai label teks dalam data ilustrasi. Belum ada kemitraan, feed produk, harga live, kalkulasi komisi affiliate real-time, tautan affiliate, atau transaksi yang diproses pada prototipe ini.<br><br>Navigasi dan informasi kebijakan tersedia melalui halaman utama FixKembalian.</footer>
+</div>
+<nav class="catalog-bottom-nav" aria-label="Navigasi utama"><a href="./?appPage=home"><span aria-hidden="true">⌂</span>Beranda</a><a class="active" href="./catalog-demo.html" aria-current="page"><span aria-hidden="true">⌕</span>Katalog</a><a href="./?appPage=products"><span aria-hidden="true">▤</span>Pengajuan</a><a href="./?appPage=history"><span aria-hidden="true">↩</span>Cashback</a><a href="./?appPage=wallet"><span aria-hidden="true">▣</span>Dompet</a></nav>
+<script>
+'use strict';
+const money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+const products=[
+{id:'kb1',group:'km88',sourceType:'illustrative',observedAt:null,expiresAt:null,identity:{brand:'Generic',model:'KM-88',variant:'Bluetooth slim rechargeable',attributes:{layout:'mini',connectivity:'bluetooth',power:'rechargeable'}},identityConfidence:'illustrative',name:'Keyboard Mini Wireless KM-88 Bluetooth Slim Rechargeable',category:'keyboard',aliases:['keyboard mini','keyboard bluetooth','keyboard wireless'],price:26000,commission:6000,market:'Shopee',rating:4.8,relevance:98,popular:95,icon:'⌨️'},
+{id:'kb2',group:'km88',sourceType:'illustrative',observedAt:null,expiresAt:null,identity:{brand:'Generic',model:'KM-88',variant:'Bluetooth slim rechargeable',attributes:{layout:'mini',connectivity:'bluetooth',power:'rechargeable'}},identityConfidence:'illustrative',name:'Keyboard Mini Wireless KM-88 Bluetooth Slim Rechargeable',category:'keyboard',aliases:['keyboard mini','keyboard bluetooth','keyboard wireless'],price:31000,commission:7000,market:'Tokopedia',rating:4.9,relevance:96,popular:92,icon:'⌨️'},
+{id:'kb3',group:'km88',sourceType:'illustrative',observedAt:null,expiresAt:null,identity:{brand:'Generic',model:'KM-88',variant:'Bluetooth slim rechargeable',attributes:{layout:'mini',connectivity:'bluetooth',power:'rechargeable'}},identityConfidence:'illustrative',name:'Keyboard Mini Wireless KM-88 Bluetooth Slim Rechargeable',category:'keyboard',aliases:['keyboard mini','keyboard bluetooth','keyboard wireless'],price:29000,commission:5000,market:'Lazada',rating:4.7,relevance:93,popular:84,icon:'⌨️'},
+{id:'kb4',group:'km88',sourceType:'illustrative',observedAt:null,expiresAt:null,identity:{brand:'Generic',model:'KM-88',variant:'Bluetooth slim rechargeable',attributes:{layout:'mini',connectivity:'bluetooth',power:'rechargeable'}},identityConfidence:'illustrative',name:'Keyboard Mini Wireless KM-88 Bluetooth Slim Rechargeable',category:'keyboard',aliases:['keyboard mini','keyboard bluetooth','keyboard wireless'],price:33000,commission:8000,market:'TikTok Shop',rating:4.6,relevance:89,popular:80,icon:'⌨️'},
+{id:'ms1',group:'m220',sourceType:'illustrative',observedAt:null,expiresAt:null,identity:{brand:'Generic',model:'M220',variant:'2.4GHz silent click',attributes:{connectivity:'2.4ghz wireless',click:'silent',shape:'ergonomic'}},identityConfidence:'illustrative',name:'Mouse Wireless Silent Click 2.4GHz Ergonomic M220',category:'mouse',aliases:['mouse wireless','mouse silent','mouse tanpa kabel'],price:38000,commission:8300,market:'Tokopedia',rating:4.9,relevance:91,popular:96,icon:'🖱️'},
+{id:'ms2',group:'m220',sourceType:'illustrative',observedAt:null,expiresAt:null,identity:{brand:'Generic',model:'M220',variant:'2.4GHz silent click',attributes:{connectivity:'2.4ghz wireless',click:'silent',shape:'ergonomic'}},identityConfidence:'illustrative',name:'Mouse Wireless Silent Click 2.4GHz Ergonomic M220',category:'mouse',aliases:['mouse wireless','mouse silent','mouse tanpa kabel'],price:35000,commission:6700,market:'Shopee',rating:4.8,relevance:88,popular:90,icon:'🖱️'},
+{id:'ms3',group:'m220',sourceType:'illustrative',observedAt:null,expiresAt:null,identity:{brand:'Generic',model:'M220',variant:'2.4GHz silent click',attributes:{connectivity:'2.4ghz wireless',click:'silent',shape:'ergonomic'}},identityConfidence:'illustrative',name:'Mouse Wireless Silent Click 2.4GHz Ergonomic M220',category:'mouse',aliases:['mouse wireless','mouse silent','mouse tanpa kabel'],price:37000,commission:null,market:'Lazada',rating:4.7,relevance:85,popular:86,icon:'🖱️'},
+{id:'tw1',group:'tws53',sourceType:'illustrative',observedAt:null,expiresAt:null,identity:{brand:'Generic',model:'TWS',variant:'Bluetooth 5.3 earbuds',attributes:{bluetooth:'5.3',form:'in-ear',bundle:'single pair'}},identityConfidence:'illustrative',name:'TWS Bluetooth 5.3 Earbuds Bass Stereo Low Latency',category:'tws',aliases:['tws','earbuds','earphone bluetooth','headset bluetooth'],price:89000,commission:20670,market:'Shopee',rating:4.8,relevance:90,popular:99,icon:'🎧'},
+{id:'tw2',group:'tws53',sourceType:'illustrative',observedAt:null,expiresAt:null,identity:{brand:'Generic',model:'TWS',variant:'Bluetooth 5.3 earbuds',attributes:{bluetooth:'5.3',form:'in-ear',bundle:'single pair'}},identityConfidence:'illustrative',name:'TWS Bluetooth 5.3 Earbuds Bass Stereo Low Latency',category:'tws',aliases:['tws','earbuds','earphone bluetooth','headset bluetooth'],price:94000,commission:19330,market:'Blibli',rating:4.9,relevance:86,popular:82,icon:'🎧'}
+];
+// Additional illustrative catalog: every offer is explicitly demo data, not a live marketplace listing.
+const categoryNames={keyboard:'Elektronik',mouse:'Elektronik',tws:'Elektronik',fashion:'Pakaian',footwear:'Sepatu',automotive:'Otomotif',home:'Rumah tangga',beauty:'Kecantikan',sports:'Olahraga',baby:'Ibu & anak',daily:'Kebutuhan harian'};
+const addDemoGroup=({group,category,name,model,variant,attributes,aliases,icon,prices,commissions})=>{
+ const markets=['Shopee','Tokopedia','Lazada'];
+ prices.forEach((price,i)=>products.push({
+  id:group+'-'+(i+1),group,sourceType:'illustrative',observedAt:null,expiresAt:null,
+  identity:{brand:'Generic',model,variant,attributes},identityConfidence:'illustrative',
+  name,category,categoryLabel:categoryNames[category]||category,aliases,price,commission:commissions[i],
+  market:markets[i],rating:[4.8,4.7,4.9][i],relevance:88-i,popular:80-i,icon
+ }));
+};
+addDemoGroup({group:'shirt-oversize',category:'fashion',name:'Kaos Oversize Unisex Cotton Combed 24s',model:'OS-24',variant:'Cotton combed 24s · hitam · ukuran L',attributes:{material:'cotton combed 24s',color:'hitam',size:'L',fit:'oversize'},aliases:['kaos','kaos pria','kaos wanita','oversize','baju','pakaian'],icon:'👕',prices:[59000,62000,57000],commissions:[9000,9500,8500]});
+addDemoGroup({group:'jeans-straight',category:'fashion',name:'Celana Jeans Straight Fit Unisex',model:'JF-01',variant:'Denim blue · ukuran 32 · straight fit',attributes:{material:'denim',color:'blue',size:'32',fit:'straight'},aliases:['jeans','celana jeans','celana panjang','fashion'],icon:'👖',prices:[119000,125000,115000],commissions:[18000,19000,17000]});
+addDemoGroup({group:'sneaker-basic',category:'footwear',name:'Sneakers Casual Unisex Sol Karet',model:'SN-100',variant:'Putih · ukuran 42 · sol karet',attributes:{color:'putih',size:'42',sole:'rubber',style:'casual'},aliases:['sepatu','sneakers','sepatu pria','sepatu wanita','sneaker'],icon:'👟',prices:[149000,155000,145000],commissions:[22000,23000,21000]});
+addDemoGroup({group:'helmet-half',category:'automotive',name:'Helm Half Face Harian Visor Bening',model:'HF-01',variant:'Hitam doff · ukuran L · visor bening',attributes:{type:'half face',color:'hitam doff',size:'L',visor:'clear'},aliases:['helm','helm motor','aksesoris motor','otomotif'],icon:'🪖',prices:[135000,142000,139000],commissions:[20000,21000,20500]});
+addDemoGroup({group:'phone-holder-motor',category:'automotive',name:'Holder HP Motor Anti Slip Adjustable',model:'PH-M2',variant:'Clamp handlebar · universal · hitam',attributes:{mount:'handlebar clamp',fit:'universal',color:'black',rotation:'adjustable'},aliases:['holder hp','holder motor','aksesoris motor','otomotif'],icon:'🏍️',prices:[39000,42000,37000],commissions:[7000,7500,6500]});
+addDemoGroup({group:'raincoat-set',category:'automotive',name:'Jas Hujan Setelan Motor Unisex',model:'JR-02',variant:'Setelan · navy · ukuran XL',attributes:{type:'two piece',color:'navy',size:'XL',material:'water resistant'},aliases:['jas hujan','perlengkapan motor','otomotif'],icon:'🌧️',prices:[79000,85000,82000],commissions:[12000,13000,12500]});
+addDemoGroup({group:'rice-cooker',category:'home',name:'Rice Cooker Mini 1 Liter Nonstick',model:'RC-1L',variant:'Kapasitas 1 liter · putih',attributes:{capacity:'1 liter',color:'white',function:'cook warm'},aliases:['rice cooker','magic com','alat dapur','rumah tangga'],icon:'🍚',prices:[159000,165000,155000],commissions:[24000,25000,23000]});
+addDemoGroup({group:'storage-box',category:'home',name:'Kotak Penyimpanan Serbaguna 30 Liter',model:'SB-30',variant:'30 liter · transparan · tutup klip',attributes:{capacity:'30 liter',color:'transparent',lid:'clip'},aliases:['storage box','kotak penyimpanan','organizer','rumah tangga'],icon:'🧺',prices:[49000,53000,47000],commissions:[7500,8000,7000]});
+addDemoGroup({group:'sunscreen-spf50',category:'beauty',name:'Sunscreen Daily SPF 50 PA++++ 30 ml',model:'SD-30',variant:'SPF 50 PA++++ · 30 ml',attributes:{spf:'50',pa:'++++',volume:'30 ml',type:'daily sunscreen'},aliases:['sunscreen','tabir surya','skincare','kecantikan'],icon:'🧴',prices:[45000,48000,43000],commissions:[7000,7200,6500]});
+addDemoGroup({group:'yoga-mat',category:'sports',name:'Matras Yoga Anti Slip 6 mm',model:'YM-6',variant:'Ketebalan 6 mm · ungu',attributes:{thickness:'6 mm',color:'purple',surface:'anti slip'},aliases:['matras yoga','yoga mat','olahraga','fitness'],icon:'🧘',prices:[89000,95000,85000],commissions:[13000,14000,12500]});
+addDemoGroup({group:'dumbbell-2kg',category:'sports',name:'Dumbbell Neoprene 2 kg Sepasang',model:'DB-2P',variant:'2 kg per dumbbell · sepasang · hitam',attributes:{weight:'2 kg each',quantity:'pair',color:'black',coating:'neoprene'},aliases:['dumbbell','barbel','alat fitness','olahraga'],icon:'🏋️',prices:[99000,105000,97000],commissions:[15000,16000,14500]});
+addDemoGroup({group:'baby-bottle',category:'baby',name:'Botol Susu Bayi PPSU 180 ml',model:'BB-180',variant:'PPSU · 180 ml · dot slow flow',attributes:{material:'PPSU',volume:'180 ml',nipple:'slow flow'},aliases:['botol susu','perlengkapan bayi','ibu anak'],icon:'🍼',prices:[79000,84000,76000],commissions:[12000,12500,11500]});
+addDemoGroup({group:'diaper-bag',category:'baby',name:'Tas Perlengkapan Bayi Multifungsi',model:'DBAG-01',variant:'Abu-abu · 1 tas · banyak kompartemen',attributes:{color:'grey',quantity:'1 bag',compartments:'multi'},aliases:['tas bayi','diaper bag','perlengkapan bayi','ibu anak'],icon:'🎒',prices:[129000,135000,125000],commissions:[19000,20000,18500]});
+addDemoGroup({group:'coffee-beans',category:'daily',name:'Kopi Arabika Bubuk 200 gram',model:'AB-200',variant:'Arabika medium roast · 200 gram',attributes:{type:'arabica',roast:'medium',weight:'200 g',form:'ground'},aliases:['kopi','kopi bubuk','kebutuhan harian','sembako'],icon:'☕',prices:[42000,45000,40000],commissions:[6500,6800,6000]});
+addDemoGroup({group:'tumbler-steel',category:'daily',name:'Botol Minum Stainless Steel 500 ml',model:'TS-500',variant:'500 ml · stainless · hitam',attributes:{capacity:'500 ml',material:'stainless steel',color:'black'},aliases:['tumbler','botol minum','kebutuhan harian'],icon:'🥤',prices:[69000,73000,65000],commissions:[10000,11000,9500]});
+// Strict product identity: title similarity is for search only, never proof that two offers are the same item. title similarity is for search only, never proof that two offers are the same item.
+// Compact, category-aware subcategories keep the catalog browsable without adding visual clutter.
+const subcategoryLabels={
+ electronics:{keyboard:'Keyboard',mouse:'Mouse',tws:'Audio & TWS'},
+ fashion:{'tops':'Atasan','bottoms':'Celana & bawahan'},
+ footwear:{'casual':'Sneakers & casual'},
+ automotive:{'motorcycle-gear':'Perlengkapan berkendara','motorcycle-accessories':'Aksesori motor'},
+ home:{'kitchen':'Dapur','storage':'Penyimpanan'},
+ beauty:{'skincare':'Perawatan kulit'},
+ sports:{'fitness':'Fitness','yoga':'Yoga'},
+ baby:{'feeding':'Perlengkapan makan','bags':'Tas & perlengkapan'},
+ daily:{'coffee':'Minuman & kopi','drinkware':'Botol & tumbler'}
+};
+const subcategoryByGroup={
+ km88:'keyboard',m220:'mouse',tws53:'tws',
+ 'shirt-oversize':'tops','jeans-straight':'bottoms','sneaker-basic':'casual',
+ 'helmet-half':'motorcycle-gear','phone-holder-motor':'motorcycle-accessories','raincoat-set':'motorcycle-gear',
+ 'rice-cooker':'kitchen','storage-box':'storage','sunscreen-spf50':'skincare',
+ 'yoga-mat':'yoga','dumbbell-2kg':'fitness','baby-bottle':'feeding','diaper-bag':'bags',
+ 'coffee-beans':'coffee','tumbler-steel':'drinkware'
+};
+products.forEach(p=>{p.subcategory=subcategoryByGroup[p.group]||'other';p.subcategoryLabel=subcategoryLabels[p.category]?.[p.subcategory]||'Lainnya';});
+function syncSubcategories(){
+ const category=el('category').value,select=el('subcategory'),options=subcategoryLabels[category]||{};
+ select.replaceChildren();
+ const all=document.createElement('option');all.value='all';all.textContent=category==='all'?'Pilih kategori untuk subkategori':'Semua subkategori';select.append(all);
+ Object.entries(options).forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option);});
+ select.value='all';select.disabled=category==='all'||Object.keys(options).length===0;
+}
+// Kontrak data live mendatang (belum diimplementasikan; menunggu backend tepercaya):
+// product_price, shipping_cost (nullable), service_fee (nullable), other_fees (nullable),
+// cashback_estimate, cashback_validated, source_timestamp, identity_confidence.
+// Catatan arsitektur produksi:
+// 1. TRUSTED VERIFICATION: frontend tidak boleh memercayai string verification.source / verification.verifiedAt
+//    dari payload mentah. Status verified hanya sah jika diterbitkan oleh pipeline backend tepercaya.
+// 2. CANONICAL ID vs GTIN:
+//    - canonicalId: ID internal yang diterbitkan FixKembalian setelah resolusi identitas & varian oleh backend.
+//    - gtin: kode perdagangan (EAN/UPC/ISBN) yang berguna sebagai sinyal pencocokan awal, namun belum tentu
+//      membedakan seluruh varian; identitas varian & atribut wajib tetap harus cocok.
+const isNonEmptyString=v=>typeof v==='string'&&v.trim().length>0;
+const isPlainObject=v=>Boolean(v)&&typeof v==='object'&&!Array.isArray(v);
+const isValidAttrValue=v=>isNonEmptyString(v)||(typeof v==='number'&&Number.isFinite(v))||typeof v==='boolean';
+const normalizeAttributes=attributes=>{
+ if(!isPlainObject(attributes))return null;
+ const entries=Object.entries(attributes);
+ if(!entries.length)return null;
+ const normalized=[];
+ for(const [k,v] of entries){
+  // Tolak seluruh identitas jika ada satu pun key/value atribut yang kosong, objek, array, atau NaN/Infinity.
+  if(!isNonEmptyString(k)||!isValidAttrValue(v))return null;
+  normalized.push([k.trim().toLowerCase(),typeof v==='string'?v.trim().toLowerCase():String(v)]);
+ }
+ return normalized.sort(([a],[b])=>a.localeCompare(b));
+};
+const hasCompleteIdentity=p=>{
+ if(!isPlainObject(p)||!isPlainObject(p.identity))return false;
+ const {brand,model,variant,attributes}=p.identity;
+ return isNonEmptyString(brand)&&isNonEmptyString(model)&&isNonEmptyString(variant)&&normalizeAttributes(attributes)!==null;
+};
+const buildDemoIdentityKey=p=>{
+ if(!hasCompleteIdentity(p))return null;
+ const attrs=normalizeAttributes(p.identity.attributes);
+ if(!attrs)return null;
+ return JSON.stringify([
+  'demo',
+  p.identity.brand.trim().toLowerCase(),
+  p.identity.model.trim().toLowerCase(),
+  p.identity.variant.trim().toLowerCase(),
+  attrs
+ ]);
+};
+const verifiedIdentityFor=()=>{
+ // Di prototipe frontend statis ini, belum ada verifikasi backend tepercaya.
+ // Sengaja mengembalikan null agar klaim field verification/identityConfidence dari client tidak pernah dianggap sah.
+ return null;
+};
+const demoIdentityFor=p=>{
+ // Khusus simulasi sandbox: tidak membuktikan kesetaraan produk lintas seller di produksi.
+ if(p?.sourceType!=='illustrative'||p?.identityConfidence!=='illustrative')return null;
+ return buildDemoIdentityKey(p);
+};
+const sameVariant=(a,b)=>{
+ const va=verifiedIdentityFor(a),vb=verifiedIdentityFor(b);
+ if(va&&vb)return va===vb;
+ const da=demoIdentityFor(a),db=demoIdentityFor(b);
+ return Boolean(da&&db&&da===db);
+};
+// Freshness is derived only from source-provided timestamps; never invent an update time.
+const freshnessFor=p=>{
+ if(p.sourceType==='illustrative')return {label:'Data ilustrasi · bukan harga live',state:'demo'};
+ if(!p.observedAt)return {label:'Waktu pembaruan tidak tersedia',state:'unknown'};
+ const observed=Date.parse(p.observedAt);
+ if(!Number.isFinite(observed))return {label:'Waktu pembaruan tidak tersedia',state:'unknown'};
+ const age=Date.now()-observed;
+ if(age<0)return {label:'Waktu sumber tidak valid',state:'unknown'};
+ if(p.expiresAt&&Date.now()>Date.parse(p.expiresAt))return {label:'Data kedaluwarsa',state:'stale'};
+ if(age>24*60*60*1000)return {label:'Data lama · diperbarui '+new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short'}).format(observed),state:'stale'};
+ return {label:'Diperbarui '+new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short'}).format(observed),state:'fresh'};
+};
+// Skema pembagian: buyer menerima 30% dari komisi affiliate aktual yang diterima dan divalidasi.
+const indicativeCashbackLabel='30% dari komisi affiliate';
+let activeQuery='',activeGroup=null,lastView='grid';
+const el=id=>document.getElementById(id);
+function matches(p,q){if(!q)return true;const terms=q.toLowerCase().normalize('NFKC').split(/\s+/).filter(Boolean);const hay=[p.name,p.category,p.subcategoryLabel,...p.aliases].join(' ').toLowerCase();return terms.every(t=>hay.includes(t));}
+function search(query){activeQuery=String(query||'').trim();el('query').value=activeQuery;el('detail').classList.add('hidden');render();el('products').scrollIntoView({behavior:'smooth',block:'start'});}
+function productCard(p){const card=document.createElement('article');card.className='product';const thumb=document.createElement('div');thumb.className='thumb';thumb.textContent=p.icon;const body=document.createElement('div');body.className='body';
+const meta=document.createElement('div');meta.className='meta';const market=document.createElement('span');market.className='market';market.textContent=p.market;const rating=document.createElement('span');rating.textContent='★ '+p.rating;const category=document.createElement('span');category.textContent=(p.categoryLabel||categoryNames[p.category]||p.category)+' · '+p.subcategoryLabel;meta.append(market,category,rating);
+const name=document.createElement('div');name.className='name';name.textContent=p.name;const freshness=document.createElement('div');freshness.className='muted';freshness.textContent=freshnessFor(p).label;const variant=document.createElement('div');variant.className='muted';variant.textContent='Varian: '+p.identity.variant;const price=document.createElement('div');price.className='price';price.textContent=money(p.price);const cb=document.createElement('div');cb.className='cashback';const cbLabel=document.createElement('small');cbLabel.textContent='BAGIAN CASHBACK UNTUK KAMU';const cbValue=document.createElement('strong');cbValue.textContent=indicativeCashbackLabel;const cbNote=document.createElement('em');cbNote.textContent='Dari komisi aktual yang diterima & divalidasi';cb.append(cbLabel,cbValue,cbNote);const btn=document.createElement('button');btn.className='btn';btn.textContent='Bandingkan harga';btn.addEventListener('click',()=>showDetail(p.group));
+body.append(meta,name,variant,freshness,price,cb,btn);card.append(thumb,body);return card;}
+function render(){const q=activeQuery;let list=products.filter(p=>matches(p,q)&&(el('category').value==='all'||(el('category').value==='electronics'?['keyboard','mouse','tws'].includes(p.category):p.category===el('category').value))&&(el('market').value==='all'||p.market===el('market').value)&&(el('subcategory').value==='all'||p.subcategory===el('subcategory').value));const sort=el('sort').value;if(sort==='price')list.sort((a,b)=>a.price-b.price);else list.sort((a,b)=>b.relevance-a.relevance);
+el('products').replaceChildren(...list.map(productCard));el('count').textContent='Menampilkan '+list.length+' penawaran'+(el('category').value!=='all'?' dalam kategori '+(categoryNames[el('category').value]||'pilihan'):' lintas kategori')+(q?' untuk “'+q+'”':' lintas marketplace');el('heading').textContent=q?'Hasil pencarian':'Rekomendasi produk';if(!list.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Produk belum ditemukan. Coba kata kunci lain.';el('products').append(empty);}}
+function showDetail(group){
+activeGroup=group;
+const selected=products.find(p=>p.group===group);
+const peers=selected?products.filter(p=>sameVariant(p,selected)):[];
+if(!selected||!peers.length){el('detailTitle').textContent='Produk belum bisa dibandingkan';el('offers').textContent='Identitas model atau varian belum cukup lengkap untuk memastikan produk setara.';el('detail').classList.remove('hidden');return;}
+const lowestListing=Math.min(...peers.map(p=>p.price));
+peers.sort((a,b)=>a.price-b.price);
+el('detailTitle').textContent=peers[0]?.name||'Perbandingan produk';
+const box=el('offers');box.replaceChildren();
+const intro=document.createElement('div');intro.className='notice';intro.textContent='Kamu mendapat 30% dari komisi affiliate yang benar-benar diterima FixKembalian untuk transaksi yang memenuhi syarat. Ini bukan 30% dari harga barang. Nominal hanya dapat dipastikan setelah transaksi terlacak dan komisi diterima serta divalidasi.';box.append(intro);
+const summary=document.createElement('div');summary.className='notice';summary.textContent='Harga listing terendah: '+money(lowestListing)+'. Cashback tidak dikonversi menjadi nominal atau potongan harga sebelum komisi tervalidasi.';box.append(summary);
+el('detail').classList.remove('hidden');el('detail').scrollIntoView({behavior:'smooth',block:'start'});
+peers.forEach(p=>{
+const row=document.createElement('div');row.className='offer'+(p.price===lowestListing?' best':'');
+const left=document.createElement('div');
+const title=document.createElement('h3');title.textContent=p.market;
+const badges=document.createElement('div');badges.className='offer-badges';
+if(p.price===lowestListing){const b=document.createElement('span');b.className='offer-badge';b.textContent='Harga listing terendah';badges.append(b);}
+const price=document.createElement('p');price.textContent='Harga barang: '+money(p.price);const variant=document.createElement('p');variant.textContent='Varian cocok: '+p.identity.variant;const freshness=document.createElement('p');freshness.textContent=freshnessFor(p).label;
+left.append(title,badges,variant,freshness,price);
+const right=document.createElement('div');right.className='offer-right';
+const cashback=document.createElement('div');cashback.className='offer-cashback';
+const cbLabel=document.createElement('small');cbLabel.textContent='BAGIAN CASHBACK UNTUK KAMU';cashback.append(cbLabel);
+const cbValue=document.createElement('b');cbValue.textContent=indicativeCashbackLabel;
+const cbNote=document.createElement('small');cbNote.textContent='Dari komisi aktual yang diterima & divalidasi';cashback.append(cbValue,cbNote);
+const state=document.createElement('span');state.className='status';state.textContent='BELUM DIJAMIN · MENUNGGU VALIDASI';right.append(cashback,state);
+row.append(left,right);box.append(row);
+});
+}
+el('searchForm').addEventListener('submit',e=>{e.preventDefault();search(el('query').value);});
+document.querySelectorAll('[data-query]').forEach(b=>b.addEventListener('click',()=>search(b.dataset.query)));document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{el('category').value=b.dataset.category;syncSubcategories();activeQuery='';el('query').value='';el('detail').classList.add('hidden');render();el('products').scrollIntoView({behavior:'smooth',block:'start'});}));
+el('sort').addEventListener('change',render);el('market').addEventListener('change',render);el('category').addEventListener('change',()=>{syncSubcategories();render();});el('subcategory').addEventListener('change',render);el('back').addEventListener('click',()=>{el('detail').classList.add('hidden');el('products').scrollIntoView({behavior:'smooth'});});
+syncSubcategories();
+render();
+</script>
+</body></html>

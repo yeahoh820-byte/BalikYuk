@@ -3,15 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+(() => {
+  const query = new URLSearchParams(window.location.search);
+  const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  const isRecovery = query.get("reset-password") === "1" ||
+    query.get("type") === "recovery" ||
+    hash.get("type") === "recovery";
+  if (isRecovery) document.documentElement.dataset.recoveryMode = "true";
+})();
+</script>
 <meta name="theme-color" content="#159b67">
 <link rel="manifest" href="./manifest.json">
 <title>FixKembalian — Belanja, Cashback Kembali!</title>
-<meta name="description" content="Lihat estimasi cashback dari belanja produk pilihanmu. Nominal aktual mengikuti hasil transaksi dan proses validasi.">
+<meta name="description" content="Dapatkan 30% dari komisi affiliate yang benar-benar diterima dan divalidasi FixKembalian. Bukan 30% dari harga produk.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="FixKembalian — Belanja, Cashback Kembali!">
 <meta property="og:description" content="Estimasi cashback belanja dari komisi affiliate aktual yang berhasil diterima dan divalidasi.">
 <meta name="twitter:card" content="summary">
 <style>
+html[data-recovery-mode="true"] #dashboard,
+html[data-recovery-mode="true"] #welcome,
+html[data-recovery-mode="true"] #guestFeature,
+html[data-recovery-mode="true"] #auth,
+html[data-recovery-mode="true"] #forgotPanel{display:none!important}
+html[data-recovery-mode="true"] #resetPanel{display:block!important}
 :root{--green:#159b67;--green2:#0d8054;--mint:#e9f8f0;--ink:#172b25;--muted:#718078;--line:#e5eee9;--surface:#fff;--bg:#f5faf7;--navy:#102b22;--shadow:0 14px 40px rgba(20,65,45,.08)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -190,6 +206,10 @@ header{padding:8px 2px 22px}
 .auth-secondary{margin-top:12px}
 #forgotPanel,#resetPanel{max-width:480px;margin:28px auto}
 #forgotPanel h2,#resetPanel h2{font-size:24px}
+#resetPanel .reset-password-field{display:flex;align-items:center;gap:8px;margin:0 0 14px}
+#resetPanel .reset-password-field input{flex:1;min-width:0;padding-right:14px}
+#resetPanel .reset-password-field .password-toggle{position:static;transform:none;flex:0 0 44px;width:44px;min-width:44px;height:44px}
+#resetPanel .reset-password-field .password-toggle:hover{transform:none}
 .form-note{font-size:12px;color:var(--muted);line-height:1.6;margin:-6px 0 18px}
 .public-trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .public-trust article{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:18px;padding:17px}
@@ -238,8 +258,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
 <section id="welcome" class="welcome-shell">
   <div class="welcome-hero">
     <div class="pill">CASHBACK DARI KOMISI AFFILIATE</div>
-    <h1>Belanja nyaman,<br>cashback kembali.</h1>
-    <p>Belanja lewat FixKembalian dan dapatkan kesempatan menerima cashback. Lihat estimasinya, lalu pantau saldo setelah transaksi divalidasi.</p>
+    <h1>Belanja nyaman,<br>30% komisi balik ke kamu!</h1>
+    <p>Kamu berhak mendapat 30% dari komisi affiliate yang benar-benar diterima FixKembalian. Pantau cashback setelah transaksi dan komisi berhasil divalidasi.</p>
     <div class="hero-actions">
       <button onclick="showAuth('signup')">Buat akun <span aria-hidden="true">→</span></button>
       <button class="secondary" onclick="showAuth('login')">Masuk</button>
@@ -247,13 +267,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
     <div class="welcome-footnote">Transparan · Tanpa janji cashback tetap</div>
   </div>
   <div class="public-trust" aria-label="Prinsip FixKembalian">
-    <article><strong>Berbasis komisi aktual</strong><p>Cashback berasal dari komisi affiliate yang benar-benar diterima.</p></article>
+    <article><strong>30% komisi untuk kamu</strong><p>Kamu menerima 30% dari komisi affiliate aktual yang berhasil diterima dan divalidasi.</p></article>
     <article><strong>Melalui proses validasi</strong><p>Saldo baru bertambah setelah transaksi dan komisi diperiksa.</p></article>
     <article><strong>Tanpa janji berlebihan</strong><p>Nominal dapat berbeda sesuai produk, promo, dan hasil transaksi.</p></article>
   </div>
   <div class="feature-heading"><strong>Jelajahi FixKembalian</strong><span class="small">Pilih fitur untuk melihat detail</span></div>
   <div class="feature-menu">
-    <button class="feature-button" onclick="showGuestFeature('products')"><span class="feature-symbol">⌕</span><span><strong>Produk</strong><small>Temukan barang pilihan</small></span><b>›</b></button>
+    <button class="feature-button" onclick="window.location.href='./catalog-demo.html'"><span class="feature-symbol">⌕</span><span><strong>Katalog</strong><small>Cari &amp; bandingkan produk</small></span><b>›</b></button>
     <button class="feature-button" onclick="showGuestFeature('cashback')"><span class="feature-symbol">↩</span><span><strong>Cashback</strong><small>Lihat cara saldo bertambah</small></span><b>›</b></button>
     <button class="feature-button" onclick="showGuestFeature('wallet')"><span class="feature-symbol">▣</span><span><strong>Dompet</strong><small>Saldo dan penarikan</small></span><b>›</b></button>
     <button class="feature-button" onclick="showGuestFeature('how')"><span class="feature-symbol">ⓘ</span><span><strong>Cara kerja</strong><small>4 langkah sederhana</small></span><b>›</b></button>
@@ -263,7 +283,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
     <p class="faq-intro">Biar jelas sebelum kamu mulai menggunakan FixKembalian.</p>
     <details>
       <summary>Berapa estimasi cashback yang bisa didapat?</summary>
-      <p>Nominal cashback berbeda-beda untuk setiap produk dan transaksi. FixKembalian membagikan 30% dari komisi affiliate yang benar-benar diterima dan divalidasi. Estimasi terhadap harga produk hanya dapat ditampilkan jika tersedia data komisi yang terverifikasi. Jika transaksi tidak terlacak atau tidak menghasilkan komisi, tidak ada cashback.</p>
+      <p>Kamu mendapatkan 30% dari komisi affiliate yang benar-benar diterima dan divalidasi FixKembalian. Ini bukan 30% dari harga produk. Nominalnya berbeda untuk setiap produk dan transaksi. Jika transaksi tidak terlacak atau tidak menghasilkan komisi, tidak ada cashback.</p>
     </details>
     <details>
       <summary>Bagaimana cara mendapatkan cashback?</summary>
@@ -313,14 +333,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
 <section id="auth" class="card hidden">
   <h2 id="authTitle">Masuk FixKembalian</h2>
   <form id="authForm">
-    <div id="nameField" class="hidden"><label for="name">Nama lengkap</label><input id="name" placeholder="Nama kamu" autocomplete="name"></div>
+    <div id="nameField" class="hidden"><label for="name">Nama panggilan</label><input id="name" placeholder="Mau dipanggil apa?" autocomplete="nickname"></div>
     <label for="email">Email</label><input id="email" type="email" required autocomplete="email" placeholder="nama@email.com">
     <label for="password">Password</label>
     <div class="password-field">
       <input id="password" type="password" minlength="8" required autocomplete="current-password" placeholder="Minimal 8 karakter">
-      <button class="password-toggle" id="toggleLoginPassword" type="button" aria-label="Tampilkan password" aria-pressed="false" title="Tampilkan password" onclick="toggleLoginPassword()">
-        <svg class="eye-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-        <svg class="eye-off-icon hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.1 3.8"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/></svg>
+      <button class="password-toggle" id="toggleLoginPassword" type="button" aria-label="Tampilkan password" aria-pressed="false" title="Tampilkan password">
+        <svg class="eye-icon hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg class="eye-off-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.1 3.8"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/></svg>
       </button>
     </div>
     <div id="forgotLink" class="auth-help"><button type="button" onclick="showForgotPassword()">Lupa password?</button></div>
@@ -347,9 +367,15 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
   <p>Gunakan password baru yang kuat dan mudah kamu ingat.</p>
   <form id="resetForm">
     <label for="newPassword">Password baru</label>
-    <input id="newPassword" type="password" minlength="8" required autocomplete="new-password" placeholder="Minimal 8 karakter">
+    <div class="reset-password-field">
+      <input id="newPassword" type="password" minlength="8" required autocomplete="new-password" placeholder="Minimal 8 karakter">
+      <button class="password-toggle" id="toggleNewPassword" type="button" aria-label="Tampilkan password" aria-pressed="false" title="Tampilkan password"><svg class="eye-icon hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.1 3.8"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/></svg></button>
+    </div>
     <label for="confirmPassword">Ulangi password baru</label>
-    <input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password" placeholder="Ketik ulang password">
+    <div class="reset-password-field">
+      <input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password" placeholder="Ketik ulang password">
+      <button class="password-toggle" id="toggleConfirmPassword" type="button" aria-label="Tampilkan password" aria-pressed="false" title="Tampilkan password"><svg class="eye-icon hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.1 3.8"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/></svg></button>
+    </div>
     <button id="resetBtn" type="submit">Simpan password baru</button>
   </form>
 </section>
@@ -358,7 +384,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
   <div class="app-topline"><div><div class="small">FIXKEMBALIAN MEMBER</div><strong id="pageHeading">Ringkasan</strong></div><button class="secondary compact-logout" onclick="logout()">Keluar</button></div>
   <nav class="dashboard-nav" aria-label="Navigasi utama">
     <button class="nav-item active" data-page="home" onclick="showDashboardPage('home')"><span>⌂</span>Beranda</button>
-    <button class="nav-item" data-page="products" onclick="showDashboardPage('products')"><span>⌕</span>Produk</button>
+    <button class="nav-item" data-page="catalog" onclick="showDashboardPage('catalog')"><span>⌕</span>Katalog</button>
+    <button class="nav-item" data-page="products" onclick="showDashboardPage('products')"><span>▤</span>Pengajuan</button>
     <button class="nav-item" data-page="history" onclick="showDashboardPage('history')"><span>↩</span>Cashback</button>
     <button class="nav-item" data-page="wallet" onclick="showDashboardPage('wallet')"><span>▣</span>Dompet</button>
     <button class="nav-item hidden" id="adminNavBtn" data-page="admin" onclick="showDashboardPage('admin')"><span>⚙</span>Admin</button>
@@ -378,16 +405,66 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
     <div class="cashback-rate">
       <span>PEMBAGIAN CASHBACK</span>
       <strong>30% dari komisi affiliate</strong>
-      <small>Bagian buyer dari komisi yang benar-benar diterima FixKembalian</small>
+      <small>30% untuk pembeli · 70% untuk platform dari komisi aktual</small>
     </div>
-    <p class="cashback-footnote">Cashback dihitung sebesar 30% dari komisi affiliate aktual untuk transaksi yang memenuhi syarat. Estimasi persentase terhadap harga produk belum ditampilkan sampai data komisi produk tersedia. Cashback masuk ke saldo setelah komisi diterima dan divalidasi.</p>
+    <p class="cashback-footnote">Kamu mendapat 30% dari komisi affiliate yang benar-benar diterima FixKembalian. Bukan 30% dari harga barang. Cashback masuk ke saldo setelah transaksi terlacak dan komisi diterima serta divalidasi.</p>
   </div>
+  </section>
+
+  <section class="app-page hidden" id="page-catalog" aria-label="Katalog">
+    <style id="catalog-page-styles">
+#page-catalog{--g:#059669;--gd:#047857;--mint:#ecfdf5;--bg:#f8fafc;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--white:#fff}
+#page-catalog *{box-sizing:border-box}#page-catalog{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+#page-catalog button,#page-catalog input,#page-catalog select{font:inherit}#page-catalog button{cursor:pointer}#page-catalog .demo{padding:9px 14px;text-align:center;background:#0f172a;color:#e2e8f0;font-size:12px}#page-catalog .demo b{color:#6ee7b7}
+#page-catalog .wrap{max-width:1100px;margin:auto;padding:20px 18px 70px}#page-catalog .top{display:flex;align-items:center;gap:14px;margin-bottom:28px}#page-catalog .brand{font-weight:850;font-size:23px;letter-spacing:-1px}#page-catalog .brand span{color:var(--g)}#page-catalog .tag{margin-left:auto;color:var(--muted);font-size:12px}
+#page-catalog .hero{background:linear-gradient(135deg,#e9fbf2,#fff);border:1px solid #d1fae5;border-radius:24px;padding:30px;margin-bottom:25px}#page-catalog .hero h1{font-size:clamp(27px,5vw,42px);letter-spacing:-1.5px;margin:0 0 9px}#page-catalog .hero p{color:var(--muted);margin:0 0 20px;line-height:1.6}
+#page-catalog .search{display:flex;gap:9px;background:white;border:1px solid var(--line);padding:7px;border-radius:15px;max-width:720px}#page-catalog .search input{min-width:0;flex:1;border:0;outline:0;padding:10px}#page-catalog .btn{border:0;border-radius:11px;background:var(--g);color:white;font-weight:700;padding:11px 17px}#page-catalog .btn:hover{background:var(--gd)}#page-catalog .btn.secondary{background:var(--mint);color:var(--gd)}
+#page-catalog .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}#page-catalog .chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 11px;color:#475569;font-size:12px}
+#page-catalog .head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:26px 0 13px}#page-catalog .head h2{font-size:19px;margin:0 0 5px}#page-catalog .sub{font-size:12px;color:var(--muted);margin:0}#page-catalog .toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#page-catalog .control{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;color:var(--ink);font-size:13px}
+#page-catalog .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}#page-catalog .product{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column;min-width:0}#page-catalog .product:hover{border-color:#6ee7b7}#page-catalog .thumb{height:150px;display:grid;place-items:center;background:linear-gradient(145deg,#f1f5f9,#ecfdf5);font-size:47px}#page-catalog .body{padding:13px;display:flex;flex-direction:column;flex:1}#page-catalog .meta{display:flex;justify-content:space-between;gap:5px;align-items:center;font-size:11px;color:var(--muted)}#page-catalog .market{font-weight:700;color:#475569}#page-catalog .name{font-size:13px;line-height:1.4;min-height:37px;margin:9px 0}#page-catalog .price{font-weight:850;font-size:17px;font-variant-numeric:tabular-nums}#page-catalog .muted{font-size:11px;color:var(--muted);margin-top:4px}#page-catalog .total{display:none}#page-catalog .cashback{margin-top:10px;padding:10px 11px;border-radius:11px;background:var(--mint);color:var(--gd);text-align:left;border:1px solid #a7f3d0}#page-catalog .cashback small{display:block;font-size:10px;font-weight:800;letter-spacing:.45px;text-transform:uppercase;opacity:.85}#page-catalog .cashback strong{display:block;font-size:19px;line-height:1.25;margin-top:2px;font-variant-numeric:tabular-nums}#page-catalog .cashback em{display:block;font-size:10px;font-style:normal;font-weight:500;margin-top:2px;color:#477963}#page-catalog .cashback .ratio{display:inline-flex;align-items:center;margin-top:7px;padding:3px 7px;border-radius:99px;background:#d1fae5;color:#065f46;font-size:10px;font-weight:800}#page-catalog .product .btn{margin-top:10px;width:100%;font-size:12px;padding:9px}
+#page-catalog .status{display:inline-block;border-radius:99px;padding:5px 8px;background:#f1f5f9;color:#475569;font-size:10px;font-weight:700}#page-catalog .section{margin-top:26px}#page-catalog .hidden{display:none!important}#page-catalog .notice{padding:13px 15px;border:1px solid #fde68a;background:#fffbeb;border-radius:12px;color:#92400e;font-size:12px;line-height:1.5;margin:14px 0}
+#page-catalog .offer{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0}#page-catalog .offer.best{border-color:#34d399;background:#f0fdf4}#page-catalog .offer-badges{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}#page-catalog .offer-badge{display:inline-flex;padding:4px 7px;border-radius:99px;background:#e8f7ee;color:#14764d;font-size:9px;font-weight:800}#page-catalog .effective-price{margin-top:8px;font-size:11px;color:#365746}#page-catalog .effective-price strong{display:block;font-size:15px;color:#0d8054}#page-catalog .offer h3{font-size:13px;margin:0 0 6px}#page-catalog .offer p{font-size:11px;color:var(--muted);margin:4px 0}#page-catalog .offer-right{text-align:right;min-width:140px}#page-catalog .offer-right strong{display:block;font-size:16px}#page-catalog .offer-cashback{background:var(--mint);border:1px solid #a7f3d0;border-radius:11px;padding:9px 10px;color:var(--gd);margin-bottom:8px}#page-catalog .offer-cashback small{display:block;font-size:9px;font-weight:800;letter-spacing:.4px}#page-catalog .offer-cashback b{display:block;font-size:17px;font-variant-numeric:tabular-nums}#page-catalog .offer-total-label{font-size:10px;color:var(--muted);font-weight:600}#page-catalog .empty{padding:32px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:16px;color:var(--muted)}
+#page-catalog footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;color:var(--muted);font-size:11px;line-height:1.6}#page-catalog footer a,#page-catalog .tag a{color:var(--gd);text-decoration:none;font-weight:700}
+#page-catalog .catalog-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-around;gap:2px;padding:8px max(6px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);backdrop-filter:blur(16px);box-shadow:0 -8px 24px rgba(15,50,34,.08)}
+#page-catalog .catalog-bottom-nav a{display:flex;flex:1;min-width:0;align-items:center;justify-content:center;flex-direction:column;gap:3px;padding:7px 3px;border-radius:12px;background:transparent;color:#74837a;font-size:10px;font-weight:750;text-decoration:none;white-space:nowrap}
+#page-catalog .catalog-bottom-nav a.active{background:var(--mint);color:var(--gd)}
+#page-catalog .catalog-bottom-nav a span{font-size:19px;line-height:1}
+#page-catalog{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+
+@media(max-width:800px){#page-catalog .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){#page-catalog .wrap{padding:14px 12px 55px}#page-catalog .hero{padding:22px 17px}#page-catalog .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#page-catalog .thumb{height:120px}#page-catalog .body{padding:10px}#page-catalog .name{font-size:12px}#page-catalog .head{align-items:start;flex-direction:column}#page-catalog .offer{align-items:flex-start}#page-catalog .offer-right{min-width:110px}#page-catalog .tag{display:none}}
+
+#page-catalog .search-hint{max-width:720px;margin:8px 2px 0;color:var(--muted);font-size:11px;line-height:1.45}
+#page-catalog .market-shortcuts{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 8px;margin:0 0 13px;scrollbar-width:thin}
+#page-catalog .market-chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;color:#475569;font-size:12px;font-weight:700}
+#page-catalog .market-chip.active{border-color:#6ee7b7;background:var(--mint);color:var(--gd)}
+#page-catalog .quick-guide{display:flex;flex-direction:column;gap:5px;padding:13px 15px;margin:0 0 20px;border-radius:14px;background:linear-gradient(110deg,#effcf5,#f8fafc);border:1px solid #d1fae5;color:#14532d;font-size:13px}
+#page-catalog .quick-guide span{font-size:11px;color:#477963;line-height:1.5}
+#page-catalog .favorite-filter{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;color:#475569;font-size:12px;font-weight:750;white-space:nowrap}
+#page-catalog .favorite-filter.active{background:#fff1f2;border-color:#fecdd3;color:#be123c}
+#page-catalog .favorite-filter span{display:inline-flex;min-width:19px;justify-content:center;margin-left:4px;padding:2px 5px;border-radius:99px;background:#f1f5f9;font-size:10px}
+#page-catalog .thumb{position:relative}
+#page-catalog .favorite-button{position:absolute;top:8px;right:8px;width:31px;height:31px;border:1px solid #e2e8f0;border-radius:50%;background:rgba(255,255,255,.94);color:#64748b;font-size:18px;line-height:1;display:grid;place-items:center}
+#page-catalog .favorite-button.active{color:#e11d48;background:#fff1f2;border-color:#fecdd3}
+@media(max-width:560px){#page-catalog .quick-guide span{max-width:100%}#page-catalog .favorite-filter{align-self:flex-start}}
+</style>
+    <div class="demo"><b>PROTOTIPE DATA DEMO</b> — Harga, ongkir, rating, dan estimasi cashback hanya ilustrasi; belum terhubung ke marketplace.</div>
+<div class="wrap">
+<header class="top"><a class="brand" href="./">Fix<span>Kembalian</span></a><div class="tag"><a href="./">Kembali ke Beranda</a></div></header>
+<section class="hero"><h1>Cari produk, temukan cashback-nya.</h1><p>FixKembalian membantu kamu membandingkan penawaran lintas marketplace sekaligus melihat estimasi cashback yang bisa kamu dapatkan. Belanja cerdas, cashback jangan kelewat.</p>
+<form class="search" id="searchForm"><input id="query" type="search" aria-label="Cari produk atau tempel link" placeholder="Cari produk atau tempel link marketplace..." autocomplete="off"><button class="btn" id="searchButton">Cari produk</button></form><p class="search-hint" id="searchFeedback" aria-live="polite">Ketik nama produk atau tempel link marketplace. Untuk prototipe ini, pencarian link belum aktif.</p>
+<div class="chips"><button class="chip" data-category="fashion">👕 Pakaian</button><button class="chip" data-category="automotive">🏍️ Otomotif</button><button class="chip" data-category="home">🏠 Rumah tangga</button><button class="chip" data-category="beauty">✨ Kecantikan</button><button class="chip" data-category="sports">⚽ Olahraga</button><button class="chip" data-category="baby">🧸 Ibu &amp; anak</button><button class="chip" data-category="daily">🛒 Harian</button><button class="chip" data-category="all">Semua kategori</button></div></section><div class="market-shortcuts" aria-label="Pilih marketplace"><button class="market-chip active" data-market-filter="all">🛍️ Semua</button><button class="market-chip" data-market-filter="Shopee">🧡 Shopee</button><button class="market-chip" data-market-filter="Tokopedia">🟢 Tokopedia</button><button class="market-chip" data-market-filter="Lazada">🔵 Lazada</button><button class="market-chip" data-market-filter="TikTok Shop">🎵 TikTok Shop</button><button class="market-chip" data-market-filter="Blibli">🔷 Blibli</button></div><div class="quick-guide"><strong>Belanja lebih cermat, gampang kok!</strong><span>① Cari produk &nbsp; ② Bandingkan penawaran &nbsp; ③ Pilih yang paling cocok</span></div>
+<div class="head"><div><h2 id="heading">Rekomendasi produk</h2><p class="sub" id="count">Pilihan demo dari beberapa marketplace</p></div><button class="favorite-filter" id="favoritesToggle" type="button" aria-pressed="false">♡ Favorit <span id="favoriteCount">0</span></button><div class="toolbar"><select class="control" id="sort" aria-label="Urutkan"><option value="relevance">Paling relevan</option><option value="price">Harga barang termurah</option></select><select class="control" id="category" aria-label="Filter kategori"><option value="all">Semua kategori</option><option value="electronics">Elektronik</option><option value="fashion">Pakaian</option><option value="footwear">Sepatu</option><option value="automotive">Otomotif</option><option value="home">Rumah tangga</option><option value="beauty">Kecantikan</option><option value="sports">Olahraga</option><option value="baby">Ibu &amp; anak</option><option value="daily">Kebutuhan harian</option></select><select class="control" id="subcategory" aria-label="Filter subkategori" disabled><option value="all">Semua subkategori</option></select><select class="control" id="market" aria-label="Filter marketplace"><option value="all">Semua marketplace</option><option>Shopee</option><option>Tokopedia</option><option>Lazada</option><option>TikTok Shop</option><option>Blibli</option></select></div></div>
+<div class="notice"><strong>30% komisi affiliate balik ke kamu.</strong> FixKembalian membagikan 30% dari komisi affiliate yang benar-benar diterima dan divalidasi. Ini bukan 30% dari harga produk. Nominal mengikuti komisi aktual tiap transaksi.</div>
+<div id="products" class="grid" aria-live="polite"></div>
+<section id="detail" class="section hidden"><div class="head"><div><h2 id="detailTitle">Bandingkan produk</h2><p class="sub">Penawaran untuk model yang sama dalam data demo.</p></div><button class="btn secondary" id="back">← Kembali</button></div><div id="offers"></div></section>
+<footer>FixKembalian adalah konsep platform pembanding independen. Nama marketplace hanya ditampilkan sebagai label teks dalam data ilustrasi. Belum ada kemitraan, feed produk, harga live, kalkulasi komisi affiliate real-time, tautan affiliate, atau transaksi yang diproses pada prototipe ini.<br><br>Navigasi dan informasi kebijakan tersedia melalui halaman utama FixKembalian.</footer>
+</div>
   </section>
   <section class="app-page hidden" id="page-products">
   <div class="card" id="productCard">
     <h2>Ajukan produk pilihanmu</h2>
-    <p>Temukan produk di Shopee, lalu kirim link-nya. Admin akan memeriksa dan menyiapkan link belanja.</p>
-    <form id="productForm"><label>Link produk Shopee</label><input id="productUrl" type="url" placeholder="https://shopee.co.id/..." required><button id="productBtn" type="submit">Kirim pengajuan produk</button></form>
+    <p>Tempel link produk Shopee. FixKembalian akan memvalidasi dan membuat link affiliate secara otomatis.</p>
+    <form id="productForm"><label>Link produk Shopee</label><input id="productUrl" type="url" placeholder="https://shopee.co.id/..." required><button id="productBtn" type="submit">Ajukan &amp; Buat Link Otomatis</button></form>
     <div class="notice">Pengajuan belum menjamin cashback. Cashback hanya diberikan jika komisi affiliate berhasil diverifikasi.</div>
   </div>
   <div class="card" id="myProductsCard">
@@ -442,8 +519,199 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
 </section>
 
 <div id="message" class="notice hidden"></div>
-<footer class="small">FixKembalian Beta · Layanan affiliate independen, bukan bagian resmi dari Shopee · Cashback mengikuti komisi aktual yang tervalidasi · Bantuan: <a href="mailto:fixkembalian@gmail.com">FixKembalian Team</a>.</footer>
+<footer class="small">FixKembalian Beta · Cari produk dari berbagai marketplace, belanja lebih cermat, cashback balik ke lu! · Cashback mengikuti komisi aktual yang sudah tervalidasi · Butuh bantuan? <a href="mailto:fixkembalian@gmail.com">Hubungi FixKembalian Team</a>.</footer>
 </main>
+<script>
+(() => {
+"use strict";
+'use strict';
+const money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+const products=[
+{id:'kb1',group:'km88',sourceType:'illustrative',observedAt:null,expiresAt:null,identity:{brand:'Generic',model:'KM-88',variant:'Bluetooth slim rechargeable',attributes:{layout:'mini',connectivity:'bluetooth',power:'rechargeable'}},identityConfidence:'illustrative',name:'Keyboard Mini Wireless KM-88 Bluetooth Slim Rechargeable',category:'keyboard',aliases:['keyboard mini','keyboard bluetooth','keyboard wireless'],price:26000,commission:6000,market:'Shopee',rating:4.8,relevance:98,popular:95,icon:'⌨️'},
+{id:'kb2',group:'km88',sourceType:'illustrative',observedAt:null,expiresAt:null,identity:{brand:'Generic',model:'KM-88',variant:'Bluetooth slim rechargeable',attributes:{layout:'mini',connectivity:'bluetooth',power:'rechargeable'}},identityConfidence:'illustrative',name:'Keyboard Mini Wireless KM-88 Bluetooth Slim Rechargeable',category:'keyboard',aliases:['keyboard mini','keyboard bluetooth','keyboard wireless'],price:31000,commission:7000,market:'Tokopedia',rating:4.9,relevance:96,popular:92,icon:'⌨️'},
+{id:'kb3',group:'km88',sourceType:'illustrative',observedAt:null,expiresAt:null,identity:{brand:'Generic',model:'KM-88',variant:'Bluetooth slim rechargeable',attributes:{layout:'mini',connectivity:'bluetooth',power:'rechargeable'}},identityConfidence:'illustrative',name:'Keyboard Mini Wireless KM-88 Bluetooth Slim Rechargeable',category:'keyboard',aliases:['keyboard mini','keyboard bluetooth','keyboard wireless'],price:29000,commission:5000,market:'Lazada',rating:4.7,relevance:93,popular:84,icon:'⌨️'},
+{id:'kb4',group:'km88',sourceType:'illustrative',observedAt:null,expiresAt:null,identity:{brand:'Generic',model:'KM-88',variant:'Bluetooth slim rechargeable',attributes:{layout:'mini',connectivity:'bluetooth',power:'rechargeable'}},identityConfidence:'illustrative',name:'Keyboard Mini Wireless KM-88 Bluetooth Slim Rechargeable',category:'keyboard',aliases:['keyboard mini','keyboard bluetooth','keyboard wireless'],price:33000,commission:8000,market:'TikTok Shop',rating:4.6,relevance:89,popular:80,icon:'⌨️'},
+{id:'ms1',group:'m220',sourceType:'illustrative',observedAt:null,expiresAt:null,identity:{brand:'Generic',model:'M220',variant:'2.4GHz silent click',attributes:{connectivity:'2.4ghz wireless',click:'silent',shape:'ergonomic'}},identityConfidence:'illustrative',name:'Mouse Wireless Silent Click 2.4GHz Ergonomic M220',category:'mouse',aliases:['mouse wireless','mouse silent','mouse tanpa kabel'],price:38000,commission:8300,market:'Tokopedia',rating:4.9,relevance:91,popular:96,icon:'🖱️'},
+{id:'ms2',group:'m220',sourceType:'illustrative',observedAt:null,expiresAt:null,identity:{brand:'Generic',model:'M220',variant:'2.4GHz silent click',attributes:{connectivity:'2.4ghz wireless',click:'silent',shape:'ergonomic'}},identityConfidence:'illustrative',name:'Mouse Wireless Silent Click 2.4GHz Ergonomic M220',category:'mouse',aliases:['mouse wireless','mouse silent','mouse tanpa kabel'],price:35000,commission:6700,market:'Shopee',rating:4.8,relevance:88,popular:90,icon:'🖱️'},
+{id:'ms3',group:'m220',sourceType:'illustrative',observedAt:null,expiresAt:null,identity:{brand:'Generic',model:'M220',variant:'2.4GHz silent click',attributes:{connectivity:'2.4ghz wireless',click:'silent',shape:'ergonomic'}},identityConfidence:'illustrative',name:'Mouse Wireless Silent Click 2.4GHz Ergonomic M220',category:'mouse',aliases:['mouse wireless','mouse silent','mouse tanpa kabel'],price:37000,commission:null,market:'Lazada',rating:4.7,relevance:85,popular:86,icon:'🖱️'},
+{id:'tw1',group:'tws53',sourceType:'illustrative',observedAt:null,expiresAt:null,identity:{brand:'Generic',model:'TWS',variant:'Bluetooth 5.3 earbuds',attributes:{bluetooth:'5.3',form:'in-ear',bundle:'single pair'}},identityConfidence:'illustrative',name:'TWS Bluetooth 5.3 Earbuds Bass Stereo Low Latency',category:'tws',aliases:['tws','earbuds','earphone bluetooth','headset bluetooth'],price:89000,commission:20670,market:'Shopee',rating:4.8,relevance:90,popular:99,icon:'🎧'},
+{id:'tw2',group:'tws53',sourceType:'illustrative',observedAt:null,expiresAt:null,identity:{brand:'Generic',model:'TWS',variant:'Bluetooth 5.3 earbuds',attributes:{bluetooth:'5.3',form:'in-ear',bundle:'single pair'}},identityConfidence:'illustrative',name:'TWS Bluetooth 5.3 Earbuds Bass Stereo Low Latency',category:'tws',aliases:['tws','earbuds','earphone bluetooth','headset bluetooth'],price:94000,commission:19330,market:'Blibli',rating:4.9,relevance:86,popular:82,icon:'🎧'}
+];
+// Additional illustrative catalog: every offer is explicitly demo data, not a live marketplace listing.
+const categoryNames={keyboard:'Elektronik',mouse:'Elektronik',tws:'Elektronik',fashion:'Pakaian',footwear:'Sepatu',automotive:'Otomotif',home:'Rumah tangga',beauty:'Kecantikan',sports:'Olahraga',baby:'Ibu & anak',daily:'Kebutuhan harian'};
+const addDemoGroup=({group,category,name,model,variant,attributes,aliases,icon,prices,commissions})=>{
+ const markets=['Shopee','Tokopedia','Lazada'];
+ prices.forEach((price,i)=>products.push({
+  id:group+'-'+(i+1),group,sourceType:'illustrative',observedAt:null,expiresAt:null,
+  identity:{brand:'Generic',model,variant,attributes},identityConfidence:'illustrative',
+  name,category,categoryLabel:categoryNames[category]||category,aliases,price,commission:commissions[i],
+  market:markets[i],rating:[4.8,4.7,4.9][i],relevance:88-i,popular:80-i,icon
+ }));
+};
+addDemoGroup({group:'shirt-oversize',category:'fashion',name:'Kaos Oversize Unisex Cotton Combed 24s',model:'OS-24',variant:'Cotton combed 24s · hitam · ukuran L',attributes:{material:'cotton combed 24s',color:'hitam',size:'L',fit:'oversize'},aliases:['kaos','kaos pria','kaos wanita','oversize','baju','pakaian'],icon:'👕',prices:[59000,62000,57000],commissions:[9000,9500,8500]});
+addDemoGroup({group:'jeans-straight',category:'fashion',name:'Celana Jeans Straight Fit Unisex',model:'JF-01',variant:'Denim blue · ukuran 32 · straight fit',attributes:{material:'denim',color:'blue',size:'32',fit:'straight'},aliases:['jeans','celana jeans','celana panjang','fashion'],icon:'👖',prices:[119000,125000,115000],commissions:[18000,19000,17000]});
+addDemoGroup({group:'sneaker-basic',category:'footwear',name:'Sneakers Casual Unisex Sol Karet',model:'SN-100',variant:'Putih · ukuran 42 · sol karet',attributes:{color:'putih',size:'42',sole:'rubber',style:'casual'},aliases:['sepatu','sneakers','sepatu pria','sepatu wanita','sneaker'],icon:'👟',prices:[149000,155000,145000],commissions:[22000,23000,21000]});
+addDemoGroup({group:'helmet-half',category:'automotive',name:'Helm Half Face Harian Visor Bening',model:'HF-01',variant:'Hitam doff · ukuran L · visor bening',attributes:{type:'half face',color:'hitam doff',size:'L',visor:'clear'},aliases:['helm','helm motor','aksesoris motor','otomotif'],icon:'🪖',prices:[135000,142000,139000],commissions:[20000,21000,20500]});
+addDemoGroup({group:'phone-holder-motor',category:'automotive',name:'Holder HP Motor Anti Slip Adjustable',model:'PH-M2',variant:'Clamp handlebar · universal · hitam',attributes:{mount:'handlebar clamp',fit:'universal',color:'black',rotation:'adjustable'},aliases:['holder hp','holder motor','aksesoris motor','otomotif'],icon:'🏍️',prices:[39000,42000,37000],commissions:[7000,7500,6500]});
+addDemoGroup({group:'raincoat-set',category:'automotive',name:'Jas Hujan Setelan Motor Unisex',model:'JR-02',variant:'Setelan · navy · ukuran XL',attributes:{type:'two piece',color:'navy',size:'XL',material:'water resistant'},aliases:['jas hujan','perlengkapan motor','otomotif'],icon:'🌧️',prices:[79000,85000,82000],commissions:[12000,13000,12500]});
+addDemoGroup({group:'rice-cooker',category:'home',name:'Rice Cooker Mini 1 Liter Nonstick',model:'RC-1L',variant:'Kapasitas 1 liter · putih',attributes:{capacity:'1 liter',color:'white',function:'cook warm'},aliases:['rice cooker','magic com','alat dapur','rumah tangga'],icon:'🍚',prices:[159000,165000,155000],commissions:[24000,25000,23000]});
+addDemoGroup({group:'storage-box',category:'home',name:'Kotak Penyimpanan Serbaguna 30 Liter',model:'SB-30',variant:'30 liter · transparan · tutup klip',attributes:{capacity:'30 liter',color:'transparent',lid:'clip'},aliases:['storage box','kotak penyimpanan','organizer','rumah tangga'],icon:'🧺',prices:[49000,53000,47000],commissions:[7500,8000,7000]});
+addDemoGroup({group:'sunscreen-spf50',category:'beauty',name:'Sunscreen Daily SPF 50 PA++++ 30 ml',model:'SD-30',variant:'SPF 50 PA++++ · 30 ml',attributes:{spf:'50',pa:'++++',volume:'30 ml',type:'daily sunscreen'},aliases:['sunscreen','tabir surya','skincare','kecantikan'],icon:'🧴',prices:[45000,48000,43000],commissions:[7000,7200,6500]});
+addDemoGroup({group:'yoga-mat',category:'sports',name:'Matras Yoga Anti Slip 6 mm',model:'YM-6',variant:'Ketebalan 6 mm · ungu',attributes:{thickness:'6 mm',color:'purple',surface:'anti slip'},aliases:['matras yoga','yoga mat','olahraga','fitness'],icon:'🧘',prices:[89000,95000,85000],commissions:[13000,14000,12500]});
+addDemoGroup({group:'dumbbell-2kg',category:'sports',name:'Dumbbell Neoprene 2 kg Sepasang',model:'DB-2P',variant:'2 kg per dumbbell · sepasang · hitam',attributes:{weight:'2 kg each',quantity:'pair',color:'black',coating:'neoprene'},aliases:['dumbbell','barbel','alat fitness','olahraga'],icon:'🏋️',prices:[99000,105000,97000],commissions:[15000,16000,14500]});
+addDemoGroup({group:'baby-bottle',category:'baby',name:'Botol Susu Bayi PPSU 180 ml',model:'BB-180',variant:'PPSU · 180 ml · dot slow flow',attributes:{material:'PPSU',volume:'180 ml',nipple:'slow flow'},aliases:['botol susu','perlengkapan bayi','ibu anak'],icon:'🍼',prices:[79000,84000,76000],commissions:[12000,12500,11500]});
+addDemoGroup({group:'diaper-bag',category:'baby',name:'Tas Perlengkapan Bayi Multifungsi',model:'DBAG-01',variant:'Abu-abu · 1 tas · banyak kompartemen',attributes:{color:'grey',quantity:'1 bag',compartments:'multi'},aliases:['tas bayi','diaper bag','perlengkapan bayi','ibu anak'],icon:'🎒',prices:[129000,135000,125000],commissions:[19000,20000,18500]});
+addDemoGroup({group:'coffee-beans',category:'daily',name:'Kopi Arabika Bubuk 200 gram',model:'AB-200',variant:'Arabika medium roast · 200 gram',attributes:{type:'arabica',roast:'medium',weight:'200 g',form:'ground'},aliases:['kopi','kopi bubuk','kebutuhan harian','sembako'],icon:'☕',prices:[42000,45000,40000],commissions:[6500,6800,6000]});
+addDemoGroup({group:'tumbler-steel',category:'daily',name:'Botol Minum Stainless Steel 500 ml',model:'TS-500',variant:'500 ml · stainless · hitam',attributes:{capacity:'500 ml',material:'stainless steel',color:'black'},aliases:['tumbler','botol minum','kebutuhan harian'],icon:'🥤',prices:[69000,73000,65000],commissions:[10000,11000,9500]});
+// Strict product identity: title similarity is for search only, never proof that two offers are the same item. title similarity is for search only, never proof that two offers are the same item.
+// Compact, category-aware subcategories keep the catalog browsable without adding visual clutter.
+const subcategoryLabels={
+ electronics:{keyboard:'Keyboard',mouse:'Mouse',tws:'Audio & TWS'},
+ fashion:{'tops':'Atasan','bottoms':'Celana & bawahan'},
+ footwear:{'casual':'Sneakers & casual'},
+ automotive:{'motorcycle-gear':'Perlengkapan berkendara','motorcycle-accessories':'Aksesori motor'},
+ home:{'kitchen':'Dapur','storage':'Penyimpanan'},
+ beauty:{'skincare':'Perawatan kulit'},
+ sports:{'fitness':'Fitness','yoga':'Yoga'},
+ baby:{'feeding':'Perlengkapan makan','bags':'Tas & perlengkapan'},
+ daily:{'coffee':'Minuman & kopi','drinkware':'Botol & tumbler'}
+};
+const subcategoryByGroup={
+ km88:'keyboard',m220:'mouse',tws53:'tws',
+ 'shirt-oversize':'tops','jeans-straight':'bottoms','sneaker-basic':'casual',
+ 'helmet-half':'motorcycle-gear','phone-holder-motor':'motorcycle-accessories','raincoat-set':'motorcycle-gear',
+ 'rice-cooker':'kitchen','storage-box':'storage','sunscreen-spf50':'skincare',
+ 'yoga-mat':'yoga','dumbbell-2kg':'fitness','baby-bottle':'feeding','diaper-bag':'bags',
+ 'coffee-beans':'coffee','tumbler-steel':'drinkware'
+};
+products.forEach(p=>{p.subcategory=subcategoryByGroup[p.group]||'other';p.subcategoryLabel=subcategoryLabels[p.category]?.[p.subcategory]||'Lainnya';});
+function syncSubcategories(){
+ const category=el('category').value,select=el('subcategory'),options=subcategoryLabels[category]||{};
+ select.replaceChildren();
+ const all=document.createElement('option');all.value='all';all.textContent=category==='all'?'Pilih kategori untuk subkategori':'Semua subkategori';select.append(all);
+ Object.entries(options).forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option);});
+ select.value='all';select.disabled=category==='all'||Object.keys(options).length===0;
+}
+// Kontrak data live mendatang (belum diimplementasikan; menunggu backend tepercaya):
+// product_price, shipping_cost (nullable), service_fee (nullable), other_fees (nullable),
+// cashback_estimate, cashback_validated, source_timestamp, identity_confidence.
+// Catatan arsitektur produksi:
+// 1. TRUSTED VERIFICATION: frontend tidak boleh memercayai string verification.source / verification.verifiedAt
+//    dari payload mentah. Status verified hanya sah jika diterbitkan oleh pipeline backend tepercaya.
+// 2. CANONICAL ID vs GTIN:
+//    - canonicalId: ID internal yang diterbitkan FixKembalian setelah resolusi identitas & varian oleh backend.
+//    - gtin: kode perdagangan (EAN/UPC/ISBN) yang berguna sebagai sinyal pencocokan awal, namun belum tentu
+//      membedakan seluruh varian; identitas varian & atribut wajib tetap harus cocok.
+const isNonEmptyString=v=>typeof v==='string'&&v.trim().length>0;
+const isPlainObject=v=>Boolean(v)&&typeof v==='object'&&!Array.isArray(v);
+const isValidAttrValue=v=>isNonEmptyString(v)||(typeof v==='number'&&Number.isFinite(v))||typeof v==='boolean';
+const normalizeAttributes=attributes=>{
+ if(!isPlainObject(attributes))return null;
+ const entries=Object.entries(attributes);
+ if(!entries.length)return null;
+ const normalized=[];
+ for(const [k,v] of entries){
+  // Tolak seluruh identitas jika ada satu pun key/value atribut yang kosong, objek, array, atau NaN/Infinity.
+  if(!isNonEmptyString(k)||!isValidAttrValue(v))return null;
+  normalized.push([k.trim().toLowerCase(),typeof v==='string'?v.trim().toLowerCase():String(v)]);
+ }
+ return normalized.sort(([a],[b])=>a.localeCompare(b));
+};
+const hasCompleteIdentity=p=>{
+ if(!isPlainObject(p)||!isPlainObject(p.identity))return false;
+ const {brand,model,variant,attributes}=p.identity;
+ return isNonEmptyString(brand)&&isNonEmptyString(model)&&isNonEmptyString(variant)&&normalizeAttributes(attributes)!==null;
+};
+const buildDemoIdentityKey=p=>{
+ if(!hasCompleteIdentity(p))return null;
+ const attrs=normalizeAttributes(p.identity.attributes);
+ if(!attrs)return null;
+ return JSON.stringify([
+  'demo',
+  p.identity.brand.trim().toLowerCase(),
+  p.identity.model.trim().toLowerCase(),
+  p.identity.variant.trim().toLowerCase(),
+  attrs
+ ]);
+};
+const verifiedIdentityFor=()=>{
+ // Di prototipe frontend statis ini, belum ada verifikasi backend tepercaya.
+ // Sengaja mengembalikan null agar klaim field verification/identityConfidence dari client tidak pernah dianggap sah.
+ return null;
+};
+const demoIdentityFor=p=>{
+ // Khusus simulasi sandbox: tidak membuktikan kesetaraan produk lintas seller di produksi.
+ if(p?.sourceType!=='illustrative'||p?.identityConfidence!=='illustrative')return null;
+ return buildDemoIdentityKey(p);
+};
+const sameVariant=(a,b)=>{
+ const va=verifiedIdentityFor(a),vb=verifiedIdentityFor(b);
+ if(va&&vb)return va===vb;
+ const da=demoIdentityFor(a),db=demoIdentityFor(b);
+ return Boolean(da&&db&&da===db);
+};
+// Freshness is derived only from source-provided timestamps; never invent an update time.
+const freshnessFor=p=>{
+ if(p.sourceType==='illustrative')return {label:'Data ilustrasi · bukan harga live',state:'demo'};
+ if(!p.observedAt)return {label:'Waktu pembaruan tidak tersedia',state:'unknown'};
+ const observed=Date.parse(p.observedAt);
+ if(!Number.isFinite(observed))return {label:'Waktu pembaruan tidak tersedia',state:'unknown'};
+ const age=Date.now()-observed;
+ if(age<0)return {label:'Waktu sumber tidak valid',state:'unknown'};
+ if(p.expiresAt&&Date.now()>Date.parse(p.expiresAt))return {label:'Data kedaluwarsa',state:'stale'};
+ if(age>24*60*60*1000)return {label:'Data lama · diperbarui '+new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short'}).format(observed),state:'stale'};
+ return {label:'Diperbarui '+new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short'}).format(observed),state:'fresh'};
+};
+// Skema pembagian: buyer menerima 30% dari komisi affiliate aktual yang diterima dan divalidasi.
+const indicativeCashbackLabel='30% dari komisi affiliate';
+let activeQuery='',activeGroup=null,lastView='grid';
+const favorites=new Set((()=>{try{const saved=JSON.parse(localStorage.getItem('fk-catalog-favorites')||'[]');return Array.isArray(saved)?saved.filter(id=>typeof id==='string'):[];}catch{return[];}})());
+let favoritesOnly=false;
+const el=id=>document.getElementById(id);
+function matches(p,q){if(!q)return true;const terms=q.toLowerCase().normalize('NFKC').split(/\s+/).filter(Boolean);const hay=[p.name,p.category,p.subcategoryLabel,...p.aliases].join(' ').toLowerCase();return terms.every(t=>hay.includes(t));}
+function search(query){const value=String(query||'').trim();el('query').value=value;el('detail').classList.add('hidden');if(/^https?:\/\//i.test(value)||/^www\./i.test(value)){activeQuery='';el('searchFeedback').textContent='Link-nya sudah masuk, bre. Fitur baca link marketplace belum aktif di versi demo ini. Coba cari nama produknya dulu ya.';render();return;}activeQuery=value;el('searchFeedback').textContent=value?'Lagi cari “'+value+'” di katalog demo.':'Ketik nama produk atau tempel link marketplace.';render();el('products').scrollIntoView({behavior:'smooth',block:'start'});}
+function productCard(p){const card=document.createElement('article');card.className='product';const thumb=document.createElement('div');thumb.className='thumb';thumb.textContent=p.icon;const favorite=document.createElement('button');favorite.type='button';favorite.className='favorite-button'+(favorites.has(p.id)?' active':'');favorite.textContent=favorites.has(p.id)?'♥':'♡';favorite.setAttribute('aria-label',favorites.has(p.id)?'Hapus dari favorit':'Simpan ke favorit');favorite.setAttribute('aria-pressed',String(favorites.has(p.id)));favorite.addEventListener('click',()=>{if(favorites.has(p.id))favorites.delete(p.id);else favorites.add(p.id);try{localStorage.setItem('fk-catalog-favorites',JSON.stringify([...favorites]));}catch{}render();});thumb.append(favorite);const body=document.createElement('div');body.className='body';
+const meta=document.createElement('div');meta.className='meta';const market=document.createElement('span');market.className='market';market.textContent=p.market;const rating=document.createElement('span');rating.textContent='★ '+p.rating;const category=document.createElement('span');category.textContent=(p.categoryLabel||categoryNames[p.category]||p.category)+' · '+p.subcategoryLabel;meta.append(market,category,rating);
+const name=document.createElement('div');name.className='name';name.textContent=p.name;const freshness=document.createElement('div');freshness.className='muted';freshness.textContent=freshnessFor(p).label;const variant=document.createElement('div');variant.className='muted';variant.textContent='Varian: '+p.identity.variant;const price=document.createElement('div');price.className='price';price.textContent=money(p.price);const cb=document.createElement('div');cb.className='cashback';const cbLabel=document.createElement('small');cbLabel.textContent='BAGIAN CASHBACK UNTUK KAMU';const cbValue=document.createElement('strong');cbValue.textContent=indicativeCashbackLabel;const cbNote=document.createElement('em');cbNote.textContent='Dari komisi aktual yang diterima & divalidasi';cb.append(cbLabel,cbValue,cbNote);const btn=document.createElement('button');btn.className='btn';btn.textContent='Bandingkan harga';btn.addEventListener('click',()=>showDetail(p.group));
+body.append(meta,name,variant,freshness,price,cb,btn);card.append(thumb,body);return card;}
+function render(){const q=activeQuery;let list=products.filter(p=>(!favoritesOnly||favorites.has(p.id))&&matches(p,q)&&(el('category').value==='all'||(el('category').value==='electronics'?['keyboard','mouse','tws'].includes(p.category):p.category===el('category').value))&&(el('market').value==='all'||p.market===el('market').value)&&(el('subcategory').value==='all'||p.subcategory===el('subcategory').value));const sort=el('sort').value;if(sort==='price')list.sort((a,b)=>a.price-b.price);else list.sort((a,b)=>b.relevance-a.relevance);
+el('products').replaceChildren(...list.map(productCard));el('favoriteCount').textContent=String(favorites.size);el('favoritesToggle').classList.toggle('active',favoritesOnly);el('favoritesToggle').setAttribute('aria-pressed',String(favoritesOnly));el('count').textContent='Menampilkan '+list.length+' penawaran'+(el('category').value!=='all'?' dalam kategori '+(categoryNames[el('category').value]||'pilihan'):' lintas kategori')+(q?' untuk “'+q+'”':' lintas marketplace');el('heading').textContent=q?'Hasil pencarian':'Rekomendasi produk';if(!list.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Produk belum ditemukan. Coba kata kunci lain.';el('products').append(empty);}}
+function showDetail(group){
+activeGroup=group;
+const selected=products.find(p=>p.group===group);
+const peers=selected?products.filter(p=>sameVariant(p,selected)):[];
+if(!selected||!peers.length){el('detailTitle').textContent='Produk belum bisa dibandingkan';el('offers').textContent='Identitas model atau varian belum cukup lengkap untuk memastikan produk setara.';el('detail').classList.remove('hidden');return;}
+const lowestListing=Math.min(...peers.map(p=>p.price));
+peers.sort((a,b)=>a.price-b.price);
+el('detailTitle').textContent=peers[0]?.name||'Perbandingan produk';
+const box=el('offers');box.replaceChildren();
+const intro=document.createElement('div');intro.className='notice';intro.textContent='Kamu mendapat 30% dari komisi affiliate yang benar-benar diterima FixKembalian untuk transaksi yang memenuhi syarat. Ini bukan 30% dari harga barang. Nominal hanya dapat dipastikan setelah transaksi terlacak dan komisi diterima serta divalidasi.';box.append(intro);
+const summary=document.createElement('div');summary.className='notice';summary.textContent='Harga listing terendah: '+money(lowestListing)+'. Cashback tidak dikonversi menjadi nominal atau potongan harga sebelum komisi tervalidasi.';box.append(summary);
+el('detail').classList.remove('hidden');el('detail').scrollIntoView({behavior:'smooth',block:'start'});
+peers.forEach(p=>{
+const row=document.createElement('div');row.className='offer'+(p.price===lowestListing?' best':'');
+const left=document.createElement('div');
+const title=document.createElement('h3');title.textContent=p.market;
+const badges=document.createElement('div');badges.className='offer-badges';
+if(p.price===lowestListing){const b=document.createElement('span');b.className='offer-badge';b.textContent='Harga listing terendah';badges.append(b);}
+const price=document.createElement('p');price.textContent='Harga barang: '+money(p.price);const variant=document.createElement('p');variant.textContent='Varian cocok: '+p.identity.variant;const freshness=document.createElement('p');freshness.textContent=freshnessFor(p).label;
+left.append(title,badges,variant,freshness,price);
+const right=document.createElement('div');right.className='offer-right';
+const cashback=document.createElement('div');cashback.className='offer-cashback';
+const cbLabel=document.createElement('small');cbLabel.textContent='POTENSI CASHBACK';cashback.append(cbLabel);
+const cbValue=document.createElement('b');cbValue.textContent=indicativeCashbackLabel;
+const cbNote=document.createElement('small');cbNote.textContent='Dari komisi aktual yang diterima & divalidasi';cashback.append(cbValue,cbNote);
+const state=document.createElement('span');state.className='status';state.textContent='BELUM DIJAMIN · MENUNGGU VALIDASI';right.append(cashback,state);
+row.append(left,right);box.append(row);
+});
+}
+el('searchForm').addEventListener('submit',e=>{e.preventDefault();search(el('query').value);});
+el('page-catalog').querySelectorAll('[data-query]').forEach(b=>b.addEventListener('click',()=>search(b.dataset.query)));el('page-catalog').querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{el('category').value=b.dataset.category;syncSubcategories();activeQuery='';el('query').value='';el('detail').classList.add('hidden');render();el('products').scrollIntoView({behavior:'smooth',block:'start'});}));el('page-catalog').querySelectorAll('[data-market-filter]').forEach(b=>b.addEventListener('click',()=>{el('market').value=b.dataset.marketFilter;el('page-catalog').querySelectorAll('[data-market-filter]').forEach(chip=>chip.classList.toggle('active',chip===b));render();}));el('favoritesToggle').addEventListener('click',()=>{favoritesOnly=!favoritesOnly;render();});
+el('sort').addEventListener('change',render);el('market').addEventListener('change',render);el('category').addEventListener('change',()=>{syncSubcategories();render();});el('subcategory').addEventListener('change',render);el('back').addEventListener('click',()=>{el('detail').classList.add('hidden');el('products').scrollIntoView({behavior:'smooth'});});
+syncSubcategories();
+render();
+})();
+</script>
 <script>
 const SUPABASE_URL =
 "https://fecxlbvomnwksypfgama.supabase.co";
@@ -454,7 +722,15 @@ const SUPABASE_KEY =
 let db = null;
 let mode = "login";
 let currentUser = null;
-let recoveryMode = new URLSearchParams(window.location.search).get("reset-password") === "1";
+function hasRecoveryUrlIndicator() {
+  const query = new URLSearchParams(window.location.search);
+  const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  return query.get("reset-password") === "1" ||
+    query.get("type") === "recovery" ||
+    hash.get("type") === "recovery";
+}
+
+let recoveryMode = hasRecoveryUrlIndicator();
 
 let withdrawalRequestKey = null;
 let withdrawalRequestFingerprint = null;
@@ -463,13 +739,50 @@ const el = id => document.getElementById(id);
 function toggleLoginPassword() {
   const input = el("password");
   const button = el("toggleLoginPassword");
+  if (!input || !button) return;
+
   const visible = input.type === "password";
   input.type = visible ? "text" : "password";
   button.setAttribute("aria-pressed", String(visible));
   button.setAttribute("aria-label", visible ? "Sembunyikan password" : "Tampilkan password");
   button.title = visible ? "Sembunyikan password" : "Tampilkan password";
-  button.querySelector(".eye-icon").classList.toggle("hidden", visible);
-  button.querySelector(".eye-off-icon").classList.toggle("hidden", !visible);
+
+  const eyeIcon = button.querySelector(".eye-icon");
+  const eyeOffIcon = button.querySelector(".eye-off-icon");
+  // Ikon mengikuti status password: mata terbuka = teks terlihat.
+  if (eyeIcon) eyeIcon.classList.toggle("hidden", !visible);
+  if (eyeOffIcon) eyeOffIcon.classList.toggle("hidden", visible);
+}
+
+const loginPasswordToggle = el("toggleLoginPassword");
+if (loginPasswordToggle) {
+  loginPasswordToggle.addEventListener("click", toggleLoginPassword);
+}
+window.toggleLoginPassword = toggleLoginPassword;
+
+function toggleRecoveryPassword(inputId, buttonId) {
+  const input = el(inputId);
+  const button = el(buttonId);
+  if (!input || !button) return;
+
+  const visible = input.type === "password";
+  input.type = visible ? "text" : "password";
+  button.setAttribute("aria-pressed", String(visible));
+  button.setAttribute("aria-label", visible ? "Sembunyikan password" : "Tampilkan password");
+  button.title = visible ? "Sembunyikan password" : "Tampilkan password";
+
+  const eyeIcon = button.querySelector(".eye-icon");
+  const eyeOffIcon = button.querySelector(".eye-off-icon");
+  if (eyeIcon) eyeIcon.classList.toggle("hidden", !visible);
+  if (eyeOffIcon) eyeOffIcon.classList.toggle("hidden", visible);
+}
+
+for (const [inputId, buttonId] of [
+  ["newPassword", "toggleNewPassword"],
+  ["confirmPassword", "toggleConfirmPassword"]
+]) {
+  const button = el(buttonId);
+  if (button) button.addEventListener("click", () => toggleRecoveryPassword(inputId, buttonId));
 }
 
 
@@ -503,14 +816,14 @@ function backGuestFeature() {
   el("welcome").classList.remove("hidden");
 }
 function showDashboardPage(page) {
-  const allowed = ["home","products","history","wallet","admin"];
+  const allowed = ["home","catalog","products","history","wallet","admin"];
   if (!allowed.includes(page)) page = "home";
   if (page === "admin" && el("admin").classList.contains("hidden")) page = "home";
   document.querySelectorAll("#dashboard .app-page").forEach(node => node.classList.add("hidden"));
   const target = el("page-" + page);
   if (target) target.classList.remove("hidden");
   document.querySelectorAll(".nav-item").forEach(node => node.classList.toggle("active",node.dataset.page === page));
-  const titles = {home:"Ringkasan",products:"Produk",history:"Riwayat Cashback",wallet:"Dompet",admin:"Dashboard Admin"};
+  const titles = {home:"Ringkasan",catalog:"Katalog",products:"Produk",history:"Riwayat Cashback",wallet:"Dompet",admin:"Dashboard Admin"};
   el("pageHeading").textContent = titles[page] || "FixKembalian";
   window.scrollTo({top:0,behavior:"instant"});
 }
@@ -560,6 +873,7 @@ function showForgotPassword() {
 
 function showPasswordReset() {
   recoveryMode = true;
+  document.documentElement.dataset.recoveryMode = "true";
   clearMessage();
   el("welcome").classList.add("hidden");
   el("guestFeature").classList.add("hidden");
@@ -571,6 +885,7 @@ function showPasswordReset() {
 
 function clearRecoveryUrl() {
   window.history.replaceState({}, document.title, window.location.pathname);
+  delete document.documentElement.dataset.recoveryMode;
 }
 
 window.showForgotPassword = showForgotPassword;
@@ -717,7 +1032,7 @@ el("authForm").addEventListener("submit", async event => {
     if (mode === "signup") {
       const fullName = el("name").value.trim();
 
-      if (!fullName) throw new Error("Nama wajib diisi.");
+      if (!fullName) throw new Error("Isi nama panggilan dulu ya.");
 
       result = await db.auth.signUp({
         email,
@@ -727,8 +1042,14 @@ el("authForm").addEventListener("submit", async event => {
 
       if (result.error) throw result.error;
 
+      const signupUser = result.data?.user;
+      if (!signupUser || (Array.isArray(signupUser.identities) && signupUser.identities.length === 0)) {
+        message("Jika pendaftaran dapat diproses, instruksi verifikasi akan dikirim ke email yang diberikan. Periksa inbox dan folder spam.");
+        return;
+      }
+
       if (result.data.session) {
-        await loadDashboard(result.data.user);
+        await loadDashboard(signupUser);
       } else {
         message("Pendaftaran berhasil! Silakan verifikasi email.");
       }
@@ -740,7 +1061,14 @@ el("authForm").addEventListener("submit", async event => {
       await loadDashboard(result.data.user);
     }
   } catch (error) {
-    message("Terjadi kesalahan: " + error.message);
+    if (mode === "login" && (
+      error?.code === "invalid_credentials" ||
+      error?.message === "Invalid login credentials"
+    )) {
+      message("Email atau password salah. Periksa kembali data login lu, lalu coba lagi.");
+    } else {
+      message("Terjadi kesalahan: " + error.message);
+    }
   } finally {
     el("submitBtn").disabled = false;
     el("submitBtn").textContent = mode === "signup" ? "Daftar" : "Masuk";
@@ -820,29 +1148,43 @@ el("productForm").addEventListener("submit", async event => {
   }
 
   el("productBtn").disabled = true;
-  el("productBtn").textContent = "Mengirim...";
+  el("productBtn").textContent = "Membuat link...";
 
   try {
-    const { error } = await db
+    const { data: submission, error: insertError } = await db
       .from("product_submissions")
       .insert({
         user_id: currentUser.id,
         product_url: productUrl,
         platform: "shopee",
         status: "pending"
-      });
+      })
+      .select("id")
+      .single();
 
-    if (error) throw error;
+    if (insertError) throw insertError;
+
+    const { data: generated, error: generateError } = await db.functions.invoke(
+      "generate-affiliate-link",
+      { body: { submissionId: submission.id } }
+    );
 
     el("productUrl").value = "";
-    message("Berhasil! Link produk sudah diajukan ke FixKembalian.");
 
+    if (generateError || !generated?.success) {
+      const detail = generateError?.message || generated?.error || "Proses otomatis belum berhasil.";
+      await loadProducts();
+      message("Pengajuan tersimpan, tetapi link belum berhasil dibuat. Kamu tidak perlu mengajukan ulang. Tekan tombol Coba Lagi pada pengajuan tersebut. Detail: " + detail);
+      return;
+    }
+
+    message("Link affiliate berhasil dibuat! Buka daftar pengajuan untuk mulai belanja.");
     await loadProducts();
   } catch (error) {
     message("Pengajuan gagal: " + error.message);
   } finally {
     el("productBtn").disabled = false;
-    el("productBtn").textContent = "Ajukan Produk";
+    el("productBtn").textContent = "Ajukan & Buat Link Otomatis";
   }
 });
 
@@ -893,7 +1235,7 @@ async function loadProducts() {
     }
 
     const statusLabels = {
-      pending: "Menunggu Verifikasi",
+      pending: "Sedang diproses",
       approved: "Disetujui",
       rejected: "Ditolak"
     };
@@ -904,15 +1246,20 @@ async function loadProducts() {
         item.affiliate_url &&
         validateAffiliateUrl(item.affiliate_url);
 
-      const actionButton = item.archived_at
-        ? `<button class="secondary product-action" onclick="archiveProduct('${item.id}', false)">Kembalikan ke daftar aktif</button>
-           <button class="danger product-action" onclick="hideProduct('${item.id}')">Hapus dari daftar</button>`
-        : `<button class="secondary product-action" onclick="archiveProduct('${item.id}', true)">Arsipkan</button>
-           <button class="danger product-action" onclick="hideProduct('${item.id}')">Hapus dari daftar</button>`;
+      const retryButton = item.status === "pending"
+        ? `<button class="secondary product-action" onclick="retryAffiliateGeneration('${item.id}')">Coba Lagi</button>`
+        : "";
+      const archiveButton = ["approved", "rejected"].includes(item.status)
+        ? (item.archived_at
+            ? `<button class="secondary product-action" onclick="archiveProduct('${item.id}', false)">Kembalikan ke daftar aktif</button>`
+            : `<button class="secondary product-action" onclick="archiveProduct('${item.id}', true)">Arsipkan</button>`)
+        : "";
+      const actionButton = `${retryButton}${archiveButton}
+        <button class="danger product-action" onclick="hideProduct('${item.id}')">Hapus dari daftar</button>`;
 
       let statusNotice = "";
       if (item.status === "pending") {
-        statusNotice = '<div class="notice">Pengajuan sedang diperiksa admin. Link belanja belum tersedia.</div>';
+        statusNotice = '<div class="notice">Sistem sedang membuat link secara otomatis. Jika belum berhasil, tekan tombol Coba Lagi.</div>';
       } else if (item.status === "rejected") {
         statusNotice = '<div class="notice rejected-notice">Pengajuan ini ditolak dan tidak dapat digunakan untuk belanja cashback.</div>';
       } else if (item.status === "approved" && !hasAffiliateLink) {
@@ -945,6 +1292,38 @@ async function loadProducts() {
       "Gagal memuat pengajuan: " + error.message;
   }
 }
+
+// COBA ULANG GENERATE LINK UNTUK PENGAJUAN MILIK MEMBER
+async function retryAffiliateGeneration(id) {
+  if (!db || !currentUser) return;
+
+  const button = document.querySelector(`[onclick="retryAffiliateGeneration('${id}')"]`);
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Mencoba...";
+  }
+
+  try {
+    const { data, error } = await db.functions.invoke(
+      "generate-affiliate-link",
+      { body: { submissionId: id } }
+    );
+
+    if (error) throw error;
+    if (!data?.success) throw new Error(data?.error || "Link belum berhasil dibuat.");
+
+    message("Link affiliate berhasil dibuat. Silakan gunakan tombol Belanja Sekarang.");
+    await loadProducts();
+  } catch (error) {
+    message("Link belum berhasil dibuat: " + error.message + ". Kamu bisa mencoba lagi nanti.");
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.textContent = "Coba Lagi";
+    }
+  }
+}
+window.retryAffiliateGeneration = retryAffiliateGeneration;
 
 // ARSIPKAN / KEMBALIKAN PRODUK TANPA MENGHAPUS RIWAYAT
 async function archiveProduct(id, shouldArchive) {
@@ -1075,7 +1454,9 @@ async function loadDashboard(user) {
       el("admin").classList.add("hidden");
       el("adminNavBtn").classList.add("hidden");
     }
-    showDashboardPage("home");
+    const requestedPage = new URLSearchParams(window.location.search).get("appPage");
+    const allowedPages = ["home","catalog","products","history","wallet"];
+    showDashboardPage(allowedPages.includes(requestedPage) ? requestedPage : "home");
 
   } catch (error) {
     message("Gagal memuat dashboard: " + error.message);
@@ -1319,7 +1700,7 @@ async function loadAdminSubmissions() {
 
         ${item.status === "pending" ? `
           <button onclick="updateSubmission('${item.id}','approved')">
-            Setujui
+            Coba Generate Ulang
           </button>
 
           <button class="secondary"
@@ -1810,6 +2191,7 @@ async function startApp() {
 
   db.auth.onAuthStateChange((event, session) => {
     if (event === "PASSWORD_RECOVERY") {
+      recoveryMode = true;
       showPasswordReset();
     }
   });
@@ -1821,7 +2203,9 @@ async function startApp() {
     return;
   }
 
-  if (recoveryMode && data.session?.user) {
+  // URL pemulihan harus selalu menang atas tampilan dashboard.
+  // Supabase juga mengirim PASSWORD_RECOVERY setelah token pemulihan dikenali.
+  if (recoveryMode || hasRecoveryUrlIndicator()) {
     showPasswordReset();
   } else if (data.session?.user) {
     await loadDashboard(data.session.user);
