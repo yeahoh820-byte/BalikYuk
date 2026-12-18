@@ -1,12 +1,14 @@
-name: FixKembalian auth regression checks
+name: FixKembalian application regression checks
 
 on:
   push:
     branches:
       - feature/fixkembalian-login-preview
+      - feature/fixkembalian-catalog-integration
   pull_request:
     branches:
       - feature/balikyuk-public-polish-password-recovery
+      - feature/fixkembalian-login-preview
 
 permissions:
   contents: read
@@ -21,5 +23,5 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run authentication regression tests
-        run: node --test tests/auth-flow.test.mjs
+      - name: Run application regression tests
+        run: node --test tests/*.test.mjs
