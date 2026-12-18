@@ -102,10 +102,64 @@ function syncSubcategories(){
  Object.entries(options).forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option);});
  select.value='all';select.disabled=category==='all'||Object.keys(options).length===0;
 }
-const identityFor=p=>p.identityConfidence==='illustrative'&&p.identity&&p.identity.brand&&p.identity.model&&p.identity.variant&&p.identity.attributes&&Object.keys(p.identity.attributes).length
- ? JSON.stringify([p.identity.brand.trim().toLowerCase(),p.identity.model.trim().toLowerCase(),p.identity.variant.trim().toLowerCase(),Object.entries(p.identity.attributes).map(([k,v])=>[k.trim().toLowerCase(),String(v).trim().toLowerCase()]).sort(([a],[b])=>a.localeCompare(b))])
- : null;
-const sameVariant=(a,b)=>{const ka=identityFor(a),kb=identityFor(b);return Boolean(ka&&kb&&ka===kb);};
+// Kontrak data live mendatang (belum diimplementasikan; menunggu backend tepercaya):
+// product_price, shipping_cost (nullable), service_fee (nullable), other_fees (nullable),
+// cashback_estimate, cashback_validated, source_timestamp, identity_confidence.
+// Catatan arsitektur produksi:
+// 1. TRUSTED VERIFICATION: frontend tidak boleh memercayai string verification.source / verification.verifiedAt
+//    dari payload mentah. Status verified hanya sah jika diterbitkan oleh pipeline backend tepercaya.
+// 2. CANONICAL ID vs GTIN:
+//    - canonicalId: ID internal yang diterbitkan FixKembalian setelah resolusi identitas & varian oleh backend.
+//    - gtin: kode perdagangan (EAN/UPC/ISBN) yang berguna sebagai sinyal pencocokan awal, namun belum tentu
+//      membedakan seluruh varian; identitas varian & atribut wajib tetap harus cocok.
+const isNonEmptyString=v=>typeof v==='string'&&v.trim().length>0;
+const isPlainObject=v=>Boolean(v)&&typeof v==='object'&&!Array.isArray(v);
+const isValidAttrValue=v=>isNonEmptyString(v)||(typeof v==='number'&&Number.isFinite(v))||typeof v==='boolean';
+const normalizeAttributes=attributes=>{
+ if(!isPlainObject(attributes))return null;
+ const entries=Object.entries(attributes);
+ if(!entries.length)return null;
+ const normalized=[];
+ for(const [k,v] of entries){
+  // Tolak seluruh identitas jika ada satu pun key/value atribut yang kosong, objek, array, atau NaN/Infinity.
+  if(!isNonEmptyString(k)||!isValidAttrValue(v))return null;
+  normalized.push([k.trim().toLowerCase(),typeof v==='string'?v.trim().toLowerCase():String(v)]);
+ }
+ return normalized.sort(([a],[b])=>a.localeCompare(b));
+};
+const hasCompleteIdentity=p=>{
+ if(!isPlainObject(p)||!isPlainObject(p.identity))return false;
+ const {brand,model,variant,attributes}=p.identity;
+ return isNonEmptyString(brand)&&isNonEmptyString(model)&&isNonEmptyString(variant)&&normalizeAttributes(attributes)!==null;
+};
+const buildDemoIdentityKey=p=>{
+ if(!hasCompleteIdentity(p))return null;
+ const attrs=normalizeAttributes(p.identity.attributes);
+ if(!attrs)return null;
+ return JSON.stringify([
+  'demo',
+  p.identity.brand.trim().toLowerCase(),
+  p.identity.model.trim().toLowerCase(),
+  p.identity.variant.trim().toLowerCase(),
+  attrs
+ ]);
+};
+const verifiedIdentityFor=()=>{
+ // Di prototipe frontend statis ini, belum ada verifikasi backend tepercaya.
+ // Sengaja mengembalikan null agar klaim field verification/identityConfidence dari client tidak pernah dianggap sah.
+ return null;
+};
+const demoIdentityFor=p=>{
+ // Khusus simulasi sandbox: tidak membuktikan kesetaraan produk lintas seller di produksi.
+ if(p?.sourceType!=='illustrative'||p?.identityConfidence!=='illustrative')return null;
+ return buildDemoIdentityKey(p);
+};
+const sameVariant=(a,b)=>{
+ const va=verifiedIdentityFor(a),vb=verifiedIdentityFor(b);
+ if(va&&vb)return va===vb;
+ const da=demoIdentityFor(a),db=demoIdentityFor(b);
+ return Boolean(da&&db&&da===db);
+};
 // Freshness is derived only from source-provided timestamps; never invent an update time.
 const freshnessFor=p=>{
  if(p.sourceType==='illustrative')return {label:'Data ilustrasi · bukan harga live',state:'demo'};
@@ -156,7 +210,7 @@ const left=document.createElement('div');
 const title=document.createElement('h3');title.textContent=p.market;
 const badges=document.createElement('div');badges.className='offer-badges';
 if(p.price===lowestListing){const b=document.createElement('span');b.className='offer-badge';b.textContent='Harga listing terendah';badges.append(b);}
-if(netFor(p)!==null&&netFor(p)===lowestNet){const b=document.createElement('span');b.className='offer-badge';b.textContent='Harga efektif terendah*';badges.append(b);}
+if(netFor(p)!==null&&netFor(p)===lowestNet){const b=document.createElement('span');b.className='offer-badge';b.textContent='Simulasi efektif terendah (demo)*';badges.append(b);}
 const price=document.createElement('p');price.textContent='Harga barang: '+money(p.price);const variant=document.createElement('p');variant.textContent='Varian cocok: '+p.identity.variant;const freshness=document.createElement('p');freshness.textContent=freshnessFor(p).label;
 left.append(title,badges,variant,freshness,price);
 const right=document.createElement('div');right.className='offer-right';
@@ -165,7 +219,7 @@ const cbLabel=document.createElement('small');cbLabel.textContent='ESTIMASI CASH
 if(cashbackFor(p)===null){const unavailable=document.createElement('b');unavailable.textContent='Belum tersedia';cashback.append(unavailable);}
 else{const cbValue=document.createElement('b');cbValue.textContent=money(cashbackFor(p));const ratio=document.createElement('small');ratio.textContent='≈ '+formatRatio(p);cashback.append(cbValue,ratio);}
 const state=document.createElement('span');state.className='status';state.textContent='ESTIMASI · BELUM VALID';right.append(cashback,state);
-if(netFor(p)!==null){const effective=document.createElement('div');effective.className='effective-price';effective.textContent='Harga efektif*';const amount=document.createElement('strong');amount.textContent=money(netFor(p));effective.append(amount);right.append(effective);}
+if(netFor(p)!==null){const effective=document.createElement('div');effective.className='effective-price';effective.textContent='Simulasi harga efektif (demo)*';const amount=document.createElement('strong');amount.textContent=money(netFor(p));effective.append(amount);right.append(effective);}
 row.append(left,right);box.append(row);
 });
 const footnote=document.createElement('p');footnote.className='sub';footnote.textContent='*Simulasi harga barang setelah estimasi cashback. Tidak sama dengan total checkout dan tidak memasukkan ongkir atau voucher.';box.append(footnote);
