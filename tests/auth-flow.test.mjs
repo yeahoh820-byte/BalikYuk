@@ -88,7 +88,7 @@ test('recovery event and URL recovery mode take priority over dashboard loading'
 });
 
 test('PWA cache version is bumped for the authentication fix', () => {
-  assert.match(sw, /fixkembalian-v18/);
+  assert.match(sw, /fixkembalian-v20/);
 });
 
 
@@ -102,5 +102,12 @@ test('new-password and confirmation fields have independent visibility toggles',
 });
 
 test('PWA cache version is bumped for reset password visibility controls', () => {
-  assert.match(sw, /fixkembalian-v19/);
+  assert.match(sw, /fixkembalian-v20/);
+});
+
+
+test('recovery screen is forced before first paint to prevent dashboard flash', () => {
+  assert.match(html, /document\.documentElement\.dataset\.recoveryMode = "true"/);
+  assert.match(html, /html\[data-recovery-mode="true"\] #dashboard[\s\S]*?#resetPanel\{display:block!important\}/);
+  assert.match(html, /delete document\.documentElement\.dataset\.recoveryMode/);
 });
