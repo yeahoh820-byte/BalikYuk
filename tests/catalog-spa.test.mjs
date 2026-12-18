@@ -47,7 +47,7 @@ test('catalog script is isolated in an IIFE and inline scripts remain parseable'
 });
 
 test('service worker cache version is bumped for the integrated catalog', () => {
-  assert.match(sw, /fixkembalian-v24/);
+  assert.match(sw, /fixkembalian-v25/);
 });
 
 
@@ -55,4 +55,31 @@ test('signup does not report success when Supabase returns an empty identity lis
   assert.match(html, /Array\.isArray\(signupUser\.identities\) && signupUser\.identities\.length === 0/);
   assert.match(html, /Jika pendaftaran dapat diproses, instruksi verifikasi akan dikirim/);
   assert.doesNotMatch(html, /Pendaftaran berhasil! Silakan verifikasi email\.[\s\S]{0,180}identities/);
+});
+
+test('catalog supports marketplace shortcuts and keeps their filters scoped to the catalog page', () => {
+  assert.match(html, /class="market-shortcuts"/);
+  assert.match(html, /data-market-filter="Shopee"/);
+  assert.match(html, /data-market-filter="Tokopedia"/);
+  assert.match(html, /data-market-filter="Lazada"/);
+  assert.match(html, /data-market-filter="TikTok Shop"/);
+  assert.match(html, /el\('page-catalog'\)\.querySelectorAll\('\[data-market-filter\]'\)/);
+  assert.match(html, /el\('market'\)\.value=b\.dataset\.marketFilter/);
+});
+
+test('catalog favorites can be saved and filtered without changing cashback calculations', () => {
+  assert.match(html, /const favorites=new Set\(\)/);
+  assert.match(html, /favorite\.addEventListener\('click'/);
+  assert.match(html, /favoritesOnly\|\|favorites\.has\(p\.id\)/);
+  assert.match(html, /id="favoritesToggle"/);
+  assert.match(html, /id="favoriteCount"/);
+});
+
+test('pasted marketplace URLs are not falsely treated as live product results', () => {
+  assert.match(html, /Fitur baca link marketplace belum aktif di versi demo ini/);
+  assert.match(html, /id="searchFeedback" aria-live="polite"/);
+});
+
+test('catalog cards retain a two-column layout on small screens', () => {
+  assert.match(html, /#page-catalog \.grid\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:9px\}/);
 });
