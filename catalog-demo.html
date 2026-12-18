@@ -118,7 +118,8 @@ const freshnessFor=p=>{
  if(age>24*60*60*1000)return {label:'Data lama · diperbarui '+new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short'}).format(observed),state:'stale'};
  return {label:'Diperbarui '+new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short'}).format(observed),state:'fresh'};
 };
-// Keputusan produk: 30% komisi aktual untuk buyer; nilai di bawah tetap data ilustrasi pada demo ini.\nconst cashbackRate=0.30;
+// Keputusan produk: 30% komisi aktual untuk buyer; nilai di bawah tetap data ilustrasi pada demo ini.
+const cashbackRate=0.30;
 const estimatedCashback=p=>Number.isFinite(p.commission)&&p.commission>=0?Math.round(p.commission*cashbackRate):null;
 const effectivePrice=p=>{const cashback=estimatedCashback(p);return cashback===null?null:p.price-cashback;};
 const cashbackRatio=p=>{const cashback=estimatedCashback(p);return p.price>0&&cashback!==null?(cashback/p.price)*100:null;};
