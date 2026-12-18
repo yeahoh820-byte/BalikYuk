@@ -25,9 +25,30 @@ function isProductUrl(url: URL): boolean {
   );
 }
 
+function canonicalProductUrl(url: URL): string | null {
+  if (isProductUrl(url)) {
+    return `https://shopee.co.id${url.pathname}`;
+  }
+
+  // Shopee mobile may expose this intermediate product route before the
+  // canonical /product/{shop_id}/{item_id} route.
+  if (
+    url.protocol === "https:" &&
+    ["shopee.co.id", "www.shopee.co.id"].includes(url.hostname.toLowerCase())
+  ) {
+    const match = url.pathname.match(/^\\/opaanlp\\/(\\d+)\\/(\\d+)\\/?$/);
+    if (match) {
+      return `https://shopee.co.id/product/${match[1]}/${match[2]}`;
+    }
+  }
+
+  return null;
+}
+
 function cleanProductUrl(url: URL): string {
-  if (!isProductUrl(url)) throw new Error("URL produk Shopee tidak valid");
-  return `https://shopee.co.id${url.pathname}`;
+  const canonical = canonicalProductUrl(url);
+  if (!canonical) throw new Error("URL produk Shopee tidak valid");
+  return canonical;
 }
 
 function candidateProductUrl(value: string, base: URL): string | null {
@@ -82,7 +103,7 @@ function findProductUrlInHtml(html: string, base: URL): string | null {
   }
 
   // Search all text (including JSON script payloads) for a product URL.
-  const productPattern = /(?:https?:\/\/|\/\/)(?:www\.)?shopee\.co\.id\/product\/\d+\/\d+\/?/gi;
+  const (?:product|opaanlp)Pattern = /(?:https?:\/\/|\/\/)(?:www\.)?shopee\.co\.id\/product\/\d+\/\d+\/?/gi;
   for (const match of normalized.matchAll(productPattern)) {
     const resolved = candidateProductUrl(match[0], base);
     if (resolved) return resolved;
@@ -113,7 +134,8 @@ async function resolveProductUrl(input: string): Promise<string> {
   if (url.protocol !== "https:" || !isAllowedHost(url.hostname)) {
     throw new Error("Gunakan link HTTPS dari Shopee");
   }
-  if (isProductUrl(url)) return cleanProductUrl(url);
+  const directProductUrl = canonicalProductUrl(url);
+  if (directProductUrl) return directProductUrl;
 
   let currentUrl = url;
   for (let i = 0; i < 8; i++) {
@@ -137,7 +159,8 @@ async function resolveProductUrl(input: string): Promise<string> {
       if (nextUrl.protocol !== "https:" || !isAllowedHost(nextUrl.hostname)) {
         throw new Error("Redirect menuju alamat yang tidak diizinkan");
       }
-      if (isProductUrl(nextUrl)) return cleanProductUrl(nextUrl);
+      const redirectedProductUrl = canonicalProductUrl(nextUrl);
+      if (redirectedProductUrl) return redirectedProductUrl;
       currentUrl = nextUrl;
       continue;
     }
@@ -157,7 +180,8 @@ async function resolveProductUrl(input: string): Promise<string> {
       await response.body?.cancel();
     }
 
-    if (isProductUrl(currentUrl)) return cleanProductUrl(currentUrl);
+    const currentProductUrl = canonicalProductUrl(currentUrl);
+    if (currentProductUrl) return currentProductUrl;
     throw new Error(
       "Shopee belum memberikan alamat produk. Coba lagi beberapa saat; link pendek tetap didukung.",
     );
