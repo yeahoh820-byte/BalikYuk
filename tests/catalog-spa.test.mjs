@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+
+test('catalog is a native member app page with SPA navigation', () => {
+  assert.match(html, /<section class="app-page hidden" id="page-catalog"/);
+  assert.match(html, /<button class="nav-item" data-page="catalog" onclick="showDashboardPage\('catalog'\)">/);
+  assert.match(html, /const allowed = \["home","catalog","products","history","wallet","admin"\]/);
+  assert.match(html, /const allowedPages = \["home","catalog","products","history","wallet"\]/);
+  assert.doesNotMatch(html, /<button class="nav-item" onclick="window\.location\.href='\.\/catalog-demo\.html'">/);
+});
+
+test('catalog styles are isolated from the rest of the application', () => {
+  const start = html.indexOf('<style id="catalog-page-styles">');
+  assert.notEqual(start, -1);
+  const end = html.indexOf('</style>', start);
+  assert.notEqual(end, -1);
+  const css = html.slice(start, end);
+  assert.doesNotMatch(css, /(?:^|})\s*(?:body|html|:root|\*)\s*\{/);
+  assert.match(css, /#page-catalog\s+\.wrap/);
+});
+
+test('catalog markup has no duplicate IDs with the rest of the app', () => {
+  const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(([, id]) => id);
+  assert.equal(new Set(ids).size, ids.length, 'Every HTML id must be unique');
+  for (const id of ['searchForm', 'query', 'sort', 'category', 'subcategory', 'market', 'products', 'detail', 'offers', 'back']) {
+    assert.ok(ids.includes(id), 'Missing catalog element: ' + id);
+  }
+});
+
+test('catalog script is isolated in an IIFE and inline scripts remain parseable', () => {
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+  const inlineScripts = scripts.filter(([, attrs, source]) =>
+    source.trim() && !/\bsrc\s*=|\btype\s*=\s*["'](?:module|application\/json|importmap)/i.test(attrs)
+  );
+  assert.ok(inlineScripts.length > 0);
+  for (const [, , source] of inlineScripts) {
+    assert.doesNotThrow(() => new Function(source));
+  }
+  assert.match(html, /\(\(\) => \{\s*"use strict";\s*'use strict';[\s\S]*?syncSubcategories\(\);\s*render\(\);\s*\}\)\(\);/);
+});
+
+test('service worker cache version is bumped for the integrated catalog', () => {
+  assert.match(sw, /fixkembalian-v22/);
+});
