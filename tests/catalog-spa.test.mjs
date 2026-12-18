@@ -86,9 +86,11 @@ test('catalog cards retain a two-column layout on small screens', () => {
 });
 
 
-test('catalog shows only a cautious indicative cashback range, never a rupiah promise', () => {
-  assert.match(html, /Sekitar 1–2%/);
-  assert.match(html, /bukan nominal pasti/);
-  assert.match(html, /Bukan estimasi khusus per produk atau janji cashback/);
+test('catalog communicates 30% of validated affiliate commission without implying 30% of product price', () => {
+  assert.match(html, /30% dari komisi affiliate/);
+  assert.match(html, /30% dari komisi affiliate yang benar-benar diterima FixKembalian/);
+  assert.match(html, /Ini bukan 30% dari harga barang/);
+  assert.match(html, /BAGIAN CASHBACK UNTUK KAMU/);
+  assert.doesNotMatch(html, /Sekitar 1–2%|Kisaran 1–2%|1,2–1,8%/);
   assert.doesNotMatch(html, /estimatedCashback|formatRatio|effectivePrice|Harga efektif terendah|Estimasi cashback tertinggi|Simulasi harga efektif/);
 });
