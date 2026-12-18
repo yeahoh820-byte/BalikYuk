@@ -111,3 +111,11 @@ test('recovery screen is forced before first paint to prevent dashboard flash', 
   assert.match(html, /html\[data-recovery-mode="true"\] #dashboard[\s\S]*?#resetPanel\{display:block!important\}/);
   assert.match(html, /delete document\.documentElement\.dataset\.recoveryMode/);
 });
+
+
+test('login invalid credentials use a neutral Indonesian message', () => {
+  assert.match(html, /error\?\.code === "invalid_credentials"/);
+  assert.match(html, /error\?\.message === "Invalid login credentials"/);
+  assert.match(html, /Email atau password salah\. Periksa kembali data login lu, lalu coba lagi\./);
+  assert.match(html, /if \(mode === "login" && \(/);
+});
