@@ -3,6 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+(() => {
+  const query = new URLSearchParams(window.location.search);
+  const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  const isRecovery = query.get("reset-password") === "1" ||
+    query.get("type") === "recovery" ||
+    hash.get("type") === "recovery";
+  if (isRecovery) document.documentElement.dataset.recoveryMode = "true";
+})();
+</script>
 <meta name="theme-color" content="#159b67">
 <link rel="manifest" href="./manifest.json">
 <title>FixKembalian — Belanja, Cashback Kembali!</title>
@@ -12,6 +22,12 @@
 <meta property="og:description" content="Estimasi cashback belanja dari komisi affiliate aktual yang berhasil diterima dan divalidasi.">
 <meta name="twitter:card" content="summary">
 <style>
+html[data-recovery-mode="true"] #dashboard,
+html[data-recovery-mode="true"] #welcome,
+html[data-recovery-mode="true"] #guestFeature,
+html[data-recovery-mode="true"] #auth,
+html[data-recovery-mode="true"] #forgotPanel{display:none!important}
+html[data-recovery-mode="true"] #resetPanel{display:block!important}
 :root{--green:#159b67;--green2:#0d8054;--mint:#e9f8f0;--ink:#172b25;--muted:#718078;--line:#e5eee9;--surface:#fff;--bg:#f5faf7;--navy:#102b22;--shadow:0 14px 40px rgba(20,65,45,.08)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -615,6 +631,7 @@ function showForgotPassword() {
 
 function showPasswordReset() {
   recoveryMode = true;
+  document.documentElement.dataset.recoveryMode = "true";
   clearMessage();
   el("welcome").classList.add("hidden");
   el("guestFeature").classList.add("hidden");
@@ -626,6 +643,7 @@ function showPasswordReset() {
 
 function clearRecoveryUrl() {
   window.history.replaceState({}, document.title, window.location.pathname);
+  delete document.documentElement.dataset.recoveryMode;
 }
 
 window.showForgotPassword = showForgotPassword;
