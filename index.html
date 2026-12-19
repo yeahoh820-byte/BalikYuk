@@ -760,7 +760,26 @@ html[data-theme="dark"] #page-catalog .tag a{color:#83dfb0}
     .member-commission-explanation{font-size:12px;line-height:1.55;color:var(--muted,#64748b);margin:5px 0 12px}
     .member-commission-details{display:grid;gap:5px;padding-top:10px;border-top:1px solid var(--line,#dbe5dd);font-size:11px;color:var(--muted,#64748b);overflow-wrap:anywhere}
     .member-commission-details b{color:inherit;font-weight:700}
+    .member-balance-summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px;margin:12px 0 16px;border:1px solid #cfe8d8;border-radius:16px;background:linear-gradient(135deg,#effaf3,#fff)}
+    .member-balance-summary>div{display:grid;gap:5px;min-width:0}
+    .member-balance-label{font-size:10px;font-weight:850;letter-spacing:.08em;color:#47715a}
+    .member-balance-summary strong{font-size:27px;line-height:1.15;letter-spacing:-.7px;color:#126b49;font-variant-numeric:tabular-nums}
+    .member-balance-summary small{font-size:11px;line-height:1.45;color:#64756c}
+    .member-balance-summary button{flex:0 0 auto}
     html[data-theme="dark"] .member-status-guide{background:#332b1d;border-color:#76613a;color:#ead9ae}
+    html[data-theme="dark"] .member-balance-summary{background:linear-gradient(135deg,#1d3528,#1b2921);border-color:#3e7657}
+    html[data-theme="dark"] .member-balance-label{color:#a9d9ba}
+    html[data-theme="dark"] .member-balance-summary strong{color:#a7ebc5}
+    html[data-theme="dark"] .member-balance-summary small{color:#bdcec2}
+    html[data-theme="dark"] .member-empty-state{background:#1b2921;border-color:#405448;color:#e5eee8}
+    html[data-theme="dark"] .member-empty-state p,
+    html[data-theme="dark"] .member-empty-state ol{color:#bdcec2}
+    html[data-theme="dark"] .member-commission-card{background:#1b2921;border-color:#3b4c41;color:#e5eee8}
+    html[data-theme="dark"] .member-commission-card .member-commission-amount span,
+    html[data-theme="dark"] .member-commission-card .member-commission-explanation,
+    html[data-theme="dark"] .member-commission-card .member-commission-details{color:#bdcec2}
+    html[data-theme="dark"] .member-commission-card .member-commission-details{border-color:#3b4c41}
+    html[data-theme="dark"] .member-commission-card .member-commission-amount strong{color:#f0f7f2}
     html[data-theme="dark"] .member-status-pill.pending{background:#49391e;color:#f4d48c}
     html[data-theme="dark"] .member-status-pill.validated{background:#1e422f;color:#a6e6bd}
     html[data-theme="dark"] .member-status-pill.rejected{background:#482624;color:#ffb4ad}
@@ -772,6 +791,10 @@ html[data-theme="dark"] #page-catalog .tag a{color:#83dfb0}
       <div><h2>Riwayat cashback</h2><p class="small">Pantau komisi dan cashback kamu. Saldo hanya bertambah setelah komisi disetujui Owner.</p></div>
       <button type="button" class="secondary" id="refreshMemberActivity" onclick="refreshMemberActivity()">Perbarui</button>
     </div>
+    <section class="member-balance-summary" aria-label="Ringkasan saldo cashback">
+      <div><span class="member-balance-label">SALDO CASHBACK TERSEDIA</span><strong id="cashbackAvailableBalance">Rp0</strong><small>Saldo yang sudah disetujui Owner dan siap digunakan.</small></div>
+      <button type="button" class="secondary" onclick="showDashboardPage('wallet')">Tarik saldo</button>
+    </section>
     <div class="member-status-guide" role="note">
       <strong>Kenapa saldo belum bertambah?</strong>
       <p>Setelah checkout, transaksi belum tentu langsung muncul. FixKembalian menunggu laporan komisi dari Shopee. Setelah laporan diterima, komisi diperiksa Owner. Cashback baru masuk saldo setelah disetujui.</p>
@@ -1856,7 +1879,10 @@ async function loadWalletBalance() {
 
   if (error) throw error;
 
-  el("balance").textContent = money(data?.balance || 0);
+  const availableBalance = money(data?.balance || 0);
+  el("balance").textContent = availableBalance;
+  const historyBalance = el("cashbackAvailableBalance");
+  if (historyBalance) historyBalance.textContent = availableBalance;
 }
 
 
