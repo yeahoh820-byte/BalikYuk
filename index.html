@@ -1276,6 +1276,7 @@ const employeeDemoTaskSeed=[
 ];
 let employeeDemoTasks=employeeDemoTaskSeed.map(task=>({...task}));
 let employeeDemoSelectedTask=null;
+const employeeDemoNoteInput=el("employeeDemoResultNote");if(employeeDemoNoteInput)employeeDemoNoteInput.addEventListener("input",()=>{el("employeeDemoNoteCount").textContent=employeeDemoNoteInput.value.length+"/500 karakter";});
 function employeeDemoEsc(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
 function renderEmployeeDemoTasks(){
  const host=el("employeeDemoTaskList");if(!host)return;
@@ -1288,7 +1289,7 @@ function openEmployeeDemoTask(index){
  const task=employeeDemoTasks[index];if(!task||["review","approved"].includes(task.action))return;
  employeeDemoSelectedTask=index;
  el("employeeDemoDetailTitle").textContent=task.title;
- el("employeeDemoInstructions").textContent=task.instructions;
+ el("employeeDemoInstructions").textContent=task.instructions+(task.reviewNote?"\nCatatan Owner: "+task.reviewNote:"");
  el("employeeDemoResultNote").value=task.note||"";
  el("employeeDemoNoteCount").textContent=(task.note||"").length+"/500 karakter";
  el("employeeDemoDetailPanel").classList.remove("hidden");
