@@ -27,6 +27,20 @@ test("recognizes UTM content and common affiliate report headers", () => {
   assert.equal(report.guessColumns(["Sub ID", "Order ID", "Est. Commission"]).commissionAmount, -1);
 });
 
+test("recognizes Shopee ID Pemesanan and does not mistake Tag Link for Sub ID", () => {
+  const columns = report.guessColumns([
+    "ID Pemesanan",
+    "Kode Pesanan Affiliate",
+    "Tag_link1",
+    "Tag_link2",
+    "Komisi Barang Shopee(Rp)"
+  ]);
+  assert.equal(columns.orderReference, 0);
+  assert.equal(columns.externalCommissionId, 1);
+  assert.equal(columns.subId, -1);
+  assert.equal(columns.commissionAmount, 4);
+});
+
 test("parses Indonesian Rupiah formats without silently rounding fractions", () => {
   assert.equal(report.parseRupiah("Rp 12.500"), 12500);
   assert.equal(report.parseRupiah("12,500"), 12500);
