@@ -1698,6 +1698,7 @@ async function loadProducts() {
       .from("product_submissions")
       .select("id,product_url,affiliate_url,status,admin_note,created_at")
       .eq("user_id", currentUser.id)
+      .is("hidden_at", null)
       .order("created_at", { ascending: false });
 
     if (error) throw error;
@@ -1719,6 +1720,8 @@ async function loadProducts() {
       const retryButton = item.status === "pending"
         ? `<button class="secondary product-action" onclick="retryAffiliateGeneration('${item.id}')">Coba siapkan link</button>`
         : "";
+      const hideButton = '<button class="danger product-action" onclick="hideProduct(\'' + item.id + '\')">Hapus dari daftar</button>';
+
       let statusNotice = "";
       if (item.status === "pending") {
         statusNotice = '<div class="notice">Pengajuan sedang diproses. Jika link otomatis belum tersedia, kamu bisa mencoba menyiapkannya kembali.</div>';
@@ -1740,6 +1743,7 @@ async function loadProducts() {
           ` : statusNotice}
           ${item.admin_note ? `<p class="product-admin-note">${escapeHTML(item.admin_note)}</p>` : ""}
           ${retryButton}
+          ${hideButton}
         </article>
       `;
     }).join("");
