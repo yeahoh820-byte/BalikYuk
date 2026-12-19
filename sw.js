@@ -1,4 +1,4 @@
-const CACHE_NAME = "fixkembalian-v48";
+const CACHE_NAME = "fixkembalian-v49";
 
 const FILES_TO_CACHE = [
   "./",
