@@ -37,6 +37,7 @@ test("parses Indonesian Rupiah formats without silently rounding fractions", () 
 
 test("extracts Sub ID from redirected URLs and UTM fields", () => {
   assert.equal(report.cleanSubId("utm_content=FixKembalian-abc---"), "FixKembalian-abc---");
+  assert.equal(report.cleanSubId("utm_content=FixKembalian-abc---&utm_source=an_11393331057"), "FixKembalian-abc---");
   assert.equal(report.cleanSubId("https://shopee.co.id/product/1/2?utm_content=FixKembalian-abc---"), "FixKembalian-abc---");
 });
 
