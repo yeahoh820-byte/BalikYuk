@@ -1266,8 +1266,10 @@ el('sort').addEventListener('change',render);el('market').addEventListener('chan
 syncSubcategories();
 render();
 window.refreshCatalogView = () => { render(); };
-function clearEmployeeDemoResetMessage(){if(employeeDemoResetMessageTimer){window.clearTimeout(employeeDemoResetMessageTimer);employeeDemoResetMessageTimer=null;}const notice=el("message");if(notice&&notice.textContent==="Simulasi dikembalikan ke kondisi awal.")clearMessage();}
 let employeeDemoResetMessageTimer=null;
+let employeeDemoNoticeText="";
+function clearEmployeeDemoResetMessage(){if(employeeDemoResetMessageTimer){window.clearTimeout(employeeDemoResetMessageTimer);employeeDemoResetMessageTimer=null;}const notice=el("message");if(notice&&employeeDemoNoticeText&&notice.textContent===employeeDemoNoticeText)clearMessage();employeeDemoNoticeText="";}
+function showEmployeeDemoNotice(text){clearEmployeeDemoResetMessage();employeeDemoNoticeText=text;message(text);employeeDemoResetMessageTimer=window.setTimeout(()=>{const notice=el("message");if(notice&&notice.textContent===employeeDemoNoticeText)clearMessage();employeeDemoNoticeText="";employeeDemoResetMessageTimer=null;},3500);}
 function showOwnerWorkspaceTab(tab){const allowed=["overview","matching","approval","payouts","team","employee-preview","demo-review"];if(!allowed.includes(tab))tab="overview";clearEmployeeDemoResetMessage();document.querySelectorAll("#page-admin .owner-tab-panel").forEach(p=>p.classList.toggle("hidden",p.id!=="ownerTab-"+tab));document.querySelectorAll("#page-admin [data-owner-tab]").forEach(b=>b.classList.toggle("active",b.dataset.ownerTab===tab));if(tab==="employee-preview")renderEmployeeDemoTasks();if(tab==="demo-review")renderOwnerDemoReviews();}window.showOwnerWorkspaceTab=showOwnerWorkspaceTab;
 const employeeDemoTaskSeed=[
 {category:"PENCOCOKAN",status:"Belum dimulai",button:"Mulai tugas",action:"start",title:"Periksa laporan komisi Shopee",batch:"DEMO-2026-001",detail:"12 baris laporan",instructions:"Periksa apakah total komisi aktual pada contoh laporan sesuai dengan ringkasan batch. Tandai baris yang terlihat tidak konsisten dan tulis kesimpulan singkat."},
@@ -1307,7 +1309,7 @@ function submitEmployeeDemoResult(){
  if(note.length<5){message("Catatan hasil minimal 5 karakter agar bisa dikirim.");return;}
  task.note=note;task.status="Menunggu review Owner";task.button="Menunggu review";task.action="review";
  closeEmployeeDemoDetail();renderEmployeeDemoTasks();renderOwnerDemoReviews();
- message("Hasil simulasi dikirim ke antrean review Owner. Tidak ada data database atau saldo yang berubah.");
+ showEmployeeDemoNotice("Hasil simulasi dikirim ke antrean review Owner. Tidak ada data database atau saldo yang berubah.");
 }
 function renderOwnerDemoReviews(){
  const host=el("ownerDemoReviewList");if(!host)return;
@@ -1320,12 +1322,11 @@ function reviewEmployeeDemoTask(index,decision){
  if(decision==="approve"){task.status="Disetujui Owner";task.button="Selesai";task.action="approved";task.reviewNote="Hasil disetujui dalam simulasi.";}
  else{task.status="Perlu revisi";task.button="Perbaiki & kirim ulang";task.action="revise";task.reviewNote="Mohon periksa kembali catatan dan lengkapi temuan sebelum dikirim ulang.";}
  renderEmployeeDemoTasks();renderOwnerDemoReviews();
- message(decision==="approve"?"Hasil tugas disetujui (simulasi).":"Tugas dikembalikan untuk revisi (simulasi).");
+ showEmployeeDemoNotice(decision==="approve"?"Hasil tugas disetujui (simulasi).":"Tugas dikembalikan untuk revisi (simulasi).");
 }
 function resetEmployeeDemoTasks(){
  employeeDemoTasks=employeeDemoTaskSeed.map(task=>({...task}));closeEmployeeDemoDetail();renderEmployeeDemoTasks();renderOwnerDemoReviews();
- clearEmployeeDemoResetMessage();message("Simulasi dikembalikan ke kondisi awal.");
- employeeDemoResetMessageTimer=window.setTimeout(()=>{clearEmployeeDemoResetMessage();},3500);
+ showEmployeeDemoNotice("Simulasi dikembalikan ke kondisi awal.");
 }
 window.openEmployeeDemoTask=openEmployeeDemoTask;window.closeEmployeeDemoDetail=closeEmployeeDemoDetail;
 window.submitEmployeeDemoResult=submitEmployeeDemoResult;window.updateEmployeeDemoTask=updateEmployeeDemoTask;
