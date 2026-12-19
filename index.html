@@ -252,6 +252,21 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
 #walletCard>*{position:relative;z-index:1}
 #walletCard #greeting{color:#fff;font-size:21px;font-weight:800;letter-spacing:-.45px;margin-bottom:18px}
 #walletCard .small{color:#e0f5e9}
+
+#homeProductCard{border-color:#cfe8d8}
+.home-product-heading{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.home-product-heading h2{margin:0 0 5px}
+.home-product-heading p{font-size:12px;line-height:1.55;margin:0;color:var(--muted)}
+.home-product-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:var(--mint);font-size:21px}
+#homeProductCard form{margin-top:14px}
+#homeProductCard input{margin-bottom:12px}
+#homeProductCard button{width:100%}
+.home-product-note{font-size:11px;line-height:1.55;margin:12px 0 0;color:var(--muted)}
+html[data-theme="dark"] #homeProductCard{background:#1b2921;border-color:#3e7657;color:#e5eee8}
+html[data-theme="dark"] .home-product-heading p,
+html[data-theme="dark"] .home-product-note{color:#bdcec2}
+html[data-theme="dark"] #homeProductCard input{background:#142019;border-color:#405448;color:#e5eee8}
+html[data-theme="dark"] #homeProductCard input::placeholder{color:#91a397}
 #walletCard .money{font-size:38px;color:#fff}
 #walletCard button.secondary{background:#ffffff20;color:#fff;border:1px solid #ffffff38}
 #walletCard button.secondary:hover{background:#ffffff30}
@@ -568,11 +583,16 @@ html[data-theme="dark"] #page-admin #adminWithdrawals .item{background:#1b2921;b
   <div class="card hidden" id="adminHomeCard"><p id="adminGreeting">Selamat datang, Owner!</p><h2>Ringkasan operasional</h2><p>Kelola pencocokan pesanan, periksa komisi, dan tinjau pekerjaan tim dari satu tempat.</p><div class="notice">Akun Owner tidak memiliki saldo cashback member. Gunakan menu Operasional untuk memeriksa transaksi dan persetujuan.</div><button type="button" onclick="showDashboardPage('admin')">Buka operasional →</button></div>
   <div class="card" id="walletCard">
     <p id="greeting">Halo!</p>
-    <div class="small">SALDO CASHBACK TERSEDIA</div>
-    <div class="money" id="balance">Rp0</div>
-    <p class="small">Saldo dari komisi yang sudah tervalidasi dan dapat digunakan sesuai ketentuan.</p>
-    <button class="secondary" onclick="document.getElementById('withdrawalCard').scrollIntoView({behavior:'smooth'})">Lihat penarikan ↓</button>
-    <button class="secondary" onclick="logout()">Keluar akun</button>
+    <p class="small">Selamat datang di FixKembalian. Ajukan produk Shopee yang ingin kamu belanjakan melalui form di bawah.</p>
+  </div>
+  <div class="card" id="homeProductCard">
+    <div class="home-product-heading"><span class="home-product-icon">🛍️</span><div><h2>Ajukan link produk</h2><p>Tempel link produk Shopee. Tim FixKembalian akan memeriksa pengajuanmu.</p></div></div>
+    <form id="productForm">
+      <label for="productUrl">Link produk Shopee</label>
+      <input id="productUrl" type="url" placeholder="https://shopee.co.id/..." autocomplete="url" required>
+      <button id="productBtn" type="submit">Ajukan produk</button>
+    </form>
+    <p class="home-product-note">Status pengajuan dan link yang sudah disetujui bisa kamu lihat di menu Pengajuan. Cashback hanya diberikan jika komisi berhasil diterima dan divalidasi.</p>
   </div>
   <div class="card member-checkout-guidance" id="memberCheckoutGuidance">
     <div class="member-guidance-icon">🛍️</div>
@@ -713,14 +733,8 @@ html[data-theme="dark"] #page-catalog .tag a{color:#83dfb0}
 </div>
   </section>
   <section class="app-page hidden" id="page-products">
-  <div class="card" id="productCard">
-    <h2>Ajukan produk pilihanmu</h2>
-    <p>Tempel link produk Shopee. FixKembalian akan memvalidasi dan membuat link affiliate secara otomatis.</p>
-    <form id="productForm"><label>Link produk Shopee</label><input id="productUrl" type="url" placeholder="https://shopee.co.id/..." required><button id="productBtn" type="submit">Ajukan &amp; Buat Link Otomatis</button></form>
-    <div class="notice">Pengajuan belum menjamin cashback. Cashback hanya diberikan jika komisi affiliate berhasil diverifikasi.</div>
-  </div>
   <div class="card" id="myProductsCard">
-    <h2>Produk yang kamu ajukan</h2>
+    <h2>Daftar pengajuan produk</h2><p class="small">Pantau status pemeriksaan dan buka link affiliate yang sudah disetujui.</p>
     <div class="product-filters" role="group" aria-label="Filter produk">
       <button type="button" id="productActiveTab" class="product-filter active" onclick="setProductView('active')">Aktif</button>
       <button type="button" id="productArchivedTab" class="product-filter" onclick="setProductView('archived')">Arsip</button>
@@ -1206,7 +1220,7 @@ function showDashboardPage(page) {
   const target = el("page-" + page);
   if (target) target.classList.remove("hidden");
   document.querySelectorAll(".nav-item").forEach(node => node.classList.toggle("active",node.dataset.page === page));
-  const titles = {home:"Ringkasan",catalog:"Katalog",products:"Produk",history:"Riwayat Cashback",wallet:"Dompet",admin:"Dashboard Admin"};
+  const titles = {home:"Ringkasan",catalog:"Katalog",products:"Pengajuan",history:"Cashback",wallet:"Dompet",admin:"Dashboard Admin"};
   el("pageHeading").textContent = titles[page] || "FixKembalian";
   window.scrollTo({top:0,behavior:"instant"});
 }
@@ -1797,7 +1811,6 @@ async function loadDashboard(user) {
     el("memberProductsNav").classList.remove("hidden");
     el("memberHistoryNav").classList.remove("hidden");
     el("memberWalletNav").classList.remove("hidden");
-    el("balance").textContent = "Memuat...";
     el("commissions").textContent = "Memuat...";
     await loadWalletBalance();
     await loadMemberCommissions();
@@ -1880,7 +1893,6 @@ async function loadWalletBalance() {
   if (error) throw error;
 
   const availableBalance = money(data?.balance || 0);
-  el("balance").textContent = availableBalance;
   const historyBalance = el("cashbackAvailableBalance");
   if (historyBalance) historyBalance.textContent = availableBalance;
 }
