@@ -2663,7 +2663,7 @@ async function reviewAffiliateCommission(id, action) {
   if (!db || !currentUser) return;
   if (!["validate", "reject"].includes(action)) return message("Aksi review tidak valid.");
   const promptText = action === "validate"
-    ? "Validasi komisi ini? Cashback 30% akan dikreditkan ke saldo buyer dan 70% dicatat sebagai pendapatan platform (FixKembalian)."
+    ? "Validasi komisi ini? Cashback 30% masuk ke buyer. Jika buyer memakai kode referral, pengajak menerima bonus 10% dari porsi platform untuk maksimal 3 transaksi valid pertama. Sisa porsi platform dicatat sebagai pendapatan FixKembalian."
     : "Tolak komisi ini? Tidak ada cashback yang diberikan.";
   if (!confirm(promptText)) return;
   try {
