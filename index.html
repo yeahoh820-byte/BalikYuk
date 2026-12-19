@@ -2000,7 +2000,7 @@ async function loadReferralProgram() {
     if (rewardResult.error) throw rewardResult.error;
     const code = String(profileResult.data?.referral_code || "").toUpperCase();
     if (!code) throw new Error("Kode ajakan belum tersedia.");
-    const inviteUrl = new URL(window.location.pathname, window.location.origin);
+    const inviteUrl = new URL("https://fixkembalian.pages.dev/");
     inviteUrl.searchParams.set("ref", code);
     const totalBonus = (rewardResult.data || []).reduce((sum, row) => sum + Number(row.reward_amount || 0), 0);
     el("referralCodeValue").textContent = code;
@@ -2016,7 +2016,7 @@ async function loadReferralProgram() {
 function getReferralShareDetails() {
   const code = el("referralCodeValue")?.textContent?.trim();
   if (!code || code === "Memuat..." || code === "Belum tersedia") return null;
-  const inviteUrl = new URL(window.location.pathname, window.location.origin);
+  const inviteUrl = new URL("https://fixkembalian.pages.dev/");
   inviteUrl.searchParams.set("ref", code);
   return {
     url: inviteUrl.toString(),
