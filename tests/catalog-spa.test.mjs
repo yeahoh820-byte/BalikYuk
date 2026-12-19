@@ -47,7 +47,7 @@ test('catalog script is isolated in an IIFE and inline scripts remain parseable'
 });
 
 test('service worker cache version is bumped for the integrated catalog', () => {
-  assert.match(sw, /fixkembalian-v30/);
+  assert.match(sw, /fixkembalian-v32/);
 });
 
 
