@@ -136,3 +136,8 @@ test('global notifications auto-dismiss and cancel stale dismissal timers', () =
   assert.match(html, /function clearMessage\(\) \{\s*if \(messageDismissTimer\)/);
   assert.match(sw, /fixkembalian-v45/);
 });
+
+test('admin member and Sub ID selection feedback uses the auto-dismissing global notice', () => {
+  assert.match(html, /function selectSubmissionForReconciliation\(submissionId\)[\s\S]*?message\("Anggota dan Sub ID terpilih\. Isi identitas pesanan serta komisi aktual dari laporan Shopee\."\)/);
+  assert.match(html, /let messageDismissTimer = null[\s\S]*?messageDismissTimer = window\.setTimeout\([\s\S]*?\}, 6000\)/);
+});
