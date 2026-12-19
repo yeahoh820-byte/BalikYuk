@@ -1,9 +1,10 @@
-const CACHE_NAME = "fixkembalian-v37";
+const CACHE_NAME = "fixkembalian-v38";
 
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
   "./manifest.json",
+  "./icons/fixkembalian.svg",
   "./affiliate-report-import.js",
   "./affiliate-report-import-ui.js"
 ];
