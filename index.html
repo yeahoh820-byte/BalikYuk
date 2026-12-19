@@ -282,6 +282,35 @@ html[data-theme="dark"] #homeProductCard input::placeholder{color:#91a397}
 #programCard .cashback-rate small{font-size:12px;color:#527260}
 #programCard .cashback-footnote{font-size:11px;line-height:1.5;color:#718078;margin:0}
 
+#referralCard{border-color:#cfe8d8;background:linear-gradient(145deg,#fff 0%,#f7fcf8 100%)}
+#referralCard .home-product-heading{align-items:center}
+#referralCard .home-product-icon{background:#e5f5eb;color:#12845b}
+#referralCard .home-product-heading p{color:#64756c}
+#referralCard .cashback-rate{display:flex;flex-direction:column;align-items:flex-start;gap:7px;background:#eaf7ef;border:1px solid #d4eadb;border-radius:17px;padding:16px;margin:14px 0}
+#referralCard .cashback-rate span{font-size:10px;letter-spacing:1px;font-weight:850;color:#397456}
+#referralCard .cashback-rate strong{font-size:25px;line-height:1.2;letter-spacing:.3px;color:#0d8054;overflow-wrap:anywhere}
+#referralCard .cashback-rate small{display:block;width:100%;font-size:12px;line-height:1.5;color:#527260;overflow-wrap:anywhere;word-break:break-word}
+#referralCard .admin-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#referralCard .admin-kpi{min-width:0;background:#fff;border:1px solid #e0ece4;border-radius:14px;padding:13px}
+#referralCard .admin-kpi .small{display:block;color:#64756c;font-size:11px;line-height:1.4}
+#referralCard .admin-kpi strong{display:block;margin-top:5px;color:#183329;font-size:21px;line-height:1.25;overflow-wrap:anywhere}
+#referralCard>p.small{font-size:12px;line-height:1.65;color:#64756c;margin:12px 0}
+#referralCard .hero-actions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:16px}
+#referralCard .hero-actions button{width:100%;min-width:0;min-height:46px;margin:0}
+html[data-theme="dark"] #referralCard{background:linear-gradient(145deg,#1b2921 0%,#1e3327 100%);border-color:#3e7657;color:#e5eee8}
+html[data-theme="dark"] #referralCard .home-product-heading p,
+html[data-theme="dark"] #referralCard>p.small{color:#bdcec2}
+html[data-theme="dark"] #referralCard .home-product-icon{background:#254636;color:#7de0ad}
+html[data-theme="dark"] #referralCard .cashback-rate{background:#20392b;border-color:#385a43}
+html[data-theme="dark"] #referralCard .cashback-rate span{color:#a7d9b8}
+html[data-theme="dark"] #referralCard .cashback-rate strong{color:#7de0ad}
+html[data-theme="dark"] #referralCard .cashback-rate small{color:#c0d8c7}
+html[data-theme="dark"] #referralCard .admin-kpi{background:#17231b;border-color:#405448}
+html[data-theme="dark"] #referralCard .admin-kpi .small{color:#bdcec2}
+html[data-theme="dark"] #referralCard .admin-kpi strong{color:#e5eee8}
+@media(min-width:560px){#referralCard .hero-actions{grid-template-columns:repeat(2,minmax(0,1fr))}#referralCard .hero-actions button:first-child{grid-column:1/-1}}
+
+
 
 /* Product list filters and safe archive actions */
 .product-filters{display:flex;gap:8px;padding:4px;background:#f1f7f3;border-radius:14px;margin:14px 0 10px}
