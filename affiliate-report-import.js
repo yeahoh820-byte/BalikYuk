@@ -77,7 +77,7 @@
   function guessColumns(headers) {
     const aliases = {
       subId: ["sub_id", "subid", "utm_content", "kode_sub_id", "id_sub", "sub_identifier"],
-      orderReference: ["order_id", "orderid", "order_sn", "order_reference", "nomor_pesanan", "no_pesanan", "pesanan"],
+      orderReference: ["order_id", "orderid", "order_sn", "order_reference", "id_pemesanan", "nomor_pesanan", "no_pesanan", "pesanan"],
       externalCommissionId: ["affiliate_order_id", "affiliate_order_code", "kode_pesanan_affiliate", "external_commission_id", "conversion_id", "commission_id", "id_komisi"],
       commissionAmount: ["commission_amount", "actual_commission", "komisi_aktual", "komisi_affiliate", "komisi", "commission", "total_commission"]
     };
