@@ -79,7 +79,7 @@
       subId: ["sub_id", "subid", "utm_content", "kode_sub_id", "id_sub", "sub_identifier"],
       orderReference: ["order_id", "orderid", "order_sn", "order_reference", "nomor_pesanan", "no_pesanan", "pesanan"],
       externalCommissionId: ["affiliate_order_id", "affiliate_order_code", "kode_pesanan_affiliate", "external_commission_id", "conversion_id", "commission_id", "id_komisi"],
-      commissionAmount: ["commission_amount", "actual_commission", "komisi_aktual", "komisi_affiliate", "komisi", "commission", "total_commission", "estimated_commission", "est_commission", "estimated_commission_amount"]
+      commissionAmount: ["commission_amount", "actual_commission", "komisi_aktual", "komisi_affiliate", "komisi", "commission", "total_commission"]
     };
     const normalized = headers.map(normalizeHeader);
     const result = {};
@@ -158,7 +158,7 @@
     const external = String(externalCommissionId ?? "").trim();
     if (!sub) throw new Error("Sub ID wajib diisi.");
     if (!order && !external) throw new Error("Nomor pesanan atau ID komisi affiliate wajib tersedia untuk mencegah pencatatan tanpa identitas transaksi.");
-    const key = [sub, order, external].join(":");
+    const key = [sub, order, external].filter(Boolean).join(":");
     if (key.length > 220) throw new Error("Kunci transaksi melebihi 220 karakter. Periksa ID pesanan pada CSV.");
     return key;
   }
