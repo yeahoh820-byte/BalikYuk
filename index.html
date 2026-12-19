@@ -13,7 +13,12 @@
   if (isRecovery) document.documentElement.dataset.recoveryMode = "true";
 })();
 </script>
-<meta name="theme-color" content="#159b67">
+<meta name="theme-color" content="#12845b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="FixKembalian">
+<link rel="icon" type="image/svg+xml" href="./icons/fixkembalian.svg">
 <link rel="manifest" href="./manifest.json">
 <title>FixKembalian — Belanja, Cashback Kembali!</title>
 <meta name="description" content="Dapatkan 30% dari komisi affiliate yang benar-benar diterima dan divalidasi FixKembalian. Bukan 30% dari harga produk.">
@@ -78,6 +83,7 @@ footer{padding:28px 4px;color:#87958d}
 #admin hr{border:0;border-top:1px solid var(--line)}
 .admin-reconcile{background:#fff;border:1px solid #e4ece7;border-radius:18px;padding:16px;margin:18px 0}
 .admin-reconcile-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.admin-reconcile-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .admin-reconcile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:14px}
 .admin-reconcile-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
 .admin-reconcile-card strong{display:block;overflow-wrap:anywhere}
@@ -90,6 +96,14 @@ footer{padding:28px 4px;color:#87958d}
 .admin-form-grid label{display:block}
 .admin-form-grid input,.admin-form-grid select{width:100%}
 .admin-help{font-size:12px;color:var(--muted);line-height:1.55}
+.csv-import-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.csv-import-actions button{width:auto}
+.csv-import-preview{display:grid;gap:8px;margin-top:12px}
+.csv-import-row{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.csv-import-row strong{display:block;overflow-wrap:anywhere}
+.csv-import-row .small{margin-top:4px;overflow-wrap:anywhere}
+.csv-import-row.is-error{border-color:#efc7c7;background:#fffafa}
+.csv-import-row.is-ready{border-color:#cfe9d8;background:#fbfffc}
 
 #commissionForm,#withdrawalForm,#productForm{max-width:680px}
 .hero{background:linear-gradient(120deg,#e9f8ef 0%,#f6fcf8 56%,#e0f5e9 100%);border:1px solid #d9efe1;border-radius:30px;padding:clamp(26px,5vw,58px);position:relative;overflow:hidden;box-shadow:var(--shadow)}
@@ -154,7 +168,7 @@ header{padding:5px 2px 14px}
 .guest-feature{margin-top:12px}
 .text-back{margin-bottom:18px}
 #dashboard{padding-bottom:80px}
-#dashboard>.app-topline{display:flex;align-items:center;justify-content:space-between;padding:7px 2px 12px}
+#dashboard>.app-topline{display:flex;align-items:center;justify-content:space-between;padding:7px 2px 12px}.topline-actions{display:flex;align-items:center;gap:8px}.topline-actions button{white-space:nowrap}
 #pageHeading{font-size:20px;letter-spacing:-.5px}
 .compact-logout{padding:9px 12px;font-size:12px}
 .dashboard-nav{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:30;display:flex;justify-content:space-around;gap:2px;padding:8px max(8px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(18px);box-shadow:0 -8px 24px rgba(15,50,34,.07);overflow-x:auto}
@@ -165,6 +179,10 @@ header{padding:5px 2px 14px}
 .app-page{animation:fadeUp .2s ease}
 .app-page.hidden{display:none!important}
 #page-home .card:first-child{margin-top:4px}
+body.admin-mode #walletCard,body.admin-mode #programCard{display:none!important}
+body.admin-mode #adminHomeCard{display:block!important}
+body.admin-mode #memberProductsNav,body.admin-mode #memberHistoryNav,body.admin-mode #memberWalletNav{display:none!important}
+body.admin-mode #homeProductCard,body.admin-mode #referralCard,body.admin-mode .nav-item[data-page="catalog"]{display:none!important}
 #page-home #programCard{margin-top:12px}
 #page-products .card,#page-history .card,#page-wallet .card{margin-top:8px}
 #page-admin #admin{margin-top:8px}
@@ -240,6 +258,21 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
 #walletCard>*{position:relative;z-index:1}
 #walletCard #greeting{color:#fff;font-size:21px;font-weight:800;letter-spacing:-.45px;margin-bottom:18px}
 #walletCard .small{color:#e0f5e9}
+
+#homeProductCard{border-color:#cfe8d8}
+.home-product-heading{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.home-product-heading h2{margin:0 0 5px}
+.home-product-heading p{font-size:12px;line-height:1.55;margin:0;color:var(--muted)}
+.home-product-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:var(--mint);font-size:21px}
+#homeProductCard form{margin-top:14px}
+#homeProductCard input{margin-bottom:12px}
+#homeProductCard button{width:100%}
+.home-product-note{font-size:11px;line-height:1.55;margin:12px 0 0;color:var(--muted)}
+html[data-theme="dark"] #homeProductCard{background:#1b2921;border-color:#3e7657;color:#e5eee8}
+html[data-theme="dark"] .home-product-heading p,
+html[data-theme="dark"] .home-product-note{color:#bdcec2}
+html[data-theme="dark"] #homeProductCard input{background:#142019;border-color:#405448;color:#e5eee8}
+html[data-theme="dark"] #homeProductCard input::placeholder{color:#91a397}
 #walletCard .money{font-size:38px;color:#fff}
 #walletCard button.secondary{background:#ffffff20;color:#fff;border:1px solid #ffffff38}
 #walletCard button.secondary:hover{background:#ffffff30}
@@ -248,6 +281,35 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
 #programCard .cashback-rate strong{font-size:34px;line-height:1.1;letter-spacing:-1px;color:#0d8054}
 #programCard .cashback-rate small{font-size:12px;color:#527260}
 #programCard .cashback-footnote{font-size:11px;line-height:1.5;color:#718078;margin:0}
+
+#referralCard{border-color:#cfe8d8;background:linear-gradient(145deg,#fff 0%,#f7fcf8 100%)}
+#referralCard .home-product-heading{align-items:center}
+#referralCard .home-product-icon{background:#e5f5eb;color:#12845b}
+#referralCard .home-product-heading p{color:#64756c}
+#referralCard .cashback-rate{display:flex;flex-direction:column;align-items:flex-start;gap:7px;background:#eaf7ef;border:1px solid #d4eadb;border-radius:17px;padding:16px;margin:14px 0}
+#referralCard .cashback-rate span{font-size:10px;letter-spacing:1px;font-weight:850;color:#397456}
+#referralCard .cashback-rate strong{font-size:25px;line-height:1.2;letter-spacing:.3px;color:#0d8054;overflow-wrap:anywhere}
+#referralCard .cashback-rate small{display:block;width:100%;font-size:12px;line-height:1.5;color:#527260;overflow-wrap:anywhere;word-break:break-word}
+#referralCard .admin-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#referralCard .admin-kpi{min-width:0;background:#fff;border:1px solid #e0ece4;border-radius:14px;padding:13px}
+#referralCard .admin-kpi .small{display:block;color:#64756c;font-size:11px;line-height:1.4}
+#referralCard .admin-kpi strong{display:block;margin-top:5px;color:#183329;font-size:21px;line-height:1.25;overflow-wrap:anywhere}
+#referralCard>p.small{font-size:12px;line-height:1.65;color:#64756c;margin:12px 0}
+#referralCard .hero-actions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:16px}
+#referralCard .hero-actions button{width:100%;min-width:0;min-height:46px;margin:0}
+html[data-theme="dark"] #referralCard{background:linear-gradient(145deg,#1b2921 0%,#1e3327 100%);border-color:#3e7657;color:#e5eee8}
+html[data-theme="dark"] #referralCard .home-product-heading p,
+html[data-theme="dark"] #referralCard>p.small{color:#bdcec2}
+html[data-theme="dark"] #referralCard .home-product-icon{background:#254636;color:#7de0ad}
+html[data-theme="dark"] #referralCard .cashback-rate{background:#20392b;border-color:#385a43}
+html[data-theme="dark"] #referralCard .cashback-rate span{color:#a7d9b8}
+html[data-theme="dark"] #referralCard .cashback-rate strong{color:#7de0ad}
+html[data-theme="dark"] #referralCard .cashback-rate small{color:#c0d8c7}
+html[data-theme="dark"] #referralCard .admin-kpi{background:#17231b;border-color:#405448}
+html[data-theme="dark"] #referralCard .admin-kpi .small{color:#bdcec2}
+html[data-theme="dark"] #referralCard .admin-kpi strong{color:#e5eee8}
+@media(min-width:560px){#referralCard .hero-actions{grid-template-columns:repeat(2,minmax(0,1fr))}#referralCard .hero-actions button:first-child{grid-column:1/-1}}
+
 
 
 /* Product list filters and safe archive actions */
@@ -260,6 +322,175 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
 .product-entry .product-admin-note{margin:10px 0 0;padding:10px 12px;background:#f7faf8;border-radius:10px;font-size:12px}
 .product-entry .archive-label{margin-top:10px;color:#75857b}
 .rejected-notice{background:#fff4f3;border-color:#f3d9d6;color:#8b4843}
+
+#page-admin .owner-hero{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px;border-radius:20px;background:linear-gradient(130deg,#e9f8f0,#f8fcfa 65%,#eef5ff);border:1px solid #d8eee2;margin-bottom:18px}#page-admin .owner-hero h2{font-size:clamp(24px,4vw,32px);margin:6px 0;color:#102a24}#page-admin .owner-hero p{margin:0;color:#64756f}#page-admin .owner-eyebrow{font-size:10px;font-weight:800;letter-spacing:.12em;color:#07805c}#page-admin .owner-hero-actions{display:flex;gap:8px;flex-wrap:wrap}#page-admin .owner-legacy-stats{display:none!important}#page-admin .owner-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}#page-admin .owner-kpis article,#page-admin .owner-panel-card,#page-admin .owner-team-grid article{background:#fff;border:1px solid #e3ece7;border-radius:16px;padding:15px;min-width:0}#page-admin .owner-kpis span,#page-admin .owner-kpis small{display:block;color:#64756f;font-size:12px}#page-admin .owner-kpis strong{display:block;font-size:26px;color:#102a24;margin:6px 0}#page-admin .owner-workspace-nav{display:flex;gap:7px;overflow-x:auto;padding:5px 1px 12px;margin:15px 0}#page-admin .owner-workspace-nav button{white-space:nowrap;border:1px solid #e3ece7;background:#fff;color:#476057;border-radius:999px;padding:9px 14px;font-size:12px;font-weight:700}#page-admin .owner-workspace-nav button.active{background:#087f5b;color:#fff;border-color:#087f5b}#page-admin .owner-overview-grid,#page-admin .owner-team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#page-admin .owner-panel-card h3{margin:8px 0;color:#102a24}#page-admin .owner-panel-card p,#page-admin .owner-team-grid p{font-size:13px;line-height:1.6;color:#64756f}#page-admin .owner-note,#page-admin .owner-warning{border-radius:13px;padding:14px 16px;margin-top:14px;background:#f0f7f3;border:1px solid #d9eae0;color:#36564a;font-size:13px;line-height:1.6}#page-admin .owner-warning{background:#fff8e8;border-color:#f2dfad;color:#76571b}#page-admin .owner-section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 16px}#page-admin .owner-section-heading h3{margin:5px 0}#page-admin .owner-section-heading p{margin:0;color:#64756f;font-size:13px}#page-admin .owner-team-grid h4{margin:8px 0}#page-admin .owner-team-grid button:disabled{opacity:.55;cursor:not-allowed}@media(max-width:680px){#page-admin .owner-hero{display:block;padding:17px}#page-admin .owner-hero-actions{margin-top:14px}#page-admin .owner-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#page-admin .owner-kpis article{padding:11px}#page-admin .owner-kpis strong{font-size:22px}#page-admin .owner-overview-grid,#page-admin .owner-team-grid{grid-template-columns:1fr}#page-admin .owner-section-heading{align-items:flex-start;flex-direction:column}}
+/* Owner/member theme switch */
+html[data-theme="dark"] #page-admin .admin-reconcile{background:#1b2921;border-color:#3b4c41;color:#e5eee8}
+html[data-theme="dark"] #page-admin .admin-reconcile h3,
+html[data-theme="dark"] #page-admin .admin-reconcile label{color:#e5eee8}
+html[data-theme="dark"] #page-admin .admin-reconcile .admin-help,
+html[data-theme="dark"] #page-admin .admin-reconcile .small{color:#b7c8bc}
+html[data-theme="dark"] #page-admin .admin-kpi{background:#24372b;border-color:#405448;color:#e5eee8}
+html[data-theme="dark"] #page-admin .admin-kpi strong{color:#f0f7f2}
+html[data-theme="dark"] #page-admin .admin-kpi .small{color:#c1d2c6}
+html[data-theme="dark"] #page-admin .admin-reconcile-card{background:#223329;border-color:#405448;color:#e5eee8}
+html[data-theme="dark"] #page-admin .admin-reconcile-card .small{color:#b7c8bc}
+html[data-theme="dark"] #page-admin .admin-reconcile input{background:#17231b;border-color:#405448;color:#e5eee8}
+html[data-theme="dark"] #page-admin .admin-reconcile input::placeholder{color:#91a397}
+#pullRefreshIndicator{position:fixed;z-index:80;top:calc(env(safe-area-inset-top) + 8px);left:50%;transform:translate(-50%,-150%);opacity:0;display:flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.14);font-size:12px;font-weight:700;transition:transform .18s ease,opacity .18s ease;pointer-events:none}
+#pullRefreshIndicator.visible{transform:translate(-50%,0);opacity:1}
+#pullRefreshIndicator .pull-refresh-icon{display:inline-block;font-size:16px}
+#pullRefreshIndicator.refreshing .pull-refresh-icon{animation:pullRefreshSpin .8s linear infinite}
+@keyframes pullRefreshSpin{to{transform:rotate(360deg)}}
+body{overscroll-behavior-y:contain}
+
+#themeToggle{padding:9px 11px;min-width:42px;font-size:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:none}
+#themeToggle:hover{background:var(--mint);transform:none;box-shadow:none}
+html[data-theme="dark"]{color-scheme:dark;--green:#55c995;--green2:#36ad7b;--mint:#203b30;--ink:#e5eee8;--muted:#a5b5aa;--line:#34483d;--surface:#1d2a23;--bg:#111a15;--navy:#e5eee8;--shadow:0 14px 40px rgba(0,0,0,.22)}
+html[data-theme="dark"] body{background:radial-gradient(ellipse at 50% -15%,#1c382a 0,transparent 42%),var(--bg);color:var(--ink)}
+html[data-theme="dark"] p,html[data-theme="dark"] label{color:#b4c3b8}
+html[data-theme="dark"] .card,html[data-theme="dark"] .info-tile,html[data-theme="dark"] .step,html[data-theme="dark"] .feature-button,html[data-theme="dark"] .public-trust article{background:var(--surface);border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .dashboard-nav{background:rgba(20,31,25,.96);border-color:var(--line)}
+html[data-theme="dark"] .nav-item{color:#a5b5aa}
+html[data-theme="dark"] .nav-item.active,html[data-theme="dark"] .nav-item:hover{background:#254636;color:#7de0ad}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#17231b;border-color:#405448;color:#e5eee8}
+html[data-theme="dark"] button.secondary{background:#293b30;color:#d8e9dd;border:1px solid #405448}
+html[data-theme="dark"] button.secondary:hover{background:#344b3c}
+html[data-theme="dark"] .notice,html[data-theme="dark"] .owner-note{background:#20392b;border-color:#385a43;color:#d4e9d9}
+html[data-theme="dark"] .owner-warning{background:#3a3020;border-color:#68552e;color:#f0dca8}
+html[data-theme="dark"] #admin,html[data-theme="dark"] #page-admin .owner-kpis article,html[data-theme="dark"] #page-admin .owner-panel-card,html[data-theme="dark"] #page-admin .owner-team-grid article,html[data-theme="dark"] .admin-reconcile,html[data-theme="dark"] .admin-reconcile-card{background:#1b2921;border-color:#3b4c41;color:var(--ink)}
+html[data-theme="dark"] #page-admin .owner-hero{background:linear-gradient(130deg,#203b2d,#1b2921 65%,#202d3a);border-color:#3a5143}
+html[data-theme="dark"] #page-admin .owner-hero h2,html[data-theme="dark"] #page-admin .owner-panel-card h3,html[data-theme="dark"] #page-admin .owner-kpis strong{color:#e5eee8}
+html[data-theme="dark"] #page-admin .owner-workspace-nav button{background:#1b2921;border-color:#405448;color:#c4d4c9}
+html[data-theme="dark"] #page-admin .owner-workspace-nav button.active{background:#167b55;color:white;border-color:#167b55}
+html[data-theme="dark"] .status{background:#293b30;color:#cce8d5}
+html[data-theme="dark"] .public-faq details,html[data-theme="dark"] .item{border-color:var(--line)}
+html[data-theme="dark"] .public-faq summary,html[data-theme="dark"] .logo{color:var(--ink)}
+html[data-theme="dark"] #page-admin .owner-note,
+html[data-theme="dark"] #page-admin .owner-note p{background:#20392b!important;border-color:#385a43!important;color:#d8e9dd!important}
+html[data-theme="dark"] #page-admin .owner-note strong{color:#f0f7f2!important}
+html[data-theme="dark"] #page-admin .owner-warning,
+html[data-theme="dark"] #page-admin .owner-warning p{background:#3a3020!important;border-color:#68552e!important;color:#f0dca8!important}
+html[data-theme="dark"] .hero{background:linear-gradient(130deg,#203b2d,#1b2921 70%)!important;border-color:#3a5143!important;color:#e5eee8}
+html[data-theme="dark"] .hero h1,html[data-theme="dark"] .hero h2{color:#e5eee8}
+html[data-theme="dark"] .cashback-rate{background:#203b30!important;border-color:#3d7257!important;color:#ccebd8!important}
+html[data-theme="dark"] .cashback-rate strong{color:#a7ebc5!important}
+html[data-theme="dark"] .cashback-footnote{color:#b7c8bc!important}
+html[data-theme="dark"] .public-trust article,
+html[data-theme="dark"] .info-tile,
+html[data-theme="dark"] .step{background:#1b2921!important;border-color:#3b4c41!important;color:#e5eee8!important}
+html[data-theme="dark"] .public-faq details{background:#1b2921!important;border-color:#3b4c41!important;color:#e5eee8}
+html[data-theme="dark"] .public-faq summary{color:#e5eee8}
+html[data-theme="dark"] #page-home .notice,
+html[data-theme="dark"] #page-products .notice,
+html[data-theme="dark"] #page-history .notice,
+html[data-theme="dark"] #page-wallet .notice{background:#20392b!important;border-color:#385a43!important;color:#d8e9dd!important}
+
+/* Owner operational records: keep every nested card readable in dark mode */
+html[data-theme="dark"] #page-admin .owner-tab-panel .notice,
+html[data-theme="dark"] #page-admin #adminCommissions .notice,
+html[data-theme="dark"] #page-admin #adminWithdrawals .notice{
+  background:#20392b!important;border-color:#385a43!important;color:#d8e9dd!important
+}
+html[data-theme="dark"] #page-admin .owner-tab-panel .item,
+html[data-theme="dark"] #page-admin #adminCommissions .item,
+html[data-theme="dark"] #page-admin #adminWithdrawals .item{
+  background:#1b2921!important;border:1px solid #3b4c41!important;border-radius:14px!important;
+  padding:15px!important;margin:10px 0!important;color:#e5eee8!important
+}
+html[data-theme="dark"] #page-admin .owner-tab-panel .item strong,
+html[data-theme="dark"] #page-admin #adminCommissions .item strong,
+html[data-theme="dark"] #page-admin #adminWithdrawals .item strong{color:#f0f7f2!important}
+html[data-theme="dark"] #page-admin .owner-tab-panel .item .small,
+html[data-theme="dark"] #page-admin #adminCommissions .item .small,
+html[data-theme="dark"] #page-admin #adminWithdrawals .item .small{color:#bdcec2!important}
+html[data-theme="dark"] #page-admin .owner-tab-panel .item .status,
+html[data-theme="dark"] #page-admin #adminCommissions .item .status,
+html[data-theme="dark"] #page-admin #adminWithdrawals .item .status{
+  background:#293b30!important;color:#d4e9d9!important;border:1px solid #405448
+}
+html[data-theme="dark"] #page-admin .owner-tab-panel .item button{margin:8px 7px 0 0}
+html[data-theme="dark"] #page-admin .owner-team-grid article{background:#1b2921!important;border-color:#3b4c41!important}
+html[data-theme="dark"] #page-admin .owner-team-grid h4{color:#e5eee8}
+html[data-theme="dark"] #page-admin .owner-team-grid p{color:#bdcec2}
+#page-admin .owner-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:14px}
+#page-admin .owner-flow article{padding:13px;border:1px solid #e3ece7;border-radius:13px;background:#f8fbf9;min-width:0}
+#page-admin .owner-flow b{display:block;font-size:12px;margin:5px 0}
+#page-admin .owner-flow span{font-size:11px;color:#64756f;line-height:1.5}
+#page-admin .owner-team-grid .team-icon{font-size:20px}
+#page-admin .owner-permission-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px}
+#page-admin .owner-permission-table th,#page-admin .owner-permission-table td{padding:10px 8px;text-align:left;border-bottom:1px solid #e3ece7;vertical-align:top}
+#page-admin .owner-permission-table th{color:#64756f;font-weight:750}
+html[data-theme="dark"] #page-admin .owner-flow article{background:#1b2921;border-color:#3b4c41}
+html[data-theme="dark"] #page-admin .owner-flow b{color:#e5eee8}
+html[data-theme="dark"] #page-admin .owner-flow span{color:#bdcec2}
+html[data-theme="dark"] #page-admin .owner-permission-table th,
+html[data-theme="dark"] #page-admin .owner-permission-table td{border-color:#3b4c41;color:#cbd9cf}
+@media(max-width:680px){#page-admin .owner-flow{grid-template-columns:repeat(2,minmax(0,1fr))}#page-admin .owner-permission-table{font-size:11px}#page-admin .owner-permission-table th,#page-admin .owner-permission-table td{padding:8px 5px}}
+
+html[data-theme="dark"] .welcome-hero{border-color:#315b43}
+html[data-theme="dark"] .feature-button small{color:#a5b5aa}
+html[data-theme="dark"] footer{color:#91a297}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Owner workspace polish: compact, touch-friendly, and consistent in both themes */
+#page-admin .owner-workspace-nav{
+  position:sticky;top:0;z-index:9;scrollbar-width:thin;
+  background:rgba(246,250,247,.94);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);overscroll-behavior-x:contain;
+}
+#page-admin .owner-workspace-nav button{min-height:42px;flex:0 0 auto;touch-action:pan-x}
+#page-admin .owner-tab-panel{min-width:0;scroll-margin-top:72px}
+#page-admin .owner-tab-panel>section{min-width:0}
+#page-admin .owner-note p{margin:6px 0 0}
+#page-admin .admin-reconcile{min-width:0;box-shadow:0 8px 24px rgba(20,65,45,.035)}
+#page-admin .admin-reconcile h3{margin-bottom:7px}
+#page-admin .admin-form-grid{margin-top:12px}
+#page-admin .admin-form-grid input,#page-admin .admin-form-grid select{min-width:0}
+#page-admin .csv-import-actions button{min-height:44px}
+#page-admin .csv-import-row{display:grid;gap:3px;overflow-wrap:anywhere}
+#page-admin .csv-import-row .small{line-height:1.5}
+#page-admin #affiliateCsvPreview{max-height:560px;overflow:auto;padding-right:3px;overscroll-behavior:contain}
+#page-admin #adminCommissions .item,#page-admin #adminWithdrawals .item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px;margin:10px 0}
+@media(max-width:680px){
+  #page-admin .owner-workspace-nav{margin:12px -2px 14px;padding:8px 2px}
+  #page-admin .owner-workspace-nav button{font-size:11px;padding:9px 12px}
+  #page-admin .admin-reconcile{padding:13px;border-radius:15px}
+  #page-admin .csv-import-actions{display:grid;grid-template-columns:1fr}
+  #page-admin .csv-import-actions button{width:100%;min-height:46px}
+  #page-admin #affiliateCsvPreview{max-height:460px}
+}
+html[data-theme="dark"] #page-admin .owner-workspace-nav{background:rgba(17,29,22,.94);border-color:#3b4c41}
+html[data-theme="dark"] #page-admin .admin-reconcile{box-shadow:none}
+html[data-theme="dark"] #page-admin #adminCommissions .item,
+html[data-theme="dark"] #page-admin #adminWithdrawals .item{background:#1b2921;border-color:#3b4c41;color:#e5eee8}
+
+
+#page-admin .csv-tracking-warning{margin:10px 0 14px}
+#page-admin .csv-tracking-warning strong{display:block;margin-bottom:4px}
+
+
+/* Submission result modal */
+.submission-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px}
+.submission-modal.hidden{display:none!important}
+.submission-modal-backdrop{position:absolute;inset:0;background:rgba(8,22,15,.62);backdrop-filter:blur(5px)}
+.submission-modal-panel{position:relative;width:min(100%,420px);padding:28px 22px 22px;border:1px solid var(--line);border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 24px 80px rgba(0,0,0,.25);text-align:center;animation:fadeUp .18s ease}
+.submission-modal-close{position:absolute;right:13px;top:10px;width:34px;height:34px;padding:0;border-radius:50%;background:#f1f5f2;color:#52665a;font-size:24px;line-height:1;box-shadow:none}
+.submission-result-icon{width:54px;height:54px;display:grid;place-items:center;margin:0 auto 14px;border-radius:18px;background:#e3f7eb;color:#16834f;font-size:28px;font-weight:900}
+.submission-result-eyebrow{font-size:10px;letter-spacing:1.1px;font-weight:800;color:var(--muted);margin:0 0 7px}
+.submission-modal-panel h2{font-size:21px;line-height:1.2;margin:0 0 9px}
+.submission-modal-panel>p:not(.submission-result-eyebrow){font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 15px}
+.submission-result-status{padding:10px 12px;border-radius:12px;background:#fff6df;color:#76550d;font-size:12px;font-weight:750;margin:0 0 14px}
+.submission-result-status.ready{background:#e5f8ec;color:#176b3d}
+.submission-result-status.rejected{background:#ffedeb;color:#a2342d}
+.submission-modal-panel .buy-button{display:block;margin:0 0 10px;text-align:center;text-decoration:none}
+.submission-modal-panel #submissionResultHistory{width:100%;margin:0}
+html[data-theme="dark"] .submission-modal-panel{background:#1b2921;border-color:#405448;color:#e5eee8}
+html[data-theme="dark"] .submission-modal-close{background:#2b3b31;color:#d8e8dd}
+html[data-theme="dark"] .submission-result-status{background:#3b321d;color:#f0d99b}
+html[data-theme="dark"] .submission-result-status.ready{background:#1e3d2b;color:#a9e7bd}
+html[data-theme="dark"] .submission-result-status.rejected{background:#432725;color:#ffc0b8}
+html[data-theme="dark"] .submission-modal-panel>p:not(.submission-result-eyebrow){color:#b8c9be}
 
 </style>
 </head>
@@ -349,6 +580,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
   <h2 id="authTitle">Masuk FixKembalian</h2>
   <form id="authForm">
     <div id="nameField" class="hidden"><label for="name">Nama panggilan</label><input id="name" placeholder="Mau dipanggil apa?" autocomplete="nickname"></div>
+    <div id="referralCodeField" class="hidden"><label for="referralCode">Kode ajakan teman (opsional)</label><input id="referralCode" maxlength="12" pattern="FK[A-Fa-f0-9]{10}" placeholder="Contoh: FK12AB34CD56" autocomplete="off"><p class="small">Kalau kamu mendapat link undangan, kode ini akan terisi otomatis.</p></div>
     <label for="email">Email</label><input id="email" type="email" required autocomplete="email" placeholder="nama@email.com">
     <label for="password">Password</label>
     <div class="password-field">
@@ -396,23 +628,34 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
 </section>
 
 <section id="dashboard" class="hidden">
-  <div class="app-topline"><div><div class="small">FIXKEMBALIAN MEMBER</div><strong id="pageHeading">Ringkasan</strong></div><button class="secondary compact-logout" onclick="logout()">Keluar</button></div>
+  <div id="pullRefreshIndicator" role="status" aria-live="polite"><span class="pull-refresh-icon">↓</span><span id="pullRefreshText">Tarik untuk memperbarui</span></div>
+  <div class="app-topline"><div><div class="small">FIXKEMBALIAN MEMBER</div><strong id="pageHeading">Ringkasan</strong></div><div class="topline-actions"><button id="themeToggle" type="button" class="secondary" aria-label="Aktifkan mode gelap" title="Ganti tema">🌙 Gelap</button><button class="secondary compact-logout" onclick="logout()">Keluar</button></div></div>
   <nav class="dashboard-nav" aria-label="Navigasi utama">
     <button class="nav-item active" data-page="home" onclick="showDashboardPage('home')"><span>⌂</span>Beranda</button>
     <button class="nav-item" data-page="catalog" onclick="showDashboardPage('catalog')"><span>⌕</span>Katalog</button>
-    <button class="nav-item" data-page="products" onclick="showDashboardPage('products')"><span>▤</span>Pengajuan</button>
-    <button class="nav-item" data-page="history" onclick="showDashboardPage('history')"><span>↩</span>Cashback</button>
-    <button class="nav-item" data-page="wallet" onclick="showDashboardPage('wallet')"><span>▣</span>Dompet</button>
-    <button class="nav-item hidden" id="adminNavBtn" data-page="admin" onclick="showDashboardPage('admin')"><span>⚙</span>Admin</button>
+    <button class="nav-item" id="memberProductsNav" data-page="products" onclick="showDashboardPage('products')"><span>▤</span>Pengajuan</button>
+    <button class="nav-item" id="memberHistoryNav" data-page="history" onclick="showDashboardPage('history')"><span>↩</span>Cashback</button>
+    <button class="nav-item" id="memberWalletNav" data-page="wallet" onclick="showDashboardPage('wallet')"><span>▣</span>Dompet</button>
+    <button class="nav-item hidden" id="adminNavBtn" data-page="admin" onclick="showDashboardPage('admin')"><span>⚙</span>Operasional</button>
   </nav>
   <section class="app-page" id="page-home">
+  <div class="card hidden" id="adminHomeCard"><p id="adminGreeting">Selamat datang, Owner!</p><h2>Ringkasan operasional</h2><p>Kelola pencocokan pesanan, periksa komisi, dan tinjau pekerjaan tim dari satu tempat.</p><div class="notice">Akun Owner tidak memiliki saldo cashback member dan tidak digunakan untuk mengajukan produk atau berbelanja melalui link affiliate sendiri. Pengajuan produk dilakukan oleh member; Owner memantau operasional dan memvalidasi komisi aktual.</div><button type="button" onclick="showDashboardPage('admin')">Buka operasional →</button></div>
   <div class="card" id="walletCard">
     <p id="greeting">Halo!</p>
-    <div class="small">SALDO CASHBACK TERSEDIA</div>
-    <div class="money" id="balance">Rp0</div>
-    <p class="small">Saldo dari komisi yang sudah tervalidasi dan dapat digunakan sesuai ketentuan.</p>
-    <button class="secondary" onclick="document.getElementById('withdrawalCard').scrollIntoView({behavior:'smooth'})">Lihat penarikan ↓</button>
-    <button class="secondary" onclick="logout()">Keluar akun</button>
+    <p class="small">Selamat datang di FixKembalian. Ajukan produk Shopee yang ingin kamu belanjakan melalui form di bawah.</p>
+  </div>
+  <div class="card" id="homeProductCard">
+    <div class="home-product-heading"><span class="home-product-icon">🛍️</span><div><h2>Ajukan link produk</h2><p>Tempel link produk Shopee. Tim FixKembalian akan memeriksa pengajuanmu.</p></div></div>
+    <form id="productForm">
+      <label for="productUrl">Link produk Shopee</label>
+      <input id="productUrl" type="url" placeholder="https://shopee.co.id/..." autocomplete="url" required>
+      <button id="productBtn" type="submit">Ajukan produk</button>
+    </form>
+    <p class="home-product-note">Status pengajuan dan link yang sudah disetujui bisa kamu lihat di menu Pengajuan. Cashback hanya diberikan jika komisi berhasil diterima dan divalidasi.</p>
+  </div>
+  <div class="card member-checkout-guidance" id="memberCheckoutGuidance">
+    <div class="member-guidance-icon">🛍️</div>
+    <div><strong>Baru selesai checkout?</strong><p>Transaksi mungkin belum langsung muncul. Kami menunggu laporan komisi dari Shopee. Cek menu Cashback untuk melihat status terbaru—saldo hanya bertambah setelah komisi disetujui.</p><button type="button" class="secondary" onclick="showDashboardPage('history')">Lihat status cashback →</button></div>
   </div>
   <div class="card" id="programCard">
     <h2>Cashback FixKembalian</h2>
@@ -423,6 +666,24 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
       <small>30% untuk pembeli · 70% untuk platform dari komisi aktual</small>
     </div>
     <p class="cashback-footnote">Kamu mendapat 30% dari komisi affiliate yang benar-benar diterima FixKembalian. Bukan 30% dari harga barang. Cashback masuk ke saldo setelah transaksi terlacak dan komisi diterima serta divalidasi.</p>
+  </div>
+  <div class="card" id="referralCard">
+    <div class="home-product-heading"><span class="home-product-icon">🎁</span><div><h2>Ajak teman, dapat bonus!</h2><p>Bagikan link undanganmu ke WhatsApp atau aplikasi sosial lainnya.</p></div></div>
+    <div class="cashback-rate">
+      <span>KODE AJAKAN KAMU</span>
+      <strong id="referralCodeValue">Memuat...</strong>
+      <small id="referralInviteUrl">Link undangan sedang disiapkan...</small>
+    </div>
+    <div class="admin-kpi-grid">
+      <div class="admin-kpi"><span class="small">Teman bergabung</span><strong id="referralCount">0</strong></div>
+      <div class="admin-kpi"><span class="small">Bonus terkumpul</span><strong id="referralBonusTotal">Rp0</strong></div>
+    </div>
+    <p class="small">Bonus pengajak sebesar 10% dari bagian platform untuk 3 transaksi valid pertama teman yang kamu ajak. Bonus masuk setelah komisi Shopee benar-benar diterima dan divalidasi. Cashback teman tetap 30% dan tidak dikurangi.</p>
+    <div class="hero-actions">
+      <button type="button" onclick="shareReferralWhatsApp()">Bagikan ke WhatsApp</button>
+      <button type="button" class="secondary" onclick="shareReferralLink()">Bagikan ke aplikasi lain</button>
+      <button type="button" class="secondary" onclick="copyReferralLink()">Salin link undangan</button>
+    </div>
   </div>
   </section>
 
@@ -461,6 +722,79 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
 #page-catalog .favorite-button{position:absolute;top:8px;right:8px;width:31px;height:31px;border:1px solid #e2e8f0;border-radius:50%;background:rgba(255,255,255,.94);color:#64748b;font-size:18px;line-height:1;display:grid;place-items:center}
 #page-catalog .favorite-button.active{color:#e11d48;background:#fff1f2;border-color:#fecdd3}
 @media(max-width:560px){#page-catalog .quick-guide span{max-width:100%}#page-catalog .favorite-filter{align-self:flex-start}}
+
+/* Catalog follows the app-wide theme instead of retaining its own light palette. */
+html[data-theme="dark"] #page-catalog{
+  --g:#55c995;--gd:#65d6a3;--mint:#203b30;--bg:#111a15;--ink:#e5eee8;
+  --muted:#a5b5aa;--line:#34483d;--white:#1d2a23
+}
+html[data-theme="dark"] #page-catalog .hero{background:linear-gradient(135deg,#1c382a,#1a2922 72%);border-color:#385544}
+html[data-theme="dark"] #page-catalog .hero h1,
+html[data-theme="dark"] #page-catalog .head h2,
+html[data-theme="dark"] #page-catalog .name,
+html[data-theme="dark"] #page-catalog .price,
+html[data-theme="dark"] #page-catalog .offer h3,
+html[data-theme="dark"] #page-catalog .offer-right strong{color:#e5eee8}
+html[data-theme="dark"] #page-catalog .search,
+html[data-theme="dark"] #page-catalog .chip,
+html[data-theme="dark"] #page-catalog .control,
+html[data-theme="dark"] #page-catalog .product,
+html[data-theme="dark"] #page-catalog .offer,
+html[data-theme="dark"] #page-catalog .empty,
+html[data-theme="dark"] #page-catalog .favorite-filter,
+html[data-theme="dark"] #page-catalog .market-chip{background:#1b2921;border-color:#3b4c41;color:#e5eee8}
+html[data-theme="dark"] #page-catalog .search input{background:transparent;color:#e5eee8}
+html[data-theme="dark"] #page-catalog .search input::placeholder{color:#91a397}
+html[data-theme="dark"] #page-catalog .thumb{background:linear-gradient(145deg,#24342c,#1d3a2d)}
+html[data-theme="dark"] #page-catalog .market{color:#d2e2d7}
+html[data-theme="dark"] #page-catalog .cashback,
+html[data-theme="dark"] #page-catalog .offer-cashback{background:#203b30;border-color:#3d7257;color:#a7ebc5}
+html[data-theme="dark"] #page-catalog .cashback em,
+html[data-theme="dark"] #page-catalog .effective-price{color:#b7d7c3}
+html[data-theme="dark"] #page-catalog .cashback .ratio,
+html[data-theme="dark"] #page-catalog .offer-badge{background:#294b38;color:#baf0cf}
+html[data-theme="dark"] #page-catalog .status{background:#293b30;color:#d4e9dd}
+html[data-theme="dark"] #page-catalog .notice{background:#3a3020;border-color:#68552e;color:#f0dca8}
+/* Calm amber notification treatment in dark mode, shared across member and Owner views. */
+html[data-theme="dark"] .notice,
+html[data-theme="dark"] #message,
+html[data-theme="dark"] #page-admin .owner-warning,
+html[data-theme="dark"] #page-admin .owner-warning p{
+  background:#332b1d!important;
+  border:1px solid #76613a!important;
+  color:#ead9ae!important;
+}
+html[data-theme="dark"] .notice strong,
+html[data-theme="dark"] #message strong,
+html[data-theme="dark"] #page-admin .owner-warning strong{
+  color:#f5e8c8!important;
+}
+html[data-theme="dark"] .notice a,
+html[data-theme="dark"] #message a{
+  color:#f3cf83!important;
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+html[data-theme="dark"] #message{
+  box-shadow:0 12px 32px rgba(0,0,0,.28)!important;
+}
+html[data-theme="dark"] #page-catalog .notice{
+  background:#332b1d!important;border-color:#76613a!important;color:#ead9ae!important;
+}
+
+html[data-theme="dark"] #page-catalog .offer.best{background:#1d3528;border-color:#3e7657}
+html[data-theme="dark"] #page-catalog .catalog-bottom-nav{background:rgba(17,26,21,.97);border-color:#34483d}
+html[data-theme="dark"] #page-catalog .catalog-bottom-nav a{color:#a5b5aa}
+html[data-theme="dark"] #page-catalog .catalog-bottom-nav a.active{background:#254636;color:#8ee4b4}
+html[data-theme="dark"] #page-catalog .quick-guide{background:linear-gradient(110deg,#1c382a,#1b2921);border-color:#385544;color:#d6eee0}
+html[data-theme="dark"] #page-catalog .quick-guide span{color:#b7d7c3}
+html[data-theme="dark"] #page-catalog .favorite-filter span{background:#293b30;color:#d4e9dd}
+html[data-theme="dark"] #page-catalog .favorite-filter.active{background:#432631;border-color:#754052;color:#ffc0cf}
+html[data-theme="dark"] #page-catalog .favorite-button{background:rgba(29,42,35,.96);border-color:#405448;color:#d4e9dd}
+html[data-theme="dark"] #page-catalog .favorite-button.active{background:#432631;border-color:#754052;color:#ff9db5}
+html[data-theme="dark"] #page-catalog footer{border-color:#34483d;color:#a5b5aa}
+html[data-theme="dark"] #page-catalog footer a,
+html[data-theme="dark"] #page-catalog .tag a{color:#83dfb0}
 </style>
     <div class="demo"><b>PROTOTIPE DATA DEMO</b> — Harga, ongkir, rating, dan estimasi cashback hanya ilustrasi; belum terhubung ke marketplace.</div>
 <div class="wrap">
@@ -476,23 +810,84 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
 </div>
   </section>
   <section class="app-page hidden" id="page-products">
-  <div class="card" id="productCard">
-    <h2>Ajukan produk pilihanmu</h2>
-    <p>Tempel link produk Shopee. FixKembalian akan memvalidasi dan membuat link affiliate secara otomatis.</p>
-    <form id="productForm"><label>Link produk Shopee</label><input id="productUrl" type="url" placeholder="https://shopee.co.id/..." required><button id="productBtn" type="submit">Ajukan &amp; Buat Link Otomatis</button></form>
-    <div class="notice">Pengajuan belum menjamin cashback. Cashback hanya diberikan jika komisi affiliate berhasil diverifikasi.</div>
-  </div>
   <div class="card" id="myProductsCard">
-    <h2>Produk yang kamu ajukan</h2>
-    <div class="product-filters" role="group" aria-label="Filter produk">
-      <button type="button" id="productActiveTab" class="product-filter active" onclick="setProductView('active')">Aktif</button>
-      <button type="button" id="productArchivedTab" class="product-filter" onclick="setProductView('archived')">Arsip</button>
-    </div>
-    <div id="productList">Memuat pengajuan...</div>
+    <h2>Riwayat pengajuan</h2><p class="small">Semua produk yang pernah kamu ajukan, beserta status dan link belanjanya.</p>
+    <div id="productList">Memuat riwayat...</div>
   </div>
   </section>
+  <style id="member-cashback-status-styles">
+    .member-checkout-guidance{display:flex;align-items:flex-start;gap:12px;border-color:#b8e5cc;background:#f2fbf5}
+    .member-guidance-icon{font-size:25px;line-height:1.2}
+    .member-checkout-guidance strong{display:block}
+    .member-checkout-guidance p{font-size:12px;line-height:1.6;color:var(--muted,#64748b);margin:5px 0 10px}
+    .member-checkout-guidance button{width:auto}
+    html[data-theme="dark"] .member-checkout-guidance{background:#1d3528;border-color:#3e7657}
+    @media(max-width:520px){.member-checkout-guidance button{width:100%}}
+    .member-history-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px}
+    .member-history-heading h2{margin:0 0 5px}
+    .member-history-heading .small{margin:0;line-height:1.55}
+    .member-history-heading button{flex:0 0 auto}
+    .member-status-guide{padding:14px 15px;margin:12px 0 16px;border:1px solid #f2d69a;border-radius:14px;background:#fff9e9;color:#70521c;font-size:13px;line-height:1.6}
+    .member-status-guide p{margin:5px 0 0}
+    .member-empty-state{padding:22px 17px;border:1px dashed var(--line,#dbe5dd);border-radius:15px;text-align:left;background:var(--surface-soft,#f8fbf9)}
+    .member-empty-icon{font-size:28px;margin-bottom:8px}
+    .member-empty-state>strong{display:block;font-size:16px}
+    .member-empty-state p,.member-empty-state ol{font-size:13px;line-height:1.65;color:var(--muted,#64748b)}
+    .member-empty-state ol{padding-left:20px}
+    .member-empty-state button{width:100%;margin-top:8px}
+    .member-commission-card{padding:15px;margin:12px 0;border:1px solid var(--line,#dbe5dd);border-radius:15px;background:var(--card-bg,#fff)}
+    .member-commission-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .member-status-pill{display:inline-flex;padding:6px 10px;border-radius:99px;font-size:11px;font-weight:750}
+    .member-status-pill.pending{background:#fff4d8;color:#805a09}
+    .member-status-pill.validated{background:#e1f7e9;color:#176b3b}
+    .member-status-pill.rejected{background:#fee9e7;color:#9c3029}
+    .member-commission-amount{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:14px 0 5px}
+    .member-commission-amount span{font-size:12px;color:var(--muted,#64748b)}
+    .member-commission-amount strong{font-size:21px;font-variant-numeric:tabular-nums}
+    .member-commission-explanation{font-size:12px;line-height:1.55;color:var(--muted,#64748b);margin:5px 0 12px}
+    .member-commission-details{display:grid;gap:5px;padding-top:10px;border-top:1px solid var(--line,#dbe5dd);font-size:11px;color:var(--muted,#64748b);overflow-wrap:anywhere}
+    .member-commission-details b{color:inherit;font-weight:700}
+    .member-balance-summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px;margin:12px 0 16px;border:1px solid #cfe8d8;border-radius:16px;background:linear-gradient(135deg,#effaf3,#fff)}
+    .member-balance-summary>div{display:grid;gap:5px;min-width:0}
+    .member-balance-label{font-size:10px;font-weight:850;letter-spacing:.08em;color:#47715a}
+    .member-balance-summary strong{font-size:27px;line-height:1.15;letter-spacing:-.7px;color:#126b49;font-variant-numeric:tabular-nums}
+    .member-balance-summary small{font-size:11px;line-height:1.45;color:#64756c}
+    .member-balance-summary button{flex:0 0 auto}
+    html[data-theme="dark"] .member-status-guide{background:#332b1d;border-color:#76613a;color:#ead9ae}
+    html[data-theme="dark"] .member-balance-summary{background:linear-gradient(135deg,#1d3528,#1b2921);border-color:#3e7657}
+    html[data-theme="dark"] .member-balance-label{color:#a9d9ba}
+    html[data-theme="dark"] .member-balance-summary strong{color:#a7ebc5}
+    html[data-theme="dark"] .member-balance-summary small{color:#bdcec2}
+    html[data-theme="dark"] .member-empty-state{background:#1b2921;border-color:#405448;color:#e5eee8}
+    html[data-theme="dark"] .member-empty-state p,
+    html[data-theme="dark"] .member-empty-state ol{color:#bdcec2}
+    html[data-theme="dark"] .member-commission-card{background:#1b2921;border-color:#3b4c41;color:#e5eee8}
+    html[data-theme="dark"] .member-commission-card .member-commission-amount span,
+    html[data-theme="dark"] .member-commission-card .member-commission-explanation,
+    html[data-theme="dark"] .member-commission-card .member-commission-details{color:#bdcec2}
+    html[data-theme="dark"] .member-commission-card .member-commission-details{border-color:#3b4c41}
+    html[data-theme="dark"] .member-commission-card .member-commission-amount strong{color:#f0f7f2}
+    html[data-theme="dark"] .member-status-pill.pending{background:#49391e;color:#f4d48c}
+    html[data-theme="dark"] .member-status-pill.validated{background:#1e422f;color:#a6e6bd}
+    html[data-theme="dark"] .member-status-pill.rejected{background:#482624;color:#ffb4ad}
+    @media(max-width:520px){.member-history-heading{align-items:stretch;flex-direction:column}.member-history-heading button{width:100%}.member-commission-amount{align-items:flex-start;flex-direction:column;gap:4px}}
+  </style>
   <section class="app-page hidden" id="page-history">
-  <div class="card" id="cashbackCard"><h2>Riwayat cashback</h2><div id="commissions">Memuat...</div></div>
+  <div class="card" id="cashbackCard">
+    <div class="member-history-heading">
+      <div><h2>Riwayat cashback</h2><p class="small">Pantau komisi dan cashback kamu. Saldo hanya bertambah setelah komisi disetujui Owner.</p></div>
+      <button type="button" class="secondary" id="refreshMemberActivity" onclick="refreshMemberActivity()">Perbarui</button>
+    </div>
+    <section class="member-balance-summary" aria-label="Ringkasan saldo cashback">
+      <div><span class="member-balance-label">SALDO CASHBACK TERSEDIA</span><strong id="cashbackAvailableBalance">Rp0</strong><small>Saldo yang sudah disetujui Owner dan siap digunakan.</small></div>
+      <button type="button" class="secondary" onclick="showDashboardPage('wallet')">Tarik saldo</button>
+    </section>
+    <div class="member-status-guide" role="note">
+      <strong>Kenapa saldo belum bertambah?</strong>
+      <p>Setelah checkout, transaksi belum tentu langsung muncul. FixKembalian menunggu laporan komisi dari Shopee. Setelah laporan diterima, komisi diperiksa Owner. Cashback baru masuk saldo setelah disetujui.</p>
+    </div>
+    <div id="commissions" aria-live="polite">Memuat...</div>
+  </div>
   </section>
   <section class="app-page hidden" id="page-wallet">
   <div class="card" id="withdrawalCard">
@@ -511,12 +906,30 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
   </section>
   <section class="app-page hidden" id="page-admin">
   <section id="admin" class="card hidden">
-    <h2>Dashboard Admin</h2><p>Pantau member, cocokkan transaksi affiliate, validasi cashback, dan kelola pembayaran.</p>
-    <div id="adminStats"></div>
+    <div class="owner-hero"><div><span class="owner-eyebrow">PUSAT KENDALI FIXKEMBALIAN</span><h2>Dashboard Owner</h2><p>Pantau tim, transaksi, cashback, dan operasional bisnis dari satu tempat.</p></div><div class="owner-hero-actions"><button type="button" onclick="loadOwnerWorkspace()">Perbarui data</button></div></div>
+    <div class="owner-note"><strong>Cakupan data operasional</strong><p>Ringkasan dan antrean menampilkan data seluruh anggota yang dapat diakses akun Owner/Admin. Keputusan validasi komisi dan pencairan tetap diperiksa melalui RPC serta kebijakan database.</p></div><div id="adminStats" class="owner-legacy-stats"></div><div class="owner-kpis"><article><span>Pengajuan member</span><strong id="ownerSubmissionCount">—</strong><small>Data pengajuan</small></article><article><span>Komisi pending</span><strong id="ownerPendingCount">—</strong><small>Menunggu keputusan Owner</small></article><article><span>Penarikan pending</span><strong id="ownerPayoutCount">—</strong><small>Permintaan member</small></article><article><span>Tim operasional</span><strong>0</strong><small>Akun karyawan khusus belum aktif</small></article></div><nav class="owner-workspace-nav"><button class="active" type="button" data-owner-tab="overview" onclick="showOwnerWorkspaceTab('overview')">Ringkasan</button><button type="button" data-owner-tab="matching" onclick="showOwnerWorkspaceTab('matching')">Pencocokan</button><button type="button" data-owner-tab="approval" onclick="showOwnerWorkspaceTab('approval')">Persetujuan cashback</button><button type="button" data-owner-tab="payouts" onclick="showOwnerWorkspaceTab('payouts')">Pencairan member</button><button type="button" data-owner-tab="team" onclick="showOwnerWorkspaceTab('team')">Manajemen tim</button></nav><section class="owner-tab-panel" id="ownerTab-overview"><div class="owner-overview-grid"><article class="owner-panel-card"><span class="owner-eyebrow">OPERASIONAL</span><h3>Periksa pekerjaan tim</h3><p>Hasil pencocokan yang disimpan operator nantinya masuk ke antrean Owner untuk diperiksa sebelum disetujui.</p><button type="button" onclick="showOwnerWorkspaceTab('matching')">Buka pencocokan</button></article><article class="owner-panel-card"><span class="owner-eyebrow">KONTROL BISNIS</span><h3>Persetujuan tetap di Owner</h3><p>Validasi cashback, keputusan pencairan, pengaturan komisi, dan pengelolaan akun karyawan tetap di tangan Owner.</p><button type="button" class="secondary" onclick="showOwnerWorkspaceTab('approval')">Lihat persetujuan</button></article></div><div class="owner-note"><strong>Monitoring karyawan</strong><p>Log aktivitas per karyawan dan antrean persetujuan operator akan diaktifkan setelah role, audit log, dan kebijakan akses database selesai dibangun.</p></div></section>
+    <section class="owner-tab-panel hidden" id="ownerTab-matching"><section class="admin-reconcile" aria-labelledby="affiliateCsvTitle" id="affiliateReportImport">
+      <div class="admin-reconcile-head"><div><h3 id="affiliateCsvTitle">Import laporan Shopee (CSV)</h3><p class="admin-help">Unggah laporan Affiliate Shopee. Sistem mencocokkan Sub ID dengan anggota dan menyimpan komisi sebagai pending untuk diperiksa Owner. Jangan gunakan kolom Estimasi/Estimated Commission.</p><div class="owner-warning csv-tracking-warning"><strong>Catatan tracking:</strong> Ekspor Shopee bisa tidak memiliki kolom Sub ID. Tag_link1 yang hanya berisi nama kampanye seperti “FixKembalian” bukan identitas unik member. Jangan pilih kolom tag sebagai Sub ID kecuali nilainya benar-benar memuat kode unik member.</div></div></div>
+      <label for="affiliateReportFile">File laporan CSV</label>
+      <input id="affiliateReportFile" type="file" accept=".csv,text/csv">
+      <label for="affiliateReportReference">Referensi laporan (opsional)</label>
+      <input id="affiliateReportReference" type="text" maxlength="220" placeholder="Otomatis memakai nama file jika kosong">
+      <div id="affiliateCsvMapping" class="admin-form-grid hidden">
+        <div><label for="affiliateCsvSubIdColumn">Kolom Sub ID *</label><select id="affiliateCsvSubIdColumn"></select></div>
+        <div><label for="affiliateCsvOrderColumn">Kolom nomor pesanan</label><select id="affiliateCsvOrderColumn"></select></div>
+        <div><label for="affiliateCsvExternalColumn">Kolom ID pesanan affiliate</label><select id="affiliateCsvExternalColumn"></select></div>
+        <div><label for="affiliateCsvAmountColumn">Kolom komisi aktual *</label><select id="affiliateCsvAmountColumn"></select></div>
+      </div>
+      <div class="csv-import-actions"><button id="affiliateCsvPreviewButton" type="button" disabled>Pratinjau pencocokan</button><button id="affiliateCsvImportButton" type="button" disabled>Import sebagai pending</button></div>
+      <div id="affiliateCsvStatus" class="notice" aria-live="polite">Pilih file CSV laporan Shopee untuk memulai.</div>
+      <div id="affiliateCsvPreview" class="csv-import-preview"></div>
+    </section>
     <section class="admin-reconcile" aria-labelledby="reconcileTitle">
       <div class="admin-reconcile-head">
         <div><h3 id="reconcileTitle">Pencocokan pesanan manual</h3><p class="admin-help">Cari pengajuan member, cocokkan Sub ID dengan laporan Shopee, lalu catat nomor pesanan dan kode pesanan affiliate.</p></div>
-        <button class="secondary" type="button" onclick="loadAdminReconciliation()">Muat ulang pengajuan</button>
+        <div class="admin-reconcile-actions">
+          <button type="button" onclick="loadAdminReconciliation()">Muat ulang pengajuan</button>
+        </div>
       </div>
       <label for="adminReconcileSearch">Cari nama member, ID pengajuan, Sub ID, atau nama produk</label>
       <input id="adminReconcileSearch" type="search" placeholder="Contoh: by_b9e9d90ecd504729 atau nama produk">
@@ -524,7 +937,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
       <div id="adminReconcileList" class="admin-reconcile-grid"><div class="small">Memuat pengajuan member...</div></div>
     </section>
     <hr style="border-color:#e5eee9;margin:25px 0">
-    <h3>Catat komisi dari laporan Shopee</h3><p class="admin-help">Pilih pengajuan di atas untuk mengisi member dan Sub ID otomatis. Masukkan nomor pesanan, kode pesanan affiliate, dan komisi aktual dari laporan. Catatan disimpan sebagai pending; cashback belum dikreditkan.</p>
+    <h3>Catat komisi manual</h3><p class="admin-help">Pilih pengajuan di atas untuk mengisi member dan Sub ID otomatis. Masukkan nomor pesanan, kode pesanan affiliate, dan komisi aktual dari laporan. Catatan disimpan sebagai pending; cashback belum dikreditkan.</p>
     <form id="commissionForm">
       <div class="admin-form-grid">
         <div><label>Member pemilik pengajuan</label><select id="commissionUser" required><option value="">Memuat daftar member...</option></select></div>
@@ -536,16 +949,56 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #72c9
       </div>
       <button id="commissionBtn" type="submit">Simpan komisi pending</button>
     </form>
-    <div class="notice">Pembagian: 30% untuk cashback buyer dan 70% untuk pendapatan platform. Perhitungan dilakukan server saat komisi divalidasi.</div>
-    <h3>Review komisi affiliate</h3><button class="secondary" onclick="loadAdminCommissions()">Muat ulang komisi</button><div id="adminCommissions">Memuat komisi...</div>
+    <div id="commissionPreview" class="notice hidden" aria-live="polite"></div>
+    <div class="notice">Simulasi pembagian hanya perkiraan berdasarkan angka yang dimasukkan. Komisi pending belum menambah saldo member atau pendapatan tersedia Owner.</div>
     <div id="adminData" class="hidden" aria-hidden="true"></div>
-    <hr style="border-color:#e5eee9;margin:25px 0">
-    <h3>Daftar penarikan saldo</h3><button class="secondary" onclick="loadAdminWithdrawals()">Muat ulang penarikan</button><div id="adminWithdrawals">Memuat penarikan...</div>
+    </section><section class="owner-tab-panel hidden" id="ownerTab-approval"><div class="owner-section-heading"><div><span class="owner-eyebrow">KONTROL OWNER</span><h3>Persetujuan cashback</h3><p>Periksa komisi dan nominal sebelum cashback dikreditkan ke member.</p></div><button class="secondary" onclick="loadAdminCommissions()">Muat ulang</button></div><div class="owner-warning">Pembagian yang dituju: 70% untuk platform dan 30% untuk member. Komisi berstatus pending belum masuk saldo; kredit cashback hanya dilakukan setelah Owner memvalidasi komisi melalui RPC.</div><div id="adminCommissions">Memuat komisi...</div></section>
+    <section class="owner-tab-panel hidden" id="ownerTab-payouts"><div class="owner-section-heading"><div><span class="owner-eyebrow">PEMBAYARAN MEMBER</span><h3>Pencairan cashback member</h3><p>Ini untuk memproses permintaan penarikan member, bukan dompet Owner.</p></div><button class="secondary" onclick="loadAdminWithdrawals()">Muat ulang</button></div><div id="adminWithdrawals">Memuat penarikan...</div></section>
+    <section class="owner-tab-panel hidden" id="ownerTab-team">
+      <div class="owner-section-heading"><div><span class="owner-eyebrow">ADAPTASI LONGFLOW ERP</span><h3>Manajemen karyawan</h3><p>Rancang tim operasional tanpa membuka akses Admin kepada akun karyawan.</p></div></div>
+      <div class="owner-team-grid">
+        <article><div class="team-icon">👤</div><h4>Data & undangan karyawan</h4><p>Nama, email kerja, ID internal otomatis, jabatan, tanggal bergabung, status aktif/nonaktif, dan riwayat perubahan profil.</p><button type="button" disabled>Undangan terkunci</button></article>
+        <article><div class="team-icon">📋</div><h4>Penugasan & antrean kerja</h4><p>Owner membagikan tugas pencocokan, operator mengambil antrean, menyimpan bukti, lalu mengirim hasil untuk persetujuan Owner.</p><button type="button" disabled>Antrean belum aktif</button></article>
+        <article><div class="team-icon">📈</div><h4>Kinerja & target operasional</h4><p>Pantau tugas selesai, tertunda, dikoreksi, waktu penyelesaian, dan tingkat kecocokan. Angka hanya muncul dari data aktivitas nyata.</p><button type="button" disabled>Monitoring belum aktif</button></article>
+        <article><div class="team-icon">🧾</div><h4>Aktivitas & audit trail</h4><p>Catat pelaku, waktu, tindakan, data sebelum/sesudah, alasan koreksi, dan ID transaksi terkait. Log sensitif tidak bisa diubah operator.</p><button type="button" disabled>Audit log belum aktif</button></article>
+        <article><div class="team-icon">🛡️</div><h4>Role & batas akses</h4><p>Hak akses ditentukan server dan database, bukan sekadar menyembunyikan tombol di layar.</p><button type="button" disabled>Role operator belum tersedia</button></article>
+        <article><div class="team-icon">🔒</div><h4>Nonaktifkan & cabut sesi</h4><p>Owner dapat menonaktifkan akun, mencabut sesi aktif, memindahkan tugas, dan menyimpan alasan penonaktifan.</p><button type="button" disabled>Kontrol keamanan belum aktif</button></article>
+      </div>
+      <div class="owner-panel-card" style="margin-top:14px"><h3>Alur kerja yang direncanakan</h3><div class="owner-flow">
+        <article><span>01 · OWNER</span><b>Buat tugas</b><span>Pilih transaksi dan tetapkan operator.</span></article>
+        <article><span>02 · OPERATOR</span><b>Cocokkan data</b><span>Periksa Sub ID, order, dan komisi aktual.</span></article>
+        <article><span>03 · OPERATOR</span><b>Kirim hasil</b><span>Hasil masuk antrean review, belum mengubah saldo.</span></article>
+        <article><span>04 · OWNER</span><b>Setujui / tolak</b><span>RPC memvalidasi dan mencatat dampak keuangan.</span></article>
+      </div></div>
+      <div class="owner-panel-card" style="margin-top:14px"><h3>Matriks kewenangan awal</h3><p>Rancangan minimum sebelum akun operator boleh dibuat.</p><table class="owner-permission-table"><thead><tr><th>Aksi</th><th>Owner</th><th>Operator</th></tr></thead><tbody>
+        <tr><td>Lihat antrean tugas</td><td>Semua</td><td>Tugas yang ditetapkan</td></tr>
+        <tr><td>Input hasil pencocokan</td><td>Ya</td><td>Ya</td></tr>
+        <tr><td>Setujui / tolak komisi</td><td>Ya</td><td>Tidak</td></tr>
+        <tr><td>Ubah saldo / proses payout</td><td>Ya</td><td>Tidak</td></tr>
+        <tr><td>Atur persentase komisi</td><td>Ya</td><td>Tidak</td></tr>
+        <tr><td>Undang / nonaktifkan karyawan</td><td>Ya</td><td>Tidak</td></tr>
+      </tbody></table></div>
+      <div class="owner-warning">Undangan tetap terkunci. Backend saat ini hanya mengenal role admin. Sebelum operator aktif, wajib tersedia role terpisah, pemeriksaan server-side, RLS/RPC least-privilege, undangan satu kali yang kedaluwarsa, pencabutan sesi, audit log, dan pengujian negatif bahwa operator tidak bisa menyetujui cashback, mengubah saldo, memproses payout, atau mengelola akun.</div>
+    </section>
   </section>
   </section>
 </section>
 
 <div id="message" class="notice hidden"></div>
+
+<div id="submissionResultModal" class="submission-modal hidden" role="dialog" aria-modal="true" aria-labelledby="submissionResultTitle">
+  <div class="submission-modal-backdrop" onclick="closeSubmissionResult()"></div>
+  <section class="submission-modal-panel">
+    <button type="button" class="submission-modal-close" aria-label="Tutup" onclick="closeSubmissionResult()">×</button>
+    <div id="submissionResultIcon" class="submission-result-icon">✓</div>
+    <p class="submission-result-eyebrow">STATUS PENGAJUAN</p>
+    <h2 id="submissionResultTitle">Pengajuan berhasil dikirim</h2>
+    <p id="submissionResultText">Pengajuan produkmu sudah tersimpan.</p>
+    <div id="submissionResultStatus" class="submission-result-status">Menunggu pemeriksaan</div>
+    <a id="submissionResultBuy" class="buy-button hidden" href="#" target="_blank" rel="noopener noreferrer">BELANJA SEKARANG ↗</a>
+    <button id="submissionResultHistory" type="button" class="secondary" onclick="closeSubmissionResult();showDashboardPage('products')">Lihat riwayat pengajuan</button>
+  </section>
+</div>
 <footer class="small">FixKembalian Beta · Cari produk dari berbagai marketplace, belanja lebih cermat, cashback balik ke lu! · Cashback mengikuti komisi aktual yang sudah tervalidasi · Butuh bantuan? <a href="mailto:fixkembalian@gmail.com">Hubungi FixKembalian Team</a>.</footer>
 </main>
 <script>
@@ -737,8 +1190,11 @@ el('page-catalog').querySelectorAll('[data-query]').forEach(b=>b.addEventListene
 el('sort').addEventListener('change',render);el('market').addEventListener('change',render);el('category').addEventListener('change',()=>{syncSubcategories();render();});el('subcategory').addEventListener('change',render);el('back').addEventListener('click',()=>{el('detail').classList.add('hidden');el('products').scrollIntoView({behavior:'smooth'});});
 syncSubcategories();
 render();
+window.refreshCatalogView = () => { render(); };
+function showOwnerWorkspaceTab(tab){const allowed=["overview","matching","approval","payouts","team"];if(!allowed.includes(tab))tab="overview";document.querySelectorAll("#page-admin .owner-tab-panel").forEach(p=>p.classList.toggle("hidden",p.id!=="ownerTab-"+tab));document.querySelectorAll("#page-admin [data-owner-tab]").forEach(b=>b.classList.toggle("active",b.dataset.ownerTab===tab));}window.showOwnerWorkspaceTab=showOwnerWorkspaceTab;async function loadOwnerWorkspace(){if(!db||!currentUser)return;const q=await Promise.all([db.from("product_submissions").select("id",{count:"exact",head:true}),db.from("affiliate_commissions").select("id",{count:"exact",head:true}).eq("status","pending"),db.from("withdrawals").select("id",{count:"exact",head:true}).eq("status","pending")]);const bad=q.find(x=>x.error);if(bad){message("Gagal memperbarui ringkasan: "+bad.error.message);return;}el("ownerSubmissionCount").textContent=String(q[0].count??0);el("ownerPendingCount").textContent=String(q[1].count??0);el("ownerPayoutCount").textContent=String(q[2].count??0);}window.loadOwnerWorkspace=loadOwnerWorkspace;
 })();
 </script>
+<script src="./affiliate-report-import.js"></script>
 <script>
 const SUPABASE_URL =
 "https://fecxlbvomnwksypfgama.supabase.co";
@@ -749,6 +1205,7 @@ const SUPABASE_KEY =
 let db = null;
 let mode = "login";
 let currentUser = null;
+// Semua daftar operasional Owner/Admin mengikuti RLS admin di Supabase.\n// Filter tampilan di browser bukan pengganti pemeriksaan role pada database/RPC.\n
 function hasRecoveryUrlIndicator() {
   const query = new URLSearchParams(window.location.search);
   const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
@@ -850,7 +1307,7 @@ function showDashboardPage(page) {
   const target = el("page-" + page);
   if (target) target.classList.remove("hidden");
   document.querySelectorAll(".nav-item").forEach(node => node.classList.toggle("active",node.dataset.page === page));
-  const titles = {home:"Ringkasan",catalog:"Katalog",products:"Produk",history:"Riwayat Cashback",wallet:"Dompet",admin:"Dashboard Admin"};
+  const titles = {home:"Ringkasan",catalog:"Katalog",products:"Pengajuan",history:"Cashback",wallet:"Dompet",admin:"Dashboard Admin"};
   el("pageHeading").textContent = titles[page] || "FixKembalian";
   window.scrollTo({top:0,behavior:"instant"});
 }
@@ -870,6 +1327,13 @@ function showAuth(type) {
   el("dashboard").classList.add("hidden");
 
   el("nameField").classList.toggle("hidden", type !== "signup");
+  el("referralCodeField").classList.toggle("hidden", type !== "signup");
+  if (type === "signup") {
+    const inviteCode = new URLSearchParams(window.location.search).get("ref");
+    if (inviteCode && el("referralCode") && !el("referralCode").value) {
+      el("referralCode").value = inviteCode.trim().toUpperCase().slice(0, 12);
+    }
+  }
   el("forgotLink").classList.toggle("hidden", type !== "login");
 
   el("authTitle").textContent =
@@ -1064,7 +1528,10 @@ el("authForm").addEventListener("submit", async event => {
       result = await db.auth.signUp({
         email,
         password,
-        options: { data: { full_name: fullName } }
+        options: { data: {
+          full_name: fullName,
+          referral_code: el("referralCode")?.value.trim().toUpperCase() || null
+        } }
       });
 
       if (result.error) throw result.error;
@@ -1157,6 +1624,66 @@ el("resetForm").addEventListener("submit", async event => {
 });
 
 
+// POPUP HASIL PENGAJUAN PRODUK
+function showSubmissionResult(submission, generationFailed = false) {
+  const modal = el("submissionResultModal");
+  const icon = el("submissionResultIcon");
+  const title = el("submissionResultTitle");
+  const copy = el("submissionResultText");
+  const status = el("submissionResultStatus");
+  const buy = el("submissionResultBuy");
+  const approvedLink = submission?.status === "approved" &&
+    submission?.affiliate_url &&
+    validateAffiliateUrl(submission.affiliate_url);
+
+  buy.classList.add("hidden");
+  buy.removeAttribute("href");
+  status.className = "submission-result-status";
+  icon.textContent = "✓";
+  title.textContent = "Pengajuan berhasil dikirim";
+  copy.textContent = "Pengajuan produkmu sudah tersimpan. Kamu tidak perlu mengirim ulang.";
+
+  if (approvedLink) {
+    icon.textContent = "🛍️";
+    title.textContent = "Link belanja siap!";
+    copy.textContent = "Produk sudah disetujui. Kamu bisa langsung melanjutkan belanja melalui link affiliate ini.";
+    status.textContent = "Disetujui · Link siap digunakan";
+    status.classList.add("ready");
+    buy.href = submission.affiliate_url;
+    buy.classList.remove("hidden");
+  } else if (submission?.status === "rejected") {
+    icon.textContent = "!";
+    title.textContent = "Pengajuan belum disetujui";
+    copy.textContent = submission.admin_note || "Pengajuan ini belum dapat digunakan untuk belanja cashback.";
+    status.textContent = "Tidak disetujui";
+    status.classList.add("rejected");
+  } else if (submission?.status === "approved") {
+    title.textContent = "Produk disetujui";
+    copy.textContent = "Produk sudah disetujui, tetapi link belanja belum tersedia. Silakan cek kembali riwayat pengajuan.";
+    status.textContent = "Link sedang disiapkan";
+  } else {
+    title.textContent = "Pengajuan berhasil dikirim";
+    copy.textContent = generationFailed
+      ? "Pengajuanmu sudah tersimpan, tetapi link otomatis belum berhasil disiapkan. Tidak perlu mengajukan ulang. Kamu bisa memantau statusnya di riwayat."
+      : "Pengajuanmu sudah tersimpan dan sedang diproses. Status terbaru bisa dilihat di riwayat pengajuan.";
+    status.textContent = "Menunggu pemeriksaan";
+  }
+
+  modal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  const closeButton = modal.querySelector(".submission-modal-close");
+  if (closeButton) closeButton.focus();
+}
+window.showSubmissionResult = showSubmissionResult;
+
+function closeSubmissionResult() {
+  const modal = el("submissionResultModal");
+  if (!modal) return;
+  modal.classList.add("hidden");
+  document.body.style.overflow = "";
+}
+window.closeSubmissionResult = closeSubmissionResult;
+
 // PENGAJUAN PRODUK USER
 el("productForm").addEventListener("submit", async event => {
   event.preventDefault();
@@ -1168,14 +1695,13 @@ el("productForm").addEventListener("submit", async event => {
   }
 
   const productUrl = el("productUrl").value.trim();
-
   if (!validateShopeeUrl(productUrl)) {
     message("Link tidak valid. Gunakan link HTTPS produk Shopee.");
     return;
   }
 
   el("productBtn").disabled = true;
-  el("productBtn").textContent = "Membuat link...";
+  el("productBtn").textContent = "Mengirim pengajuan...";
 
   try {
     const { data: submission, error: insertError } = await db
@@ -1191,134 +1717,100 @@ el("productForm").addEventListener("submit", async event => {
 
     if (insertError) throw insertError;
 
+    el("productUrl").value = "";
+    let generationFailed = false;
     const { data: generated, error: generateError } = await db.functions.invoke(
       "generate-affiliate-link",
       { body: { submissionId: submission.id } }
     );
+    if (generateError || !generated?.success) generationFailed = true;
 
-    el("productUrl").value = "";
+    let savedSubmission = null;
+    const { data: latestSubmission, error: latestError } = await db
+      .from("product_submissions")
+      .select("id,affiliate_url,status,admin_note")
+      .eq("id", submission.id)
+      .eq("user_id", currentUser.id)
+      .maybeSingle();
 
-    if (generateError || !generated?.success) {
-      const detail = generateError?.message || generated?.error || "Proses otomatis belum berhasil.";
-      await loadProducts();
-      message("Pengajuan tersimpan, tetapi link belum berhasil dibuat. Kamu tidak perlu mengajukan ulang. Tekan tombol Coba Lagi pada pengajuan tersebut. Detail: " + detail);
-      return;
-    }
+    if (!latestError) savedSubmission = latestSubmission;
+    if (!savedSubmission) savedSubmission = { id: submission.id, status: "pending" };
 
-    message("Link affiliate berhasil dibuat! Buka daftar pengajuan untuk mulai belanja.");
     await loadProducts();
+    showSubmissionResult(savedSubmission, generationFailed);
   } catch (error) {
-    message("Pengajuan gagal: " + error.message);
+    message("Pengajuan gagal disimpan: " + error.message);
   } finally {
     el("productBtn").disabled = false;
-    el("productBtn").textContent = "Ajukan & Buat Link Otomatis";
+    el("productBtn").textContent = "Ajukan produk";
   }
 });
 
 
-// FILTER PRODUK AKTIF / ARSIP
-let productView = "active";
-
-function setProductView(view) {
-  productView = view === "archived" ? "archived" : "active";
-  el("productActiveTab").classList.toggle("active", productView === "active");
-  el("productArchivedTab").classList.toggle("active", productView === "archived");
-  loadProducts();
-}
-window.setProductView = setProductView;
-
-// MEMUAT PRODUK MILIK BUYER
+// MEMUAT RIWAYAT SEMUA PENGAJUAN MILIK MEMBER
 async function loadProducts() {
   if (!db || !currentUser) return;
 
-  el("productList").textContent = "Memuat pengajuan...";
-
+  el("productList").textContent = "Memuat riwayat...";
   try {
     const { data, error } = await db
       .from("product_submissions")
-      .select("id,product_url,affiliate_url,status,admin_note,created_at,archived_at,hidden_at")
+      .select("id,product_url,affiliate_url,status,admin_note,created_at")
       .eq("user_id", currentUser.id)
+      .is("hidden_at", null)
       .order("created_at", { ascending: false });
 
     if (error) throw error;
-
-    const allItems = data || [];
-    const items = allItems.filter(item =>
-      !item.hidden_at && (productView === "archived" ? Boolean(item.archived_at) : !item.archived_at)
-    );
-
-    const activeTab = el("productActiveTab");
-    const archivedTab = el("productArchivedTab");
-    if (activeTab && archivedTab) {
-      activeTab.classList.toggle("active", productView === "active");
-      archivedTab.classList.toggle("active", productView === "archived");
-    }
-
+    const items = data || [];
     if (!items.length) {
-      el("productList").textContent = productView === "archived"
-        ? "Arsip masih kosong."
-        : "Belum ada produk aktif. Ajukan link produk Shopee pilihanmu.";
+      el("productList").innerHTML = '<div class="member-empty-state"><strong>Belum ada pengajuan</strong><p>Produk yang kamu ajukan dari Beranda akan muncul di sini.</p></div>';
       return;
     }
 
     const statusLabels = {
       pending: "Sedang diproses",
       approved: "Disetujui",
-      rejected: "Ditolak"
+      rejected: "Tidak disetujui"
     };
 
     el("productList").innerHTML = items.map(item => {
-      const hasAffiliateLink =
-        item.status === "approved" &&
-        item.affiliate_url &&
-        validateAffiliateUrl(item.affiliate_url);
-
+      const hasAffiliateLink = item.status === "approved" &&
+        item.affiliate_url && validateAffiliateUrl(item.affiliate_url);
       const retryButton = item.status === "pending"
-        ? `<button class="secondary product-action" onclick="retryAffiliateGeneration('${item.id}')">Coba Lagi</button>`
+        ? `<button class="secondary product-action" onclick="retryAffiliateGeneration('${item.id}')">Coba siapkan link</button>`
         : "";
-      const archiveButton = ["approved", "rejected"].includes(item.status)
-        ? (item.archived_at
-            ? `<button class="secondary product-action" onclick="archiveProduct('${item.id}', false)">Kembalikan ke daftar aktif</button>`
-            : `<button class="secondary product-action" onclick="archiveProduct('${item.id}', true)">Arsipkan</button>`)
-        : "";
-      const actionButton = `${retryButton}${archiveButton}
-        <button class="danger product-action" onclick="hideProduct('${item.id}')">Hapus dari daftar</button>`;
+      const hideButton = '<button class="danger product-action" onclick="hideProduct(\'' + item.id + '\')">Hapus dari daftar</button>';
 
       let statusNotice = "";
       if (item.status === "pending") {
-        statusNotice = '<div class="notice">Sistem sedang membuat link secara otomatis. Jika belum berhasil, tekan tombol Coba Lagi.</div>';
+        statusNotice = '<div class="notice">Pengajuan sedang diproses. Jika link otomatis belum tersedia, kamu bisa mencoba menyiapkannya kembali.</div>';
       } else if (item.status === "rejected") {
-        statusNotice = '<div class="notice rejected-notice">Pengajuan ini ditolak dan tidak dapat digunakan untuk belanja cashback.</div>';
+        statusNotice = '<div class="notice rejected-notice">Pengajuan ini tidak dapat digunakan untuk belanja cashback.</div>';
       } else if (item.status === "approved" && !hasAffiliateLink) {
-        statusNotice = '<div class="notice">Produk disetujui. Link belanja sedang disiapkan admin.</div>';
+        statusNotice = '<div class="notice">Produk disetujui. Link belanja sedang disiapkan.</div>';
+      } else if (hasAffiliateLink) {
+        statusNotice = '<div class="small product-tracking-note">Setelah checkout, tunggu pesanan selesai dan laporan komisi Shopee tersedia. Cashback belum langsung masuk saldo.</div>';
       }
 
       return `
-        <div class="item product-entry">
-          <a href="${escapeHTML(item.product_url)}"
-             target="_blank" rel="noopener noreferrer">
-            Lihat Produk Asli ↗
-          </a>
+        <article class="item product-entry">
           <div class="small">${new Date(item.created_at).toLocaleString("id-ID")}</div>
-          <div class="status">${statusLabels[item.status] || "Dalam Pemeriksaan"}</div>
+          <div class="status">${statusLabels[item.status] || "Dalam pemeriksaan"}</div>
+          <a href="${escapeHTML(item.product_url)}" target="_blank" rel="noopener noreferrer">Lihat produk asli ↗</a>
           ${hasAffiliateLink ? `
-            <a class="buy-button" href="${escapeHTML(item.affiliate_url)}"
-               target="_blank" rel="noopener noreferrer">
-              BELANJA SEKARANG ↗
-            </a>
+            <a class="buy-button" href="${escapeHTML(item.affiliate_url)}" target="_blank" rel="noopener noreferrer">BELANJA SEKARANG ↗</a>
           ` : statusNotice}
           ${item.admin_note ? `<p class="product-admin-note">${escapeHTML(item.admin_note)}</p>` : ""}
-          ${item.archived_at ? '<div class="small archive-label">Tersimpan di arsip</div>' : ""}
-          ${actionButton}
-        </div>
+          ${retryButton}
+          ${hideButton}
+        </article>
       `;
     }).join("");
-
   } catch (error) {
-    el("productList").textContent =
-      "Gagal memuat pengajuan: " + error.message;
+    el("productList").textContent = "Gagal memuat riwayat: " + error.message;
   }
 }
+
 
 // COBA ULANG GENERATE LINK UNTUK PENGAJUAN MILIK MEMBER
 async function retryAffiliateGeneration(id) {
@@ -1403,92 +1895,180 @@ window.hideProduct = hideProduct;
 // MEMUAT DASHBOARD USER
 async function loadDashboard(user) {
   if (!db || !user) return;
-
   currentUser = user;
   clearMessage();
-
   el("welcome").classList.add("hidden");
   el("auth").classList.add("hidden");
   el("dashboard").classList.remove("hidden");
-
-  el("greeting").textContent =
-    "Halo, " + (user.user_metadata?.full_name || user.email);
-
-  el("balance").textContent = "Memuat...";
-  el("commissions").textContent = "Memuat...";
-
   try {
-    const profileResult = await db
-      .from("profiles")
-      .select("role")
-      .eq("id", user.id)
-      .maybeSingle();
-
+    const profileResult = await db.from("profiles").select("role,full_name").eq("id", user.id).maybeSingle();
     if (profileResult.error) throw profileResult.error;
-
-    await loadWalletBalance();
-
-    const commissionResult = await db
-      .from("affiliate_commissions")
-      .select("commission_amount,cashback_amount,status,created_at")
-      .eq("user_id", user.id)
-      .order("created_at", { ascending: false })
-      .limit(10);
-
-    if (commissionResult.error) throw commissionResult.error;
-
-    const commissions = commissionResult.data || [];
-
-    if (!commissions.length) {
-      el("commissions").textContent = "Belum ada transaksi komisi.";
-    } else {
-      el("commissions").innerHTML = commissions.map(item => {
-        const validated = item.status === "validated";
-        const pending = item.status === "pending";
-        const statusLabels = {
-          pending: "Menunggu validasi",
-          validated: "Tervalidasi",
-          rejected: "Ditolak"
-        };
-        const cashbackValue = validated
-          ? money(item.cashback_amount)
-          : pending ? "Belum dikreditkan" : "Tidak diberikan";
-        const cashbackLabel = validated
-          ? "Cashback diterima"
-          : "Estimasi cashback";
-        return `
-          <div class="item">
-            <strong>${cashbackValue}</strong>
-            <div class="small">${cashbackLabel}</div>
-            <div class="small">Status: ${escapeHTML(statusLabels[item.status] || item.status)}</div>
-            <div class="small">Tanggal: ${new Date(item.created_at).toLocaleString("id-ID")}</div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    await loadProducts();
-    await loadWithdrawalHistory();
-
-    if (profileResult.data?.role === "admin") {
+    const role = profileResult.data?.role || "user";
+    const isOwnerAdmin = role === "admin";
+    document.body.classList.toggle("admin-mode", isOwnerAdmin);
+    const displayName = profileResult.data?.full_name || user.user_metadata?.full_name || user.email || "Pengguna";
+    el("greeting").textContent = "Halo, " + displayName;
+    if (el("adminGreeting")) el("adminGreeting").textContent = "Selamat datang, " + displayName;
+    if (isOwnerAdmin) {
       el("admin").classList.remove("hidden");
       el("adminNavBtn").classList.remove("hidden");
+      el("memberProductsNav").classList.add("hidden");
+      el("memberHistoryNav").classList.add("hidden");
+      el("memberWalletNav").classList.add("hidden");
       await loadAdminUsers();
       await loadAdminSubmissions();
       await loadAdminWithdrawals();
       await loadAdminCommissions();
-    } else {
-      el("admin").classList.add("hidden");
-      el("adminNavBtn").classList.add("hidden");
+      await loadOwnerWorkspace();
+      showOwnerWorkspaceTab("overview");
+      const requestedPage = new URLSearchParams(window.location.search).get("appPage");
+      showDashboardPage(requestedPage === "catalog" ? "catalog" : "home");
+      return;
     }
+    document.body.classList.remove("admin-mode");
+    el("admin").classList.add("hidden");
+    el("adminNavBtn").classList.add("hidden");
+    el("memberProductsNav").classList.remove("hidden");
+    el("memberHistoryNav").classList.remove("hidden");
+    el("memberWalletNav").classList.remove("hidden");
+    el("commissions").textContent = "Memuat...";
+    await loadWalletBalance();
+    await loadMemberCommissions();
+    await loadProducts();
+    await loadWithdrawalHistory();
+    await loadReferralProgram();
     const requestedPage = new URLSearchParams(window.location.search).get("appPage");
     const allowedPages = ["home","catalog","products","history","wallet"];
     showDashboardPage(allowedPages.includes(requestedPage) ? requestedPage : "home");
+  } catch (error) { message("Gagal memuat dashboard: " + error.message); }
+}
 
+// RIWAYAT KOMISI MEMBER: STATUS DAN NOMINAL DITAMPILKAN TANPA MENJANJIKAN CASHBACK SEBELUM VALIDASI
+async function loadMemberCommissions() {
+  if (!db || !currentUser) return;
+  const container = el("commissions");
+  if (!container) return;
+  container.textContent = "Memuat riwayat cashback...";
+  try {
+    const { data, error } = await db
+      .from("affiliate_commissions")
+      .select("commission_amount,cashback_amount,status,order_reference,source_report_reference,created_at")
+      .eq("user_id", currentUser.id)
+      .order("created_at", { ascending: false })
+      .limit(20);
+    if (error) throw error;
+    const commissions = data || [];
+    if (!commissions.length) {
+      container.innerHTML = '<div class="member-empty-state"><div class="member-empty-icon">⌛</div><strong>Belum ada komisi yang tercatat</strong><p>Kalau kamu baru checkout, jangan khawatir. Laporan transaksi dari Shopee mungkin belum tersedia atau belum diimpor ke FixKembalian. Saldo tetap Rp0 sampai komisi diterima dan disetujui.</p><ol><li>Belanja melalui tombol <b>Belanja Sekarang</b> dari pengajuan yang disetujui.</li><li>Tunggu pesanan selesai dan laporan komisi Shopee tersedia.</li><li>Owner akan memeriksa komisi sebelum cashback masuk saldo.</li></ol><button type="button" class="secondary" onclick="showDashboardPage(\'products\')">Lihat pengajuan produk</button></div>';
+      return;
+    }
+    const statusMeta = {
+      pending: { label: "Menunggu pemeriksaan Owner", className: "pending", explanation: "Komisi sudah dicatat dari laporan. Cashback belum masuk saldo sampai Owner menyetujuinya." },
+      validated: { label: "Cashback sudah dikreditkan", className: "validated", explanation: "Komisi telah disetujui dan cashback sudah ditambahkan ke saldo kamu." },
+      rejected: { label: "Komisi tidak disetujui", className: "rejected", explanation: "Cashback tidak diberikan untuk catatan komisi ini. Hubungi tim FixKembalian jika kamu perlu penjelasan." }
+    };
+    container.innerHTML = commissions.map(item => {
+      const meta = statusMeta[item.status] || { label: "Sedang diperiksa", className: "pending", explanation: "Status transaksi sedang diperiksa." };
+      const amountLabel = item.status === "validated" ? "Cashback masuk saldo" : item.status === "pending" ? "Perkiraan cashback (belum dikreditkan)" : "Cashback";
+      const amountValue = item.status === "rejected" ? "—" : money(item.cashback_amount || 0);
+      return '<article class="member-commission-card">' +
+        '<div class="member-commission-top"><span class="member-status-pill ' + meta.className + '">' + escapeHTML(meta.label) + '</span><span class="small">' + new Date(item.created_at).toLocaleDateString("id-ID", {day:"numeric",month:"short",year:"numeric"}) + '</span></div>' +
+        '<div class="member-commission-amount"><span>' + amountLabel + '</span><strong>' + amountValue + '</strong></div>' +
+        '<p class="member-commission-explanation">' + meta.explanation + '</p>' +
+        '<div class="member-commission-details">' +
+        '<span>Komisi tercatat: <b>' + money(item.commission_amount || 0) + '</b></span>' +
+        '<span>Nomor pesanan: <b>' + escapeHTML(item.order_reference || "Belum tersedia") + '</b></span>' +
+        (item.source_report_reference ? '<span>Laporan: <b>' + escapeHTML(item.source_report_reference) + '</b></span>' : '') +
+        '</div></article>';
+    }).join("");
   } catch (error) {
-    message("Gagal memuat dashboard: " + error.message);
+    container.innerHTML = '<div class="member-empty-state"><strong>Riwayat belum bisa dimuat</strong><p>Periksa koneksi internet lalu coba perbarui lagi.</p></div>';
+    console.error("Gagal memuat riwayat komisi member:", error);
   }
 }
+
+async function loadReferralProgram() {
+  if (!db || !currentUser || document.body.classList.contains("admin-mode")) return;
+  try {
+    const [profileResult, referralResult, rewardResult] = await Promise.all([
+      db.from("profiles").select("referral_code").eq("id", currentUser.id).single(),
+      db.from("referrals").select("referred_user_id", { count: "exact", head: true }).eq("referrer_user_id", currentUser.id),
+      db.from("referral_rewards").select("reward_amount").eq("referrer_user_id", currentUser.id).limit(1000)
+    ]);
+    if (profileResult.error) throw profileResult.error;
+    if (referralResult.error) throw referralResult.error;
+    if (rewardResult.error) throw rewardResult.error;
+    const code = String(profileResult.data?.referral_code || "").toUpperCase();
+    if (!code) throw new Error("Kode ajakan belum tersedia.");
+    const inviteUrl = new URL("https://fixkembalian.pages.dev/");
+    inviteUrl.searchParams.set("ref", code);
+    const totalBonus = (rewardResult.data || []).reduce((sum, row) => sum + Number(row.reward_amount || 0), 0);
+    el("referralCodeValue").textContent = code;
+    el("referralInviteUrl").textContent = inviteUrl.toString();
+    el("referralCount").textContent = String(referralResult.count || 0);
+    el("referralBonusTotal").textContent = money(totalBonus);
+  } catch (error) {
+    console.error("Gagal memuat program referral:", error);
+    if (el("referralCodeValue")) el("referralCodeValue").textContent = "Belum tersedia";
+    if (el("referralInviteUrl")) el("referralInviteUrl").textContent = "Coba perbarui halaman beberapa saat lagi.";
+  }
+}
+function getReferralShareDetails() {
+  const code = el("referralCodeValue")?.textContent?.trim();
+  if (!code || code === "Memuat..." || code === "Belum tersedia") return null;
+  const inviteUrl = new URL("https://fixkembalian.pages.dev/");
+  inviteUrl.searchParams.set("ref", code);
+  return {
+    url: inviteUrl.toString(),
+    text: "Yuk coba FixKembalian! Kamu bisa mendapat cashback 30% dari komisi affiliate yang benar-benar diterima dan divalidasi (bukan 30% dari harga barang). Daftar lewat link undanganku:"
+  };
+}
+function shareReferralWhatsApp() {
+  const details = getReferralShareDetails();
+  if (!details) return message("Link undangan belum siap. Coba perbarui halaman.");
+  window.open("https://wa.me/?text=" + encodeURIComponent(details.text + " " + details.url), "_blank", "noopener,noreferrer");
+}
+async function shareReferralLink() {
+  const details = getReferralShareDetails();
+  if (!details) return message("Link undangan belum siap. Coba perbarui halaman.");
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: "Undangan FixKembalian", text: details.text, url: details.url });
+    } else {
+      await navigator.clipboard.writeText(details.text + " " + details.url);
+      message("Teks undangan berhasil disalin. Bagikan ke aplikasi sosial pilihanmu.");
+    }
+  } catch (error) {
+    if (error?.name !== "AbortError") message("Belum bisa membuka menu berbagi. Coba salin link undangan.");
+  }
+}
+async function copyReferralLink() {
+  const details = getReferralShareDetails();
+  if (!details) return message("Link undangan belum siap. Coba perbarui halaman.");
+  try {
+    await navigator.clipboard.writeText(details.url);
+    message("Link undangan berhasil disalin.");
+  } catch (error) {
+    message("Gagal menyalin link. Kamu bisa menyalin alamat undangan yang tampil di kartu.");
+  }
+}
+window.loadReferralProgram = loadReferralProgram;
+window.shareReferralWhatsApp = shareReferralWhatsApp;
+window.shareReferralLink = shareReferralLink;
+window.copyReferralLink = copyReferralLink;
+
+async function refreshMemberActivity() {
+  const button = el("refreshMemberActivity");
+  if (button) { button.disabled = true; button.textContent = "Memperbarui..."; }
+  try {
+    await Promise.all([loadWalletBalance(), loadMemberCommissions()]);
+  } catch (error) {
+    message("Data belum berhasil diperbarui. Periksa koneksi lalu coba lagi.");
+  } finally {
+    if (button) { button.disabled = false; button.textContent = "Perbarui"; }
+  }
+}
+window.refreshMemberActivity = refreshMemberActivity;
 
 
 // MEMUAT SALDO USER
@@ -1503,7 +2083,9 @@ async function loadWalletBalance() {
 
   if (error) throw error;
 
-  el("balance").textContent = money(data?.balance || 0);
+  const availableBalance = money(data?.balance || 0);
+  const historyBalance = el("cashbackAvailableBalance");
+  if (historyBalance) historyBalance.textContent = availableBalance;
 }
 
 
@@ -1656,6 +2238,7 @@ async function loadAdminSubmissions() {
     const { data, error } = await db
       .from("product_submissions")
       .select("id,user_id,product_url,affiliate_url,product_name,status,admin_note,created_at")
+      
       .order("created_at", { ascending: false });
 
     if (error) throw error;
@@ -1876,86 +2459,63 @@ async function updateSubmission(id, status) {
 
 
 
-// ADMIN: PENCocokan MANUAL PENGAJUAN DENGAN LAPORAN SHOPEE
+// ADMIN: PENCocokan PENGAJUAN DENGAN LAPORAN SHOPEE
 let adminReconciliationRows = [];
-
 function getAffiliateSubId(affiliateUrl) {
   if (!affiliateUrl) return "";
-  try {
-    const parsed = new URL(affiliateUrl);
-    return parsed.searchParams.get("sub_id") || "";
-  } catch (_) {
+  try { return new URL(affiliateUrl).searchParams.get("sub_id") || ""; }
+  catch (_) {
     const match = String(affiliateUrl).match(/[?&]sub_id=([^&]+)/i);
     return match ? decodeURIComponent(match[1]) : "";
   }
 }
-
 function renderAdminReconciliation() {
   const list = el("adminReconcileList");
   const stats = el("adminReconcileStats");
   const search = (el("adminReconcileSearch")?.value || "").trim().toLowerCase();
   if (!list || !stats) return;
-  const filtered = adminReconciliationRows.filter(item => {
-    const haystack = [
-      item.id, item.user_id, item.full_name, item.product_name,
-      item.sub_id, item.product_url, item.affiliate_url
-    ].join(" ").toLowerCase();
-    return !search || haystack.includes(search);
-  });
-  const ready = adminReconciliationRows.filter(item => item.sub_id).length;
+  const filtered = adminReconciliationRows.filter(item =>
+    [item.id,item.user_id,item.full_name,item.product_name,item.sub_id,item.product_url,item.affiliate_url].join(" ").toLowerCase().includes(search)
+  );
+  const members = new Set(adminReconciliationRows.map(item => item.user_id));
   stats.innerHTML = `
-    <div class="admin-kpi"><span class="small">Total pengajuan</span><strong>${adminReconciliationRows.length}</strong></div>
-    <div class="admin-kpi"><span class="small">Memiliki Sub ID</span><strong>${ready}</strong></div>
-    <div class="admin-kpi"><span class="small">Belum ada link</span><strong>${adminReconciliationRows.length-ready}</strong></div>`;
-  if (!filtered.length) {
-    list.innerHTML = '<div class="small">Tidak ada pengajuan yang cocok dengan pencarian.</div>';
-    return;
-  }
-  list.innerHTML = filtered.map(item => {
-    const status = item.status === "approved" ? "Link siap dipakai" : item.status === "pending" ? "Menunggu proses" : "Ditolak";
-    return `<article class="admin-reconcile-card">
-      <strong>${escapeHTML(item.product_name || "Produk Shopee")}</strong>
-      <div class="small">Member: ${escapeHTML(item.full_name || ("Member " + item.user_id.slice(0,8)))}</div>
-      <div class="small">ID pengajuan: ${escapeHTML(item.id)}</div>
-      <div class="small">Tanggal: ${new Date(item.created_at).toLocaleString("id-ID")}</div>
-      <div class="small">Status: ${escapeHTML(status)}</div>
-      <div class="small">Sub ID: <b>${escapeHTML(item.sub_id || "Belum tersedia")}</b></div>
-      <div class="small"><a href="${escapeHTML(item.product_url)}" target="_blank" rel="noopener noreferrer">Buka produk ↗</a></div>
-      ${item.affiliate_url ? '<div class="small"><a href="' + escapeHTML(item.affiliate_url) + '" target="_blank" rel="noopener noreferrer">Buka link affiliate ↗</a></div>' : ""}
-      <button type="button" ${!item.sub_id ? "disabled" : ""} onclick="selectSubmissionForReconciliation('${item.id}')">Pilih untuk pencocokan</button>
-    </article>`;
-  }).join("");
+    <div class="admin-kpi"><span class="small">Pengajuan disetujui</span><strong>${adminReconciliationRows.length}</strong></div>
+    <div class="admin-kpi"><span class="small">Sub ID tersedia</span><strong>${adminReconciliationRows.length}</strong></div>
+    <div class="admin-kpi"><span class="small">Anggota terdeteksi</span><strong>${members.size}</strong></div>`;
+  if (!filtered.length) { list.innerHTML = '<div class="small">Belum ada pengajuan Shopee yang disetujui dan memiliki Sub ID.</div>'; return; }
+  list.innerHTML = filtered.map(item => `<article class="admin-reconcile-card">
+    <strong>${escapeHTML(item.product_name || "Produk Shopee")}</strong>
+    <div class="small">Member: ${escapeHTML(item.full_name || ("Member " + item.user_id.slice(0,8)))}</div>
+    <div class="small">ID pengajuan: ${escapeHTML(item.id)}</div>
+    <div class="small">Tanggal: ${new Date(item.created_at).toLocaleString("id-ID")}</div>
+    <div class="small">Sub ID: <b>${escapeHTML(item.sub_id)}</b></div>
+    <div class="small"><a href="${escapeHTML(item.product_url)}" target="_blank" rel="noopener noreferrer">Buka produk ↗</a></div>
+    ${item.affiliate_url ? '<div class="small"><a href="' + escapeHTML(item.affiliate_url) + '" target="_blank" rel="noopener noreferrer">Buka link affiliate ↗</a></div>' : ""}
+    <button type="button" onclick="selectSubmissionForReconciliation('${item.id}')">Pilih anggota & Sub ID</button>
+  </article>`).join("");
 }
-
 async function loadAdminReconciliation() {
   if (!db || !currentUser) return;
   const list = el("adminReconcileList");
-  if (list) list.textContent = "Memuat pengajuan member...";
+  if (list) list.textContent = "Memuat pengajuan seluruh anggota...";
   try {
     const [submissionsResult, profilesResult] = await Promise.all([
-      db.from("product_submissions")
-        .select("id,user_id,product_url,affiliate_url,product_name,status,created_at")
-        .order("created_at", { ascending: false }).limit(300),
-      db.from("profiles").select("id,full_name")
+      db.from("product_submissions").select("id,user_id,product_url,affiliate_url,product_name,status,created_at")
+        .eq("status","approved").eq("platform","shopee").order("created_at",{ascending:false}).limit(5000),
+      db.from("profiles").select("id,full_name").limit(5000)
     ]);
     if (submissionsResult.error) throw submissionsResult.error;
     if (profilesResult.error) throw profilesResult.error;
-    const profiles = new Map((profilesResult.data || []).map(profile => [profile.id, profile.full_name || ""]));
+    const profiles = new Map((profilesResult.data || []).map(profile => [profile.id,profile.full_name || ""]));
     adminReconciliationRows = (submissionsResult.data || []).map(item => ({
-      ...item,
-      full_name: profiles.get(item.user_id) || "",
-      sub_id: getAffiliateSubId(item.affiliate_url)
-    }));
+      ...item, full_name:profiles.get(item.user_id) || "", sub_id:getAffiliateSubId(item.affiliate_url)
+    })).filter(item => item.sub_id);
     renderAdminReconciliation();
-  } catch (error) {
-    if (list) list.textContent = "Gagal memuat pencocokan: " + error.message;
-  }
+  } catch (error) { if (list) list.textContent = "Gagal memuat pencocokan: " + error.message; }
 }
-
 function selectSubmissionForReconciliation(submissionId) {
   const item = adminReconciliationRows.find(row => row.id === submissionId);
   if (!item) return message("Pengajuan tidak ditemukan. Muat ulang daftar.");
-  if (!item.sub_id) return message("Sub ID belum tersedia pada link affiliate pengajuan ini.");
   const userSelect = el("commissionUser");
   if (userSelect) userSelect.value = item.user_id;
   el("commissionSourceKey").value = item.sub_id;
@@ -1963,11 +2523,12 @@ function selectSubmissionForReconciliation(submissionId) {
   el("commissionSourceKey").dataset.subId = item.sub_id;
   el("commissionReportRef").value = "Manual Shopee · " + item.id;
   el("commissionOrder").focus();
-  message("Pengajuan terpilih. Isi nomor pesanan, kode pesanan affiliate, dan komisi aktual dari laporan Shopee.");
-  el("commissionForm").scrollIntoView({ behavior: "smooth", block: "center" });
+  message("Anggota dan Sub ID terpilih. Isi identitas pesanan serta komisi aktual dari laporan Shopee.");
+  el("commissionForm").scrollIntoView({behavior:"smooth",block:"center"});
 }
 window.loadAdminReconciliation = loadAdminReconciliation;
 window.selectSubmissionForReconciliation = selectSubmissionForReconciliation;
+
 
 if (el("adminReconcileSearch")) el("adminReconcileSearch").addEventListener("input", renderAdminReconciliation);
 
@@ -1981,9 +2542,10 @@ async function loadAdminUsers() {
     const { data, error } = await db
       .from("profiles")
       .select("id,full_name")
+      
       .order("created_at", { ascending: false });
     if (error) throw error;
-    const users = (data || []).filter(user => user.id !== currentUser.id || true);
+    const users = data || [];
     if (!users.length) {
       select.innerHTML = '<option value="">Belum ada buyer</option>';
       return;
@@ -1998,6 +2560,30 @@ async function loadAdminUsers() {
     message("Gagal memuat daftar buyer: " + error.message);
   }
 }
+
+// SIMULASI PEMBAGIAN KOMISI: 70% PLATFORM, 30% MEMBER.
+// Nilai rupiah dibulatkan ke bawah untuk cashback member; sisa rupiah menjadi bagian platform.
+function updateCommissionPreview() {
+  const input = el("commissionAmount");
+  const preview = el("commissionPreview");
+  if (!input || !preview) return;
+  const amount = Number(input.value);
+  if (!input.value || !Number.isSafeInteger(amount) || amount < 10) {
+    preview.classList.add("hidden");
+    preview.textContent = "";
+    return;
+  }
+  const memberShare = Math.floor(amount * 0.30);
+  const platformShare = amount - memberShare;
+  preview.innerHTML =
+    '<strong>Estimasi pembagian (masih pending)</strong>' +
+    '<div>Cashback member · 30%: <strong>' + money(memberShare) + '</strong></div>' +
+    '<div>Pendapatan platform · 70%: <strong>' + money(platformShare) + '</strong></div>' +
+    '<div class="small">Pembulatan ke rupiah penuh. Saldo belum dikreditkan sampai komisi divalidasi Owner.</div>';
+  preview.classList.remove("hidden");
+}
+el("commissionAmount").addEventListener("input", updateCommissionPreview);
+el("commissionAmount").addEventListener("change", updateCommissionPreview);
 
 // ADMIN INPUT KOMISI DARI LAPORAN AFFILIATE
 el("commissionForm").addEventListener("submit", async event => {
@@ -2030,12 +2616,21 @@ el("commissionForm").addEventListener("submit", async event => {
     if (error) throw error;
     if (!data || !data.success) throw new Error(data?.error || "Komisi gagal disimpan.");
     el("commissionForm").reset();
+    updateCommissionPreview();
     delete el("commissionSourceKey").dataset.submissionId;
     delete el("commissionSourceKey").dataset.subId;
     message("Komisi berhasil dicatat dengan status pending. Belum ada cashback yang dikreditkan.");
-    await loadAdminCommissions();
+    await Promise.all([loadAdminCommissions(), loadAdminReconciliation(), loadOwnerWorkspace()]);
   } catch (error) {
-    message("Gagal menyimpan komisi: " + error.message);
+    const errorText = String(error?.message || "");
+    if (error?.code === "23505" || /duplicate key|unique constraint/i.test(errorText)) {
+      message("Komisi ini sudah pernah dicatat. Periksa antrean atau riwayat sebelum mencoba lagi agar tidak membuat catatan ganda.");
+    } else if (error?.code === "42501") {
+      message("Akses ditolak. Pastikan kamu masuk menggunakan akun Owner/Admin.");
+    } else {
+      console.error("Gagal menyimpan komisi:", error);
+      message("Komisi gagal disimpan. Periksa kembali data dan koneksi, lalu coba lagi.");
+    }
   } finally {
     button.disabled = false;
     button.textContent = "Simpan Komisi Pending";
@@ -2052,12 +2647,14 @@ async function loadAdminCommissions() {
     const { data, error } = await db
       .from("affiliate_commissions")
       .select("id,user_id,provider_code,order_reference,source_item_key,external_commission_id,source_report_reference,commission_amount,cashback_amount,status,created_at")
+      
+      .eq("status", "pending")
       .order("created_at", { ascending: false })
       .limit(50);
     if (error) throw error;
     const rows = data || [];
     if (!rows.length) {
-      container.textContent = "Belum ada komisi affiliate yang dicatat.";
+      container.innerHTML = '<div class="notice">Tidak ada komisi yang menunggu keputusan. Komisi yang sudah disetujui atau ditolak tidak ditampilkan di antrean ini; catatan transaksinya tetap tersimpan.</div>';
       return;
     }
     const ids = rows.map(row => row.id);
@@ -2071,7 +2668,6 @@ async function loadAdminCommissions() {
     const revenues = new Map((revenueResult.data || []).map(row => [row.commission_id, row.amount]));
     const names = new Map((profilesResult.data || []).map(row => [row.id, row.full_name || row.id.slice(0, 8)]));
     container.innerHTML = rows.map(item => {
-      const pending = item.status === "pending";
       return '<div class="item">' +
         '<strong>' + money(item.commission_amount) + '</strong>' +
         '<div class="small">Buyer: ' + escapeHTML(names.get(item.user_id) || item.user_id) + '</div>' +
@@ -2083,10 +2679,8 @@ async function loadAdminCommissions() {
         '<div class="small">Tanggal: ' + new Date(item.created_at).toLocaleString("id-ID") + '</div>' +
         '<div class="notice">Cashback buyer: ' + money(item.cashback_amount) +
         '<br>Pendapatan platform: ' + money(revenues.get(item.id) || 0) + '</div>' +
-        (pending ?
-          '<button onclick="reviewAffiliateCommission(\'' + item.id + '\',\'validate\')">Validasi & Kredit Cashback</button>' +
-          '<button class="danger" onclick="reviewAffiliateCommission(\'' + item.id + '\',\'reject\')">Tolak Komisi</button>'
-          : '') +
+        '<button onclick="reviewAffiliateCommission(\'' + item.id + '\',\'validate\')">Validasi & Kredit Cashback</button>' +
+        '<button class="danger" onclick="reviewAffiliateCommission(\'' + item.id + '\',\'reject\')">Tolak Komisi</button>' +
         '</div>';
     }).join("");
   } catch (error) {
@@ -2098,7 +2692,7 @@ async function reviewAffiliateCommission(id, action) {
   if (!db || !currentUser) return;
   if (!["validate", "reject"].includes(action)) return message("Aksi review tidak valid.");
   const promptText = action === "validate"
-    ? "Validasi komisi ini? Cashback 30% akan dikreditkan ke saldo buyer dan 70% dicatat sebagai pendapatan platform (FixKembalian)."
+    ? "Validasi komisi ini? Cashback 30% masuk ke buyer. Jika buyer memakai kode referral, pengajak menerima bonus 10% dari porsi platform untuk maksimal 3 transaksi valid pertama. Sisa porsi platform dicatat sebagai pendapatan FixKembalian."
     : "Tolak komisi ini? Tidak ada cashback yang diberikan.";
   if (!confirm(promptText)) return;
   try {
@@ -2109,11 +2703,21 @@ async function reviewAffiliateCommission(id, action) {
     if (error) throw error;
     if (!data || !data.success) throw new Error(data?.error || "Review komisi gagal.");
     message(action === "validate"
-      ? "Komisi tervalidasi. Cashback " + money(data.cashback_amount) + " berhasil dikreditkan."
+      ? "Komisi tervalidasi. Cashback " + money(data.cashback_amount) + " berhasil dikreditkan." +
+        (Number(data.referral_bonus || 0) > 0 ? " Bonus referral " + money(data.referral_bonus) + " juga masuk ke pengajak." : "")
       : "Komisi ditolak. Tidak ada cashback yang dikreditkan.");
-    await loadAdminCommissions();
+    await Promise.all([loadAdminCommissions(), loadAdminReconciliation(), loadOwnerWorkspace()]);
   } catch (error) {
-    message("Gagal mereview komisi: " + error.message);
+    const errorText = String(error?.message || "");
+    if (/only pending|status.*pending|not pending|already.*review/i.test(errorText)) {
+      message("Komisi ini sudah tidak berstatus pending. Antrean akan diperbarui; periksa riwayat sebelum mengambil tindakan lagi.");
+      await Promise.all([loadAdminCommissions(), loadAdminReconciliation(), loadOwnerWorkspace()]);
+    } else if (error?.code === "42501") {
+      message("Akses ditolak. Hanya Owner/Admin yang dapat mereview komisi.");
+    } else {
+      console.error("Gagal mereview komisi:", error);
+      message("Review komisi gagal. Muat ulang antrean dan coba lagi jika statusnya masih pending.");
+    }
   }
 }
 
@@ -2129,6 +2733,7 @@ async function loadAdminWithdrawals() {
     const { data, error } = await db
       .from("withdrawals")
       .select("id,user_id,amount,method,account_name,account_number,status,created_at,processed_at")
+      
       .order("created_at", { ascending: false });
 
     if (error) throw error;
@@ -2340,7 +2945,132 @@ async function startApp() {
   }
 }
 </script>
+<script src="./affiliate-report-import-ui.js"></script>
 
+<script>
+(() => {
+  const key = "fixkembalian-theme";
+  const root = document.documentElement;
+  const button = document.getElementById("themeToggle");
+  if (!button) return;
+  let saved = null;
+  try { saved = localStorage.getItem(key); } catch (_) {}
+  const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  let theme = saved === "dark" || saved === "light" ? saved : (systemDark ? "dark" : "light");
+  function applyTheme() {
+    root.dataset.theme = theme;
+    const dark = theme === "dark";
+    button.textContent = dark ? "☀️ Terang" : "🌙 Gelap";
+    button.setAttribute("aria-label", dark ? "Aktifkan mode terang" : "Aktifkan mode gelap");
+    button.title = dark ? "Beralih ke mode terang" : "Beralih ke mode gelap";
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = dark ? "#111a15" : "#12845b";
+  }
+  button.addEventListener("click", () => {
+    theme = theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem(key, theme); } catch (_) {}
+    applyTheme();
+  });
+  applyTheme();
+})();
+</script>
 
+<script>
+(() => {
+  const dashboard = document.getElementById("dashboard");
+  const indicator = document.getElementById("pullRefreshIndicator");
+  const label = document.getElementById("pullRefreshText");
+  if (!dashboard || !indicator || !label) return;
+  let startY = 0, distance = 0, tracking = false, refreshing = false;
+  const threshold = 78;
+  const ignored = "input,textarea,select,button,a,[contenteditable='true']";
+  function atTop(target) {
+    const scrolling = document.scrollingElement || document.documentElement;
+    if (window.scrollY > 1 || scrolling.scrollTop > 1) return false;
+    let node = target instanceof Element ? target.parentElement : null;
+    while (node && node !== document.body) {
+      const style = getComputedStyle(node);
+      const canScroll = /(auto|scroll)/.test(style.overflowY);
+      if (canScroll && node.scrollTop > 1) return false;
+      node = node.parentElement;
+    }
+    return true;
+  }
+  function setState(next) {
+    indicator.classList.toggle("visible", next !== "idle");
+    indicator.classList.toggle("refreshing", next === "refreshing");
+    label.textContent = next === "ready" ? "Lepaskan untuk memperbarui" : next === "refreshing" ? "Memperbarui data..." : "Tarik untuk memperbarui";
+    indicator.querySelector(".pull-refresh-icon").textContent = next === "refreshing" ? "↻" : "↓";
+  }
+  document.addEventListener("touchstart", event => {
+    if (refreshing || dashboard.classList.contains("hidden") || event.touches.length !== 1 || !(event.target instanceof Element) || event.target.closest(ignored) || !atTop(event.target)) return;
+    startY = event.touches[0].clientY;
+    distance = 0;
+    tracking = true;
+  }, {passive:true,capture:true});
+  document.addEventListener("touchmove", event => {
+    if (!tracking || refreshing || event.touches.length !== 1) return;
+    distance = Math.max(0, event.touches[0].clientY - startY);
+    if (distance > 8 && atTop(event.target)) {
+      if (event.cancelable) event.preventDefault();
+      setState(distance >= threshold ? "ready" : "pull");
+    } else if (distance > 8) {
+      tracking = false;
+      setState("idle");
+    }
+  }, {passive:false,capture:true});
+  document.addEventListener("touchend", async () => {
+    if (!tracking) return;
+    tracking = false;
+    if (distance < threshold || refreshing) { setState("idle"); return; }
+    refreshing = true;
+    setState("refreshing");
+    try {
+      if (document.body.classList.contains("admin-mode")) {
+        await Promise.all([
+          window.loadAdminUsers?.(),
+          window.loadAdminSubmissions?.(),
+          window.loadAdminWithdrawals?.(),
+          window.loadAdminCommissions?.(),
+          window.loadOwnerWorkspace?.()
+        ]);
+      } else if (typeof currentUser !== "undefined" && currentUser && typeof db !== "undefined" && db) {
+        const jobs = [];
+        if (typeof loadWalletBalance === "function") jobs.push(loadWalletBalance());
+        if (typeof loadProducts === "function") jobs.push(loadProducts());
+        if (typeof loadWithdrawalHistory === "function") jobs.push(loadWithdrawalHistory());
+        if (typeof window.refreshCatalogView === "function") window.refreshCatalogView();
+        await Promise.all(jobs);
+        const commissionResult = await db.from("affiliate_commissions")
+          .select("commission_amount,cashback_amount,status,created_at")
+          .eq("user_id", currentUser.id)
+          .order("created_at", { ascending: false }).limit(10);
+        if (commissionResult.error) throw commissionResult.error;
+        const commissions = commissionResult.data || [];
+        if (!commissions.length) {
+          el("commissions").textContent = "Belum ada transaksi komisi.";
+        } else {
+          const statusLabels = {pending:"Menunggu validasi",validated:"Tervalidasi",rejected:"Ditolak"};
+          el("commissions").innerHTML = commissions.map(item => {
+            const validated = item.status === "validated";
+            const pending = item.status === "pending";
+            const cashbackValue = validated ? money(item.cashback_amount) : pending ? "Belum dikreditkan" : "Tidak diberikan";
+            const cashbackLabel = validated ? "Cashback diterima" : "Estimasi cashback";
+            return '<div class="item"><strong>' + cashbackValue + '</strong><div class="small">' + cashbackLabel + '</div><div class="small">Status: ' + escapeHTML(statusLabels[item.status] || item.status) + '</div><div class="small">Tanggal: ' + new Date(item.created_at).toLocaleString("id-ID") + '</div></div>';
+          }).join("");
+        }
+      } else if (typeof window.refreshCatalogView === "function") {
+        window.refreshCatalogView();
+      }
+    } catch (error) {
+      console.error("Pull-to-refresh failed", error);
+      if (typeof message === "function") message("Gagal memperbarui data. Coba lagi.");
+    } finally {
+      refreshing = false;
+      window.setTimeout(() => setState("idle"), 650);
+    }
+  }, {passive:true,capture:true});
+  document.addEventListener("touchcancel", () => { tracking=false; distance=0; setState("idle"); }, {passive:true,capture:true});
+})();</script>
 </body>
 </html>
