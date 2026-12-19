@@ -79,7 +79,7 @@
       subId: ["sub_id", "subid", "utm_content", "kode_sub_id", "id_sub", "sub_identifier"],
       orderReference: ["order_id", "orderid", "order_sn", "order_reference", "nomor_pesanan", "no_pesanan", "pesanan"],
       externalCommissionId: ["affiliate_order_id", "affiliate_order_code", "kode_pesanan_affiliate", "external_commission_id", "conversion_id", "commission_id", "id_komisi"],
-      commissionAmount: ["commission_amount", "actual_commission", "komisi_aktual", "komisi_affiliate", "komisi", "commission", "total_commission", "estimated_commission"]
+      commissionAmount: ["commission_amount", "actual_commission", "komisi_aktual", "komisi_affiliate", "komisi", "commission", "total_commission", "estimated_commission", "est_commission", "estimated_commission_amount"]
     };
     const normalized = headers.map(normalizeHeader);
     const result = {};
@@ -143,8 +143,8 @@
         const parsed = new URL(text);
         text = parsed.searchParams.get("utm_content") || parsed.searchParams.get("sub_id") || text;
       } else if (/^(?:utm_content|sub_id)=/i.test(text)) {
-        const pair = text.split("=", 2);
-        text = decodeURIComponent(pair[1] || "");
+        const params = new URLSearchParams(text);
+        text = params.get("utm_content") || params.get("sub_id") || "";
       }
     } catch (_) {
       return "";
