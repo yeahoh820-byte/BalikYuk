@@ -2674,7 +2674,8 @@ async function reviewAffiliateCommission(id, action) {
     if (error) throw error;
     if (!data || !data.success) throw new Error(data?.error || "Review komisi gagal.");
     message(action === "validate"
-      ? "Komisi tervalidasi. Cashback " + money(data.cashback_amount) + " berhasil dikreditkan."
+      ? "Komisi tervalidasi. Cashback " + money(data.cashback_amount) + " berhasil dikreditkan." +
+        (Number(data.referral_bonus || 0) > 0 ? " Bonus referral " + money(data.referral_bonus) + " juga masuk ke pengajak." : "")
       : "Komisi ditolak. Tidak ada cashback yang dikreditkan.");
     await Promise.all([loadAdminCommissions(), loadAdminReconciliation(), loadOwnerWorkspace()]);
   } catch (error) {
