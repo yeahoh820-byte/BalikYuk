@@ -1,4 +1,4 @@
-const STATE_COOKIE = "__Host-fk_tiktok_creator_state";
+const STATE_COOKIE = "__Secure-fk_tiktok_creator_state";
 const STATE_TTL_SECONDS = 10 * 60;
 
 function base64url(bytes) {
