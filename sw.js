@@ -1,9 +1,11 @@
-const CACHE_NAME = "fixkembalian-v31";
+const CACHE_NAME = "fixkembalian-v32";
 
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
-  "./manifest.json"
+  "./manifest.json",
+  "./affiliate-report-import.js",
+  "./affiliate-report-import-ui.js"
 ];
 
 self.addEventListener("install", event => {
