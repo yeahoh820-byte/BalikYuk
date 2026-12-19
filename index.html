@@ -455,6 +455,16 @@ html[data-theme="dark"] #page-admin .owner-permission-table td{border-color:#3b4
 #page-admin .employee-demo-task p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
 #page-admin .employee-task-meta{display:flex;justify-content:space-between;gap:8px;margin:12px 0;color:var(--muted);font-size:11px;flex-wrap:wrap}
 #page-admin .employee-demo-task button{width:100%;min-height:44px}
+#page-admin .employee-demo-detail{margin-top:12px}
+#page-admin .employee-demo-detail textarea{width:100%;min-height:110px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;resize:vertical}
+#page-admin .employee-demo-detail-actions{display:flex;gap:8px;flex-wrap:wrap}
+#page-admin .employee-demo-detail-actions button{flex:1;min-width:150px}
+#page-admin .employee-demo-review-card{padding:15px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
+#page-admin .employee-demo-review-card p{white-space:pre-wrap;overflow-wrap:anywhere}
+#page-admin .employee-demo-review-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#page-admin .employee-demo-review-actions button{flex:1;min-width:130px}
+#page-admin .employee-demo-review-actions .danger{background:#c64d5b}
+
 #page-admin .employee-preview-guidance{margin-top:14px}
 #page-admin .employee-preview-guidance li{margin:7px 0;color:var(--muted);font-size:13px;line-height:1.5}
 html[data-theme="dark"] #page-admin .employee-preview-hero{background:linear-gradient(130deg,#1d3829,#1b2921 70%,#202d3c);border-color:#3b5b47}
@@ -943,7 +953,7 @@ html[data-theme="dark"] #page-catalog .tag a{color:#83dfb0}
   <section class="app-page hidden" id="page-admin">
   <section id="admin" class="card hidden">
     <div class="owner-hero"><div><span class="owner-eyebrow">PUSAT KENDALI FIXKEMBALIAN</span><h2>Dashboard Owner</h2><p>Pantau tim, transaksi, cashback, dan operasional bisnis dari satu tempat.</p></div><div class="owner-hero-actions"><button type="button" onclick="loadOwnerWorkspace()">Perbarui data</button></div></div>
-    <div class="owner-note"><strong>Cakupan data operasional</strong><p>Ringkasan dan antrean menampilkan data seluruh anggota yang dapat diakses akun Owner/Admin. Keputusan validasi komisi dan pencairan tetap diperiksa melalui RPC serta kebijakan database.</p></div><div id="adminStats" class="owner-legacy-stats"></div><div class="owner-kpis"><article><span>Pengajuan member</span><strong id="ownerSubmissionCount">—</strong><small>Data pengajuan</small></article><article><span>Komisi pending</span><strong id="ownerPendingCount">—</strong><small>Menunggu keputusan Owner</small></article><article><span>Penarikan pending</span><strong id="ownerPayoutCount">—</strong><small>Permintaan member</small></article><article><span>Tim operasional</span><strong>0</strong><small>Akun karyawan khusus belum aktif</small></article></div><nav class="owner-workspace-nav"><button class="active" type="button" data-owner-tab="overview" onclick="showOwnerWorkspaceTab('overview')">Ringkasan</button><button type="button" data-owner-tab="matching" onclick="showOwnerWorkspaceTab('matching')">Pencocokan</button><button type="button" data-owner-tab="approval" onclick="showOwnerWorkspaceTab('approval')">Persetujuan cashback</button><button type="button" data-owner-tab="payouts" onclick="showOwnerWorkspaceTab('payouts')">Pencairan member</button><button type="button" data-owner-tab="team" onclick="showOwnerWorkspaceTab('team')">Manajemen tim</button><button type="button" data-owner-tab="employee-preview" onclick="showOwnerWorkspaceTab('employee-preview')">Pratinjau karyawan</button></nav><section class="owner-tab-panel" id="ownerTab-overview"><div class="owner-overview-grid"><article class="owner-panel-card"><span class="owner-eyebrow">OPERASIONAL</span><h3>Periksa pekerjaan tim</h3><p>Hasil pencocokan yang disimpan operator nantinya masuk ke antrean Owner untuk diperiksa sebelum disetujui.</p><button type="button" onclick="showOwnerWorkspaceTab('matching')">Buka pencocokan</button></article><article class="owner-panel-card"><span class="owner-eyebrow">KONTROL BISNIS</span><h3>Persetujuan tetap di Owner</h3><p>Validasi cashback, keputusan pencairan, pengaturan komisi, dan pengelolaan akun karyawan tetap di tangan Owner.</p><button type="button" class="secondary" onclick="showOwnerWorkspaceTab('approval')">Lihat persetujuan</button></article></div><div class="owner-note"><strong>Monitoring karyawan</strong><p>Log aktivitas per karyawan dan antrean persetujuan operator akan diaktifkan setelah role, audit log, dan kebijakan akses database selesai dibangun.</p></div></section>
+    <div class="owner-note"><strong>Cakupan data operasional</strong><p>Ringkasan dan antrean menampilkan data seluruh anggota yang dapat diakses akun Owner/Admin. Keputusan validasi komisi dan pencairan tetap diperiksa melalui RPC serta kebijakan database.</p></div><div id="adminStats" class="owner-legacy-stats"></div><div class="owner-kpis"><article><span>Pengajuan member</span><strong id="ownerSubmissionCount">—</strong><small>Data pengajuan</small></article><article><span>Komisi pending</span><strong id="ownerPendingCount">—</strong><small>Menunggu keputusan Owner</small></article><article><span>Penarikan pending</span><strong id="ownerPayoutCount">—</strong><small>Permintaan member</small></article><article><span>Tim operasional</span><strong>0</strong><small>Akun karyawan khusus belum aktif</small></article></div><nav class="owner-workspace-nav"><button class="active" type="button" data-owner-tab="overview" onclick="showOwnerWorkspaceTab('overview')">Ringkasan</button><button type="button" data-owner-tab="matching" onclick="showOwnerWorkspaceTab('matching')">Pencocokan</button><button type="button" data-owner-tab="approval" onclick="showOwnerWorkspaceTab('approval')">Persetujuan cashback</button><button type="button" data-owner-tab="payouts" onclick="showOwnerWorkspaceTab('payouts')">Pencairan member</button><button type="button" data-owner-tab="team" onclick="showOwnerWorkspaceTab('team')">Manajemen tim</button><button type="button" data-owner-tab="employee-preview" onclick="showOwnerWorkspaceTab('employee-preview')">Pratinjau karyawan</button><button type="button" data-owner-tab="demo-review" onclick="showOwnerWorkspaceTab('demo-review')">Review tugas demo</button></nav><section class="owner-tab-panel" id="ownerTab-overview"><div class="owner-overview-grid"><article class="owner-panel-card"><span class="owner-eyebrow">OPERASIONAL</span><h3>Periksa pekerjaan tim</h3><p>Hasil pencocokan yang disimpan operator nantinya masuk ke antrean Owner untuk diperiksa sebelum disetujui.</p><button type="button" onclick="showOwnerWorkspaceTab('matching')">Buka pencocokan</button></article><article class="owner-panel-card"><span class="owner-eyebrow">KONTROL BISNIS</span><h3>Persetujuan tetap di Owner</h3><p>Validasi cashback, keputusan pencairan, pengaturan komisi, dan pengelolaan akun karyawan tetap di tangan Owner.</p><button type="button" class="secondary" onclick="showOwnerWorkspaceTab('approval')">Lihat persetujuan</button></article></div><div class="owner-note"><strong>Monitoring karyawan</strong><p>Log aktivitas per karyawan dan antrean persetujuan operator akan diaktifkan setelah role, audit log, dan kebijakan akses database selesai dibangun.</p></div></section>
     <section class="owner-tab-panel hidden" id="ownerTab-matching"><section class="admin-reconcile" aria-labelledby="affiliateCsvTitle" id="affiliateReportImport">
       <div class="admin-reconcile-head"><div><h3 id="affiliateCsvTitle">Import laporan Shopee (CSV)</h3><p class="admin-help">Unggah laporan Affiliate Shopee. Sistem mencocokkan Sub ID dengan anggota dan menyimpan komisi sebagai pending untuk diperiksa Owner. Jangan gunakan kolom Estimasi/Estimated Commission.</p><div class="owner-warning csv-tracking-warning"><strong>Catatan tracking:</strong> Ekspor Shopee bisa tidak memiliki kolom Sub ID. Tag_link1 yang hanya berisi nama kampanye seperti “FixKembalian” bukan identitas unik member. Jangan pilih kolom tag sebagai Sub ID kecuali nilainya benar-benar memuat kode unik member.</div></div></div>
       <label for="affiliateReportFile">File laporan CSV</label>
@@ -1016,6 +1026,12 @@ html[data-theme="dark"] #page-catalog .tag a{color:#83dfb0}
       </tbody></table></div>
       <div class="owner-warning">Undangan tetap terkunci. Backend saat ini hanya mengenal role admin. Sebelum operator aktif, wajib tersedia role terpisah, pemeriksaan server-side, RLS/RPC least-privilege, undangan satu kali yang kedaluwarsa, pencabutan sesi, audit log, dan pengujian negatif bahwa operator tidak bisa menyetujui cashback, mengubah saldo, memproses payout, atau mengelola akun.</div>
     </section>
+    <section class="owner-tab-panel hidden" id="ownerTab-demo-review">
+      <div class="owner-section-heading"><div><span class="owner-eyebrow">SIMULASI OWNER</span><h3>Review hasil pekerjaan</h3><p>Periksa catatan operator demo. Persetujuan di sini tidak memengaruhi komisi, saldo, atau data member.</p></div><button type="button" class="secondary" onclick="renderOwnerDemoReviews()">Muat ulang</button></div>
+      <div id="ownerDemoReviewList" class="employee-demo-task-list"><div class="notice">Memuat antrean simulasi...</div></div>
+      <div class="owner-warning">Review ini hanya mengubah status tugas contoh di browser. Bukan persetujuan cashback atau tindakan keuangan.</div>
+      <button type="button" class="secondary" onclick="showOwnerWorkspaceTab('employee-preview')">← Kembali ke pratinjau karyawan</button>
+    </section>
     <section class="owner-tab-panel hidden" id="ownerTab-employee-preview">
       <div class="employee-preview-hero"><div><span class="owner-eyebrow">MODE SIMULASI · BUKAN AKUN ASLI</span><h3>Ruang Kerja Karyawan</h3><p>Contoh tampilan Operator Affiliate di HP. Data dan perubahan status di halaman ini hanya tersimpan sementara di browser.</p></div><div class="employee-preview-avatar">OP</div></div>
       <div class="employee-preview-profile"><div><span class="employee-preview-label">AKUN DEMO</span><strong>Rina · Operator Affiliate</strong><small>ID Karyawan: FK-EMP-0001 · Shift 09.00–17.00</small></div><span class="employee-preview-status">Mode demo</span></div>
@@ -1027,6 +1043,14 @@ html[data-theme="dark"] #page-catalog .tag a{color:#83dfb0}
         <article class="employee-demo-task"><div class="employee-demo-task-top"><span class="employee-task-tag">VERIFIKASI</span><span class="employee-task-state">Dikerjakan</span></div><h4>Periksa kecocokan Sub ID</h4><p>5 baris perlu diperiksa · Batch DEMO-2026-002</p><div class="employee-task-meta"><span>Prioritas tinggi</span><span>Contoh tugas</span></div><button type="button" class="secondary" onclick="updateEmployeeDemoTask(1)">Kirim hasil simulasi</button></article>
         <article class="employee-demo-task"><div class="employee-demo-task-top"><span class="employee-task-tag">DOKUMENTASI</span><span class="employee-task-state is-review">Menunggu review Owner</span></div><h4>Lengkapi catatan transaksi</h4><p>3 catatan · Batch DEMO-2026-003</p><div class="employee-task-meta"><span>Prioritas normal</span><span>Contoh tugas</span></div><button type="button" disabled>Sudah dikirim</button></article>
       </div>
+      <section id="employeeDemoDetailPanel" class="owner-panel-card employee-demo-detail hidden" aria-live="polite">
+        <span class="owner-eyebrow">DETAIL TUGAS</span><h3 id="employeeDemoDetailTitle">Pilih tugas</h3>
+        <p id="employeeDemoInstructions"></p>
+        <label for="employeeDemoResultNote">Catatan hasil pekerjaan</label>
+        <textarea id="employeeDemoResultNote" maxlength="500" rows="4" placeholder="Tulis ringkasan hasil pemeriksaan, temuan, atau kendala (minimal 5 karakter)."></textarea>
+        <div class="employee-task-meta"><span id="employeeDemoNoteCount">0/500 karakter</span><span>Simulasi lokal</span></div>
+        <div class="employee-demo-detail-actions"><button type="button" onclick="submitEmployeeDemoResult()">Kirim hasil untuk review</button><button type="button" class="secondary" onclick="closeEmployeeDemoDetail()">Tutup</button></div>
+      </section>
       <div class="owner-panel-card employee-preview-guidance"><h3>Batas akses operator</h3><ul><li>Bisa melihat dan mengerjakan tugas yang ditetapkan.</li><li>Bisa mengirim hasil dan catatan untuk diperiksa Owner.</li><li>Tidak bisa menyetujui komisi atau mencairkan cashback.</li><li>Tidak bisa mengubah saldo, persentase, atau data rekening member.</li></ul></div>
       <div class="owner-warning">Penting: ini hanya pratinjau UI dengan data contoh. Login karyawan, penyimpanan tugas, dan pembatasan akses server belum aktif. Jangan gunakan untuk operasional nyata.</div>
       <button type="button" class="secondary" onclick="showOwnerWorkspaceTab('team')">← Kembali ke manajemen tim</button>
@@ -1244,13 +1268,67 @@ render();
 window.refreshCatalogView = () => { render(); };
 function clearEmployeeDemoResetMessage(){if(employeeDemoResetMessageTimer){window.clearTimeout(employeeDemoResetMessageTimer);employeeDemoResetMessageTimer=null;}const notice=el("message");if(notice&&notice.textContent==="Simulasi dikembalikan ke kondisi awal.")clearMessage();}
 let employeeDemoResetMessageTimer=null;
-function showOwnerWorkspaceTab(tab){const allowed=["overview","matching","approval","payouts","team","employee-preview"];if(!allowed.includes(tab))tab="overview";clearEmployeeDemoResetMessage();document.querySelectorAll("#page-admin .owner-tab-panel").forEach(p=>p.classList.toggle("hidden",p.id!=="ownerTab-"+tab));document.querySelectorAll("#page-admin [data-owner-tab]").forEach(b=>b.classList.toggle("active",b.dataset.ownerTab===tab));if(tab==="employee-preview")renderEmployeeDemoTasks();}window.showOwnerWorkspaceTab=showOwnerWorkspaceTab;
-const employeeDemoTaskSeed=[{category:"PENCOCOKAN",status:"Belum dimulai",button:"Mulai tugas",action:"start",title:"Periksa laporan komisi Shopee",batch:"DEMO-2026-001",detail:"12 baris laporan"},{category:"VERIFIKASI",status:"Dikerjakan",button:"Kirim hasil simulasi",action:"submit",title:"Periksa kecocokan Sub ID",batch:"DEMO-2026-002",detail:"5 baris perlu diperiksa"},{category:"DOKUMENTASI",status:"Menunggu review Owner",button:"Sudah dikirim",action:"done",title:"Lengkapi catatan transaksi",batch:"DEMO-2026-003",detail:"3 catatan"}];
+function showOwnerWorkspaceTab(tab){const allowed=["overview","matching","approval","payouts","team","employee-preview","demo-review"];if(!allowed.includes(tab))tab="overview";clearEmployeeDemoResetMessage();document.querySelectorAll("#page-admin .owner-tab-panel").forEach(p=>p.classList.toggle("hidden",p.id!=="ownerTab-"+tab));document.querySelectorAll("#page-admin [data-owner-tab]").forEach(b=>b.classList.toggle("active",b.dataset.ownerTab===tab));if(tab==="employee-preview")renderEmployeeDemoTasks();if(tab==="demo-review")renderOwnerDemoReviews();}window.showOwnerWorkspaceTab=showOwnerWorkspaceTab;
+const employeeDemoTaskSeed=[
+{category:"PENCOCOKAN",status:"Belum dimulai",button:"Mulai tugas",action:"start",title:"Periksa laporan komisi Shopee",batch:"DEMO-2026-001",detail:"12 baris laporan",instructions:"Periksa apakah total komisi aktual pada contoh laporan sesuai dengan ringkasan batch. Tandai baris yang terlihat tidak konsisten dan tulis kesimpulan singkat."},
+{category:"VERIFIKASI",status:"Dikerjakan",button:"Buka detail & kirim hasil",action:"submit",title:"Periksa kecocokan Sub ID",batch:"DEMO-2026-002",detail:"5 baris perlu diperiksa",instructions:"Bandingkan Sub ID pada lima baris contoh. Catat baris yang cocok, yang tidak cocok, dan alasan jika ada data yang perlu ditinjau Owner."},
+{category:"DOKUMENTASI",status:"Menunggu review Owner",button:"Menunggu review",action:"review",title:"Lengkapi catatan transaksi",batch:"DEMO-2026-003",detail:"3 catatan",instructions:"Lengkapi catatan untuk tiga transaksi contoh. Pastikan catatan menjelaskan referensi batch dan hal yang perlu diperhatikan." ,note:"Tiga catatan contoh sudah dilengkapi. Semua referensi batch dicantumkan dan satu baris ditandai untuk pemeriksaan lanjutan."}
+];
 let employeeDemoTasks=employeeDemoTaskSeed.map(task=>({...task}));
-function renderEmployeeDemoTasks(){const host=el("employeeDemoTaskList");if(!host)return;host.innerHTML=employeeDemoTasks.map((task,index)=>'<article class="employee-demo-task"><div class="employee-demo-task-top"><span class="employee-task-tag">'+task.category+'</span><span class="employee-task-state '+(task.action==="done"?"is-review":"")+'">'+task.status+'</span></div><h4>'+task.title+'</h4><p>'+task.detail+' · Batch '+task.batch+'</p><div class="employee-task-meta"><span>Prioritas '+(index===1?"tinggi":"normal")+'</span><span>Data simulasi</span></div><button type="button" '+(task.action==="done"?"disabled":"")+' class="'+(task.action==="submit"?"secondary":"")+'" onclick="updateEmployeeDemoTask('+index+')">'+task.button+'</button></article>').join("");const todo=employeeDemoTasks.filter(t=>t.action!=="done").length;const review=employeeDemoTasks.filter(t=>t.action==="done").length;el("employeeTodoCount").textContent=String(todo);el("employeeReviewCount").textContent=String(review);}
-function updateEmployeeDemoTask(index){const task=employeeDemoTasks[index];if(!task||task.action==="done")return;if(task.action==="start"){task.status="Dikerjakan";task.button="Kirim hasil simulasi";task.action="submit";}else{task.status="Menunggu review Owner";task.button="Sudah dikirim";task.action="done";}renderEmployeeDemoTasks();message("Status demo diperbarui di browser saja. Tidak ada data database atau saldo yang berubah.");}
-function resetEmployeeDemoTasks(){employeeDemoTasks=employeeDemoTaskSeed.map(task=>({...task}));renderEmployeeDemoTasks();clearEmployeeDemoResetMessage();message("Simulasi dikembalikan ke kondisi awal.");employeeDemoResetMessageTimer=window.setTimeout(()=>{clearEmployeeDemoResetMessage();},3500);}
-window.updateEmployeeDemoTask=updateEmployeeDemoTask;
+let employeeDemoSelectedTask=null;
+function employeeDemoEsc(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
+function renderEmployeeDemoTasks(){
+ const host=el("employeeDemoTaskList");if(!host)return;
+ host.innerHTML=employeeDemoTasks.map((task,index)=>'<article class="employee-demo-task"><div class="employee-demo-task-top"><span class="employee-task-tag">'+task.category+'</span><span class="employee-task-state '+(["review","approved"].includes(task.action)?"is-review":"")+'">'+employeeDemoEsc(task.status)+'</span></div><h4>'+employeeDemoEsc(task.title)+'</h4><p>'+employeeDemoEsc(task.detail)+' · Batch '+employeeDemoEsc(task.batch)+'</p><div class="employee-task-meta"><span>Prioritas '+(index===1?"tinggi":"normal")+'</span><span>Data simulasi</span></div><button type="button" '+(["review","approved"].includes(task.action)?"disabled":"")+' class="'+(task.action==="submit"||task.action==="revise"?"secondary":"")+'" onclick="updateEmployeeDemoTask('+index+')">'+employeeDemoEsc(task.button)+'</button></article>').join("");
+ const todo=employeeDemoTasks.filter(t=>!["review","approved"].includes(t.action)).length;
+ const review=employeeDemoTasks.filter(t=>t.action==="review").length;
+ el("employeeTodoCount").textContent=String(todo);el("employeeReviewCount").textContent=String(review);
+}
+function openEmployeeDemoTask(index){
+ const task=employeeDemoTasks[index];if(!task||["review","approved"].includes(task.action))return;
+ employeeDemoSelectedTask=index;
+ el("employeeDemoDetailTitle").textContent=task.title;
+ el("employeeDemoInstructions").textContent=task.instructions;
+ el("employeeDemoResultNote").value=task.note||"";
+ el("employeeDemoNoteCount").textContent=(task.note||"").length+"/500 karakter";
+ el("employeeDemoDetailPanel").classList.remove("hidden");
+ el("employeeDemoDetailPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function closeEmployeeDemoDetail(){employeeDemoSelectedTask=null;el("employeeDemoDetailPanel").classList.add("hidden");}
+function updateEmployeeDemoTask(index){
+ const task=employeeDemoTasks[index];if(!task||["review","approved"].includes(task.action))return;
+ if(task.action==="start"){task.status="Dikerjakan";task.button="Buka detail & kirim hasil";task.action="submit";}
+ openEmployeeDemoTask(index);renderEmployeeDemoTasks();
+}
+function submitEmployeeDemoResult(){
+ const task=employeeDemoTasks[employeeDemoSelectedTask];if(!task||!["submit","revise"].includes(task.action))return;
+ const note=el("employeeDemoResultNote").value.trim();
+ if(note.length<5){message("Catatan hasil minimal 5 karakter agar bisa dikirim.");return;}
+ task.note=note;task.status="Menunggu review Owner";task.button="Menunggu review";task.action="review";
+ closeEmployeeDemoDetail();renderEmployeeDemoTasks();renderOwnerDemoReviews();
+ message("Hasil simulasi dikirim ke antrean review Owner. Tidak ada data database atau saldo yang berubah.");
+}
+function renderOwnerDemoReviews(){
+ const host=el("ownerDemoReviewList");if(!host)return;
+ const pending=employeeDemoTasks.map((task,index)=>({...task,index})).filter(task=>task.action==="review");
+ if(!pending.length){host.innerHTML='<div class="notice">Belum ada hasil tugas yang menunggu review. Kirim hasil dari pratinjau karyawan untuk mencoba alurnya.</div>';return;}
+ host.innerHTML=pending.map(task=>'<article class="employee-demo-review-card"><div class="employee-demo-task-top"><span class="employee-task-tag">'+employeeDemoEsc(task.category)+'</span><span class="employee-task-state is-review">Menunggu review</span></div><h4>'+employeeDemoEsc(task.title)+'</h4><p class="small">Operator: Rina · '+employeeDemoEsc(task.batch)+'</p><p>'+employeeDemoEsc(task.note||"Belum ada catatan hasil.")+'</p><div class="employee-demo-review-actions"><button type="button" onclick="reviewEmployeeDemoTask('+task.index+',\'approve\')">Setujui hasil</button><button type="button" class="danger" onclick="reviewEmployeeDemoTask('+task.index+',\'revise\')">Minta revisi</button></div></article>').join("");
+}
+function reviewEmployeeDemoTask(index,decision){
+ const task=employeeDemoTasks[index];if(!task||task.action!=="review"||!["approve","revise"].includes(decision))return;
+ if(decision==="approve"){task.status="Disetujui Owner";task.button="Selesai";task.action="approved";task.reviewNote="Hasil disetujui dalam simulasi.";}
+ else{task.status="Perlu revisi";task.button="Perbaiki & kirim ulang";task.action="revise";task.reviewNote="Mohon periksa kembali catatan dan lengkapi temuan sebelum dikirim ulang.";}
+ renderEmployeeDemoTasks();renderOwnerDemoReviews();
+ message(decision==="approve"?"Hasil tugas disetujui (simulasi).":"Tugas dikembalikan untuk revisi (simulasi).");
+}
+function resetEmployeeDemoTasks(){
+ employeeDemoTasks=employeeDemoTaskSeed.map(task=>({...task}));closeEmployeeDemoDetail();renderEmployeeDemoTasks();renderOwnerDemoReviews();
+ clearEmployeeDemoResetMessage();message("Simulasi dikembalikan ke kondisi awal.");
+ employeeDemoResetMessageTimer=window.setTimeout(()=>{clearEmployeeDemoResetMessage();},3500);
+}
+window.openEmployeeDemoTask=openEmployeeDemoTask;window.closeEmployeeDemoDetail=closeEmployeeDemoDetail;
+window.submitEmployeeDemoResult=submitEmployeeDemoResult;window.updateEmployeeDemoTask=updateEmployeeDemoTask;
+window.reviewEmployeeDemoTask=reviewEmployeeDemoTask;window.renderOwnerDemoReviews=renderOwnerDemoReviews;
 window.resetEmployeeDemoTasks=resetEmployeeDemoTasks;
 async function loadOwnerWorkspace(){if(!db||!currentUser)return;const q=await Promise.all([db.from("product_submissions").select("id",{count:"exact",head:true}),db.from("affiliate_commissions").select("id",{count:"exact",head:true}).eq("status","pending"),db.from("withdrawals").select("id",{count:"exact",head:true}).eq("status","pending")]);const bad=q.find(x=>x.error);if(bad){message("Gagal memperbarui ringkasan: "+bad.error.message);return;}el("ownerSubmissionCount").textContent=String(q[0].count??0);el("ownerPendingCount").textContent=String(q[1].count??0);el("ownerPayoutCount").textContent=String(q[2].count??0);}window.loadOwnerWorkspace=loadOwnerWorkspace;
 })();
