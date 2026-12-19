@@ -126,3 +126,13 @@ test('signup asks for a nickname instead of a full legal name', () => {
   assert.match(html, /Isi nama panggilan dulu ya\./);
   assert.doesNotMatch(html, /Nama lengkap/);
 });
+
+
+test('global notifications auto-dismiss and cancel stale dismissal timers', () => {
+  assert.match(html, /let messageDismissTimer = null/);
+  assert.match(html, /messageDismissTimer = window\.setTimeout\(/);
+  assert.match(html, /\}, 6000\)/);
+  assert.match(html, /if \(messageDismissTimer\) window\.clearTimeout\(messageDismissTimer\)/);
+  assert.match(html, /function clearMessage\(\) \{\s*if \(messageDismissTimer\)/);
+  assert.match(sw, /fixkembalian-v45/);
+});
