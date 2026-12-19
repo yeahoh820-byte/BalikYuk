@@ -201,7 +201,7 @@ const el=id=>document.getElementById(id);
 // Data komisi dipisahkan dari data harga. Nilai hanya boleh tampil sebagai terverifikasi
 // jika admin memasukkan bukti sumber; preview ini menyimpan perubahan di memori browser saja.
 const commissionRecords=new Map();
-const commissionStatusLabels={verified:'Terverifikasi dari bukti sumber',estimate:'Estimasi · belum terverifikasi',unknown:'Belum diketahui'};
+const commissionStatusLabels={verified:'Diperiksa manual dari sumber',estimate:'Estimasi · belum terverifikasi',unknown:'Belum diketahui'};
 function commissionFor(p){return commissionRecords.get(p.id)||{rate:null,status:'unknown',source:'',observedAt:null};}
 function commissionAmountFor(p,record=commissionFor(p)){
  if(!Number.isFinite(record.rate)||record.rate<0||record.rate>100)return null;
@@ -212,7 +212,7 @@ function commissionMini(p){
  const box=document.createElement('div');box.className='commission-mini'+(known?' is-known':'');
  const label=document.createElement('small');label.textContent='KOMISI AFFILIATE';
  const value=document.createElement('strong');value.textContent=known?record.rate.toLocaleString('id-ID',{maximumFractionDigits:2})+'%':'Belum diketahui';
- const note=document.createElement('em');note.textContent=known?(record.status==='verified'?'Terverifikasi · '+(record.source||'sumber dicatat'):'Estimasi · perlu validasi'):'Belum ada data komisi untuk penawaran ini';
+ const note=document.createElement('em');note.textContent=known?(record.status==='verified'?'Dicek manual · '+(record.source||'sumber dicatat'):'Estimasi · perlu validasi'):'Belum ada data komisi untuk penawaran ini';
  box.append(label,value,note);return box;
 }
 function commissionEditor(p){
@@ -222,9 +222,9 @@ function commissionEditor(p){
  const rateLabel=document.createElement('label');rateLabel.textContent='Persentase komisi (%)';
  const rate=document.createElement('input');rate.type='number';rate.min='0';rate.max='100';rate.step='0.01';rate.placeholder='Contoh: 10,5';rate.value=Number.isFinite(record.rate)?String(record.rate):'';
  const statusLabel=document.createElement('label');statusLabel.textContent='Status sumber';
- const status=document.createElement('select');[['unknown','Belum diketahui'],['estimate','Estimasi'],['verified','Terverifikasi dari bukti']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;status.append(o);});status.value=record.status;
- const sourceLabel=document.createElement('label');sourceLabel.textContent='Sumber / catatan bukti';
- const source=document.createElement('input');source.type='text';source.maxLength=180;source.placeholder='Contoh: Shopee Affiliate > Rincian Komisi';source.value=record.source||'';
+ const status=document.createElement('select');[['unknown','Belum diketahui'],['estimate','Estimasi'],['verified','Diperiksa manual dari sumber']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;status.append(o);});status.value=record.status;
+ const sourceLabel=document.createElement('label');sourceLabel.textContent='URL / sumber / catatan bukti';
+ const source=document.createElement('input');source.type='text';source.maxLength=180;source.placeholder='Contoh: halaman rincian komisi / URL sumber';source.value=record.source||'';
  const result=document.createElement('div');result.className='commission-result';result.textContent='Estimasi komisi dan bagian cashback akan dihitung setelah persentase dimasukkan.';
  const save=document.createElement('button');save.type='button';save.className='btn commission-save';save.textContent='Simpan data komisi (pratinjau)';
  const refresh=()=>{const n=Number(rate.value);if(status.value==='unknown'||rate.value.trim()===''||!Number.isFinite(n)||n<0||n>100){result.textContent='Belum ada persentase yang bisa dihitung. Status: '+commissionStatusLabels[status.value]+'.';return;}const gross=commissionAmountFor(p,{rate:n,status:status.value});const buyer=Math.round(gross*.30);result.textContent='Ilustrasi berdasarkan harga listing: komisi bruto '+money(gross)+' · porsi cashback 30% sekitar '+money(buyer)+'. Nilai aktual mengikuti komisi yang benar-benar diterima dan divalidasi.';};
