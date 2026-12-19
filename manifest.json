@@ -5,5 +5,16 @@
   "display": "standalone",
   "background_color": "#f6faf7",
   "theme_color": "#12845b",
-  "description": "Belanja lewat FixKembalian dan dapatkan cashback dari komisi affiliate yang tervalidasi."
+  "description": "Belanja lewat FixKembalian dan dapatkan cashback dari komisi affiliate yang tervalidasi.",
+  "id": "./",
+  "scope": "./",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icons/fixkembalian.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
