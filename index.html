@@ -182,6 +182,7 @@ header{padding:5px 2px 14px}
 body.admin-mode #walletCard,body.admin-mode #programCard{display:none!important}
 body.admin-mode #adminHomeCard{display:block!important}
 body.admin-mode #memberProductsNav,body.admin-mode #memberHistoryNav,body.admin-mode #memberWalletNav{display:none!important}
+body.admin-mode #homeProductCard,body.admin-mode .nav-item[data-page="catalog"]{display:none!important}
 #page-home #programCard{margin-top:12px}
 #page-products .card,#page-history .card,#page-wallet .card{margin-top:8px}
 #page-admin #admin{margin-top:8px}
@@ -608,7 +609,7 @@ html[data-theme="dark"] .submission-modal-panel>p:not(.submission-result-eyebrow
     <button class="nav-item hidden" id="adminNavBtn" data-page="admin" onclick="showDashboardPage('admin')"><span>⚙</span>Operasional</button>
   </nav>
   <section class="app-page" id="page-home">
-  <div class="card hidden" id="adminHomeCard"><p id="adminGreeting">Selamat datang, Owner!</p><h2>Ringkasan operasional</h2><p>Kelola pencocokan pesanan, periksa komisi, dan tinjau pekerjaan tim dari satu tempat.</p><div class="notice">Akun Owner tidak memiliki saldo cashback member. Gunakan menu Operasional untuk memeriksa transaksi dan persetujuan.</div><button type="button" onclick="showDashboardPage('admin')">Buka operasional →</button></div>
+  <div class="card hidden" id="adminHomeCard"><p id="adminGreeting">Selamat datang, Owner!</p><h2>Ringkasan operasional</h2><p>Kelola pencocokan pesanan, periksa komisi, dan tinjau pekerjaan tim dari satu tempat.</p><div class="notice">Akun Owner tidak memiliki saldo cashback member dan tidak digunakan untuk mengajukan produk atau berbelanja melalui link affiliate sendiri. Pengajuan produk dilakukan oleh member; Owner memantau operasional dan memvalidasi komisi aktual.</div><button type="button" onclick="showDashboardPage('admin')">Buka operasional →</button></div>
   <div class="card" id="walletCard">
     <p id="greeting">Halo!</p>
     <p class="small">Selamat datang di FixKembalian. Ajukan produk Shopee yang ingin kamu belanjakan melalui form di bawah.</p>
