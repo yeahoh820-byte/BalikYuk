@@ -24,6 +24,7 @@ test("recognizes UTM content and common affiliate report headers", () => {
   assert.deepEqual(columns, {
     subId: 0, orderReference: 1, externalCommissionId: 2, commissionAmount: 3
   });
+  assert.equal(report.guessColumns(["Sub ID", "Order ID", "Est. Commission"]).commissionAmount, -1);
 });
 
 test("parses Indonesian Rupiah formats without silently rounding fractions", () => {
@@ -46,6 +47,7 @@ test("creates a stable transaction key and requires an order identity", () => {
     report.buildSourceItemKey("FixKembalian-abc---", "ORD-3", "AFF-3"),
     "FixKembalian-abc---:ORD-3:AFF-3"
   );
+  assert.equal(report.buildSourceItemKey("FixKembalian-abc---", "ORD-3", ""), "FixKembalian-abc---:ORD-3");
   assert.throws(() => report.buildSourceItemKey("FixKembalian-abc---", "", ""), /wajib tersedia/);
   assert.throws(() => report.buildSourceItemKey("x".repeat(220), "ORDER", ""), /220 karakter/);
 });
