@@ -724,8 +724,49 @@ html[data-theme="dark"] #page-catalog .tag a{color:#83dfb0}
     <div id="productList">Memuat pengajuan...</div>
   </div>
   </section>
+  <style id="member-cashback-status-styles">
+    .member-history-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px}
+    .member-history-heading h2{margin:0 0 5px}
+    .member-history-heading .small{margin:0;line-height:1.55}
+    .member-history-heading button{flex:0 0 auto}
+    .member-status-guide{padding:14px 15px;margin:12px 0 16px;border:1px solid #f2d69a;border-radius:14px;background:#fff9e9;color:#70521c;font-size:13px;line-height:1.6}
+    .member-status-guide p{margin:5px 0 0}
+    .member-empty-state{padding:22px 17px;border:1px dashed var(--line,#dbe5dd);border-radius:15px;text-align:left;background:var(--surface-soft,#f8fbf9)}
+    .member-empty-icon{font-size:28px;margin-bottom:8px}
+    .member-empty-state>strong{display:block;font-size:16px}
+    .member-empty-state p,.member-empty-state ol{font-size:13px;line-height:1.65;color:var(--muted,#64748b)}
+    .member-empty-state ol{padding-left:20px}
+    .member-empty-state button{width:100%;margin-top:8px}
+    .member-commission-card{padding:15px;margin:12px 0;border:1px solid var(--line,#dbe5dd);border-radius:15px;background:var(--card-bg,#fff)}
+    .member-commission-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .member-status-pill{display:inline-flex;padding:6px 10px;border-radius:99px;font-size:11px;font-weight:750}
+    .member-status-pill.pending{background:#fff4d8;color:#805a09}
+    .member-status-pill.validated{background:#e1f7e9;color:#176b3b}
+    .member-status-pill.rejected{background:#fee9e7;color:#9c3029}
+    .member-commission-amount{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:14px 0 5px}
+    .member-commission-amount span{font-size:12px;color:var(--muted,#64748b)}
+    .member-commission-amount strong{font-size:21px;font-variant-numeric:tabular-nums}
+    .member-commission-explanation{font-size:12px;line-height:1.55;color:var(--muted,#64748b);margin:5px 0 12px}
+    .member-commission-details{display:grid;gap:5px;padding-top:10px;border-top:1px solid var(--line,#dbe5dd);font-size:11px;color:var(--muted,#64748b);overflow-wrap:anywhere}
+    .member-commission-details b{color:inherit;font-weight:700}
+    html[data-theme="dark"] .member-status-guide{background:#332b1d;border-color:#76613a;color:#ead9ae}
+    html[data-theme="dark"] .member-status-pill.pending{background:#49391e;color:#f4d48c}
+    html[data-theme="dark"] .member-status-pill.validated{background:#1e422f;color:#a6e6bd}
+    html[data-theme="dark"] .member-status-pill.rejected{background:#482624;color:#ffb4ad}
+    @media(max-width:520px){.member-history-heading{align-items:stretch;flex-direction:column}.member-history-heading button{width:100%}.member-commission-amount{align-items:flex-start;flex-direction:column;gap:4px}}
+  </style>
   <section class="app-page hidden" id="page-history">
-  <div class="card" id="cashbackCard"><h2>Riwayat cashback</h2><div id="commissions">Memuat...</div></div>
+  <div class="card" id="cashbackCard">
+    <div class="member-history-heading">
+      <div><h2>Riwayat cashback</h2><p class="small">Pantau komisi dan cashback kamu. Saldo hanya bertambah setelah komisi disetujui Owner.</p></div>
+      <button type="button" class="secondary" id="refreshMemberActivity" onclick="refreshMemberActivity()">Perbarui</button>
+    </div>
+    <div class="member-status-guide" role="note">
+      <strong>Kenapa saldo belum bertambah?</strong>
+      <p>Setelah checkout, transaksi belum tentu langsung muncul. FixKembalian menunggu laporan komisi dari Shopee. Setelah laporan diterima, komisi diperiksa Owner. Cashback baru masuk saldo setelah disetujui.</p>
+    </div>
+    <div id="commissions" aria-live="polite">Memuat...</div>
+  </div>
   </section>
   <section class="app-page hidden" id="page-wallet">
   <div class="card" id="withdrawalCard">
@@ -1544,7 +1585,7 @@ async function loadProducts() {
 
     const statusLabels = {
       pending: "Sedang diproses",
-      approved: "Disetujui",
+      approved: "Link siap digunakan",
       rejected: "Ditolak"
     };
 
@@ -1572,6 +1613,8 @@ async function loadProducts() {
         statusNotice = '<div class="notice rejected-notice">Pengajuan ini ditolak dan tidak dapat digunakan untuk belanja cashback.</div>';
       } else if (item.status === "approved" && !hasAffiliateLink) {
         statusNotice = '<div class="notice">Produk disetujui. Link belanja sedang disiapkan admin.</div>';
+      } else if (item.status === "approved" && hasAffiliateLink) {
+        statusNotice = '<div class="small product-tracking-note">Setelah checkout, tunggu pesanan selesai dan laporan komisi Shopee tersedia. Cashback belum langsung masuk saldo.</div>';
       }
 
       return `
@@ -1723,21 +1766,7 @@ async function loadDashboard(user) {
     el("balance").textContent = "Memuat...";
     el("commissions").textContent = "Memuat...";
     await loadWalletBalance();
-    const commissionResult = await db.from("affiliate_commissions").select("commission_amount,cashback_amount,status,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(10);
-    if (commissionResult.error) throw commissionResult.error;
-    const commissions = commissionResult.data || [];
-    if (!commissions.length) {
-      el("commissions").textContent = "Belum ada transaksi komisi.";
-    } else {
-      const statusLabels = {pending:"Menunggu validasi",validated:"Tervalidasi",rejected:"Ditolak"};
-      el("commissions").innerHTML = commissions.map(item => {
-        const validated = item.status === "validated";
-        const pending = item.status === "pending";
-        const cashbackValue = validated ? money(item.cashback_amount) : pending ? "Belum dikreditkan" : "Tidak diberikan";
-        const cashbackLabel = validated ? "Cashback diterima" : "Estimasi cashback";
-        return '<div class="item"><strong>' + cashbackValue + '</strong><div class="small">' + cashbackLabel + '</div><div class="small">Status: ' + escapeHTML(statusLabels[item.status] || item.status) + '</div><div class="small">Tanggal: ' + new Date(item.created_at).toLocaleString("id-ID") + '</div></div>';
-      }).join("");
-    }
+    await loadMemberCommissions();
     await loadProducts();
     await loadWithdrawalHistory();
     const requestedPage = new URLSearchParams(window.location.search).get("appPage");
@@ -1745,6 +1774,64 @@ async function loadDashboard(user) {
     showDashboardPage(allowedPages.includes(requestedPage) ? requestedPage : "home");
   } catch (error) { message("Gagal memuat dashboard: " + error.message); }
 }
+
+// RIWAYAT KOMISI MEMBER: STATUS DAN NOMINAL DITAMPILKAN TANPA MENJANJIKAN CASHBACK SEBELUM VALIDASI
+async function loadMemberCommissions() {
+  if (!db || !currentUser) return;
+  const container = el("commissions");
+  if (!container) return;
+  container.textContent = "Memuat riwayat cashback...";
+  try {
+    const { data, error } = await db
+      .from("affiliate_commissions")
+      .select("commission_amount,cashback_amount,status,order_reference,source_report_reference,created_at")
+      .eq("user_id", currentUser.id)
+      .order("created_at", { ascending: false })
+      .limit(20);
+    if (error) throw error;
+    const commissions = data || [];
+    if (!commissions.length) {
+      container.innerHTML = '<div class="member-empty-state"><div class="member-empty-icon">⌛</div><strong>Belum ada komisi yang tercatat</strong><p>Kalau kamu baru checkout, jangan khawatir. Laporan transaksi dari Shopee mungkin belum tersedia atau belum diimpor ke FixKembalian. Saldo tetap Rp0 sampai komisi diterima dan disetujui.</p><ol><li>Belanja melalui tombol <b>Belanja Sekarang</b> dari pengajuan yang disetujui.</li><li>Tunggu pesanan selesai dan laporan komisi Shopee tersedia.</li><li>Owner akan memeriksa komisi sebelum cashback masuk saldo.</li></ol><button type="button" class="secondary" onclick="showDashboardPage(\'products\')">Lihat pengajuan produk</button></div>';
+      return;
+    }
+    const statusMeta = {
+      pending: { label: "Menunggu pemeriksaan Owner", className: "pending", explanation: "Komisi sudah dicatat dari laporan. Cashback belum masuk saldo sampai Owner menyetujuinya." },
+      validated: { label: "Cashback sudah dikreditkan", className: "validated", explanation: "Komisi telah disetujui dan cashback sudah ditambahkan ke saldo kamu." },
+      rejected: { label: "Komisi tidak disetujui", className: "rejected", explanation: "Cashback tidak diberikan untuk catatan komisi ini. Hubungi tim FixKembalian jika kamu perlu penjelasan." }
+    };
+    container.innerHTML = commissions.map(item => {
+      const meta = statusMeta[item.status] || { label: "Sedang diperiksa", className: "pending", explanation: "Status transaksi sedang diperiksa." };
+      const amountLabel = item.status === "validated" ? "Cashback masuk saldo" : item.status === "pending" ? "Perkiraan cashback (belum dikreditkan)" : "Cashback";
+      const amountValue = item.status === "rejected" ? "—" : money(item.cashback_amount || 0);
+      return '<article class="member-commission-card">' +
+        '<div class="member-commission-top"><span class="member-status-pill ' + meta.className + '">' + escapeHTML(meta.label) + '</span><span class="small">' + new Date(item.created_at).toLocaleDateString("id-ID", {day:"numeric",month:"short",year:"numeric"}) + '</span></div>' +
+        '<div class="member-commission-amount"><span>' + amountLabel + '</span><strong>' + amountValue + '</strong></div>' +
+        '<p class="member-commission-explanation">' + meta.explanation + '</p>' +
+        '<div class="member-commission-details">' +
+        '<span>Komisi tercatat: <b>' + money(item.commission_amount || 0) + '</b></span>' +
+        '<span>Nomor pesanan: <b>' + escapeHTML(item.order_reference || "Belum tersedia") + '</b></span>' +
+        (item.source_report_reference ? '<span>Laporan: <b>' + escapeHTML(item.source_report_reference) + '</b></span>' : '') +
+        '</div></article>';
+    }).join("");
+  } catch (error) {
+    container.innerHTML = '<div class="member-empty-state"><strong>Riwayat belum bisa dimuat</strong><p>Periksa koneksi internet lalu coba perbarui lagi.</p></div>';
+    console.error("Gagal memuat riwayat komisi member:", error);
+  }
+}
+
+async function refreshMemberActivity() {
+  const button = el("refreshMemberActivity");
+  if (button) { button.disabled = true; button.textContent = "Memperbarui..."; }
+  try {
+    await Promise.all([loadWalletBalance(), loadMemberCommissions()]);
+  } catch (error) {
+    message("Data belum berhasil diperbarui. Periksa koneksi lalu coba lagi.");
+  } finally {
+    if (button) { button.disabled = false; button.textContent = "Perbarui"; }
+  }
+}
+window.refreshMemberActivity = refreshMemberActivity;
+
 
 // MEMUAT SALDO USER
 async function loadWalletBalance() {
