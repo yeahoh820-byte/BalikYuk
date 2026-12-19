@@ -1,0 +1,21 @@
+name: Affiliate report import tests
+
+on:
+  push:
+    branches:
+      - feature/fixkembalian-role-based-admin-dashboard
+  pull_request:
+    paths:
+      - "affiliate-report-import.js"
+      - "tests/affiliate-report-import.test.mjs"
+      - ".github/workflows/affiliate-report-import-tests.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/affiliate-report-import.test.mjs
