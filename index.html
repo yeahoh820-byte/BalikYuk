@@ -1270,12 +1270,30 @@ for (const [inputId, buttonId] of [
 }
 
 
+let messageDismissTimer = null;
+
 function message(text) {
-  el("message").textContent = text;
-  el("message").classList.remove("hidden");
+  const notice = el("message");
+  if (messageDismissTimer) window.clearTimeout(messageDismissTimer);
+  notice.textContent = text;
+  notice.setAttribute("role", "status");
+  notice.setAttribute("aria-live", "polite");
+  notice.classList.remove("hidden");
+
+  // Keep feedback readable, then dismiss it automatically instead of leaving
+  // an old success/error notice stuck on the admin screen.
+  messageDismissTimer = window.setTimeout(() => {
+    notice.textContent = "";
+    notice.classList.add("hidden");
+    messageDismissTimer = null;
+  }, 6000);
 }
 
 function clearMessage() {
+  if (messageDismissTimer) {
+    window.clearTimeout(messageDismissTimer);
+    messageDismissTimer = null;
+  }
   el("message").textContent = "";
   el("message").classList.add("hidden");
 }
