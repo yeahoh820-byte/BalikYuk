@@ -6,8 +6,10 @@ on:
       - feature/fixkembalian-role-based-admin-dashboard
   pull_request:
     paths:
+      - "index.html"
       - "affiliate-report-import.js"
-      - "tests/affiliate-report-import.test.mjs"
+      - "affiliate-report-import-ui.js"
+      - "tests/**"
       - ".github/workflows/affiliate-report-import-tests.yml"
 
 jobs:
@@ -18,4 +20,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test tests/affiliate-report-import.test.mjs
+      - run: node --check affiliate-report-import.js && node --check affiliate-report-import-ui.js
+      - run: node --test tests/*.test.mjs
