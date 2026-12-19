@@ -182,7 +182,7 @@ header{padding:5px 2px 14px}
 body.admin-mode #walletCard,body.admin-mode #programCard{display:none!important}
 body.admin-mode #adminHomeCard{display:block!important}
 body.admin-mode #memberProductsNav,body.admin-mode #memberHistoryNav,body.admin-mode #memberWalletNav{display:none!important}
-body.admin-mode #homeProductCard,body.admin-mode .nav-item[data-page="catalog"]{display:none!important}
+body.admin-mode #homeProductCard,body.admin-mode #referralCard,body.admin-mode .nav-item[data-page="catalog"]{display:none!important}
 #page-home #programCard{margin-top:12px}
 #page-products .card,#page-history .card,#page-wallet .card{margin-top:8px}
 #page-admin #admin{margin-top:8px}
@@ -551,6 +551,7 @@ html[data-theme="dark"] .submission-modal-panel>p:not(.submission-result-eyebrow
   <h2 id="authTitle">Masuk FixKembalian</h2>
   <form id="authForm">
     <div id="nameField" class="hidden"><label for="name">Nama panggilan</label><input id="name" placeholder="Mau dipanggil apa?" autocomplete="nickname"></div>
+    <div id="referralCodeField" class="hidden"><label for="referralCode">Kode ajakan teman (opsional)</label><input id="referralCode" maxlength="12" pattern="FK[A-Fa-f0-9]{10}" placeholder="Contoh: FK12AB34CD56" autocomplete="off"><p class="small">Kalau kamu mendapat link undangan, kode ini akan terisi otomatis.</p></div>
     <label for="email">Email</label><input id="email" type="email" required autocomplete="email" placeholder="nama@email.com">
     <label for="password">Password</label>
     <div class="password-field">
@@ -636,6 +637,24 @@ html[data-theme="dark"] .submission-modal-panel>p:not(.submission-result-eyebrow
       <small>30% untuk pembeli · 70% untuk platform dari komisi aktual</small>
     </div>
     <p class="cashback-footnote">Kamu mendapat 30% dari komisi affiliate yang benar-benar diterima FixKembalian. Bukan 30% dari harga barang. Cashback masuk ke saldo setelah transaksi terlacak dan komisi diterima serta divalidasi.</p>
+  </div>
+  <div class="card" id="referralCard">
+    <div class="home-product-heading"><span class="home-product-icon">🎁</span><div><h2>Ajak teman, dapat bonus!</h2><p>Bagikan link undanganmu ke WhatsApp atau aplikasi sosial lainnya.</p></div></div>
+    <div class="cashback-rate">
+      <span>KODE AJAKAN KAMU</span>
+      <strong id="referralCodeValue">Memuat...</strong>
+      <small id="referralInviteUrl">Link undangan sedang disiapkan...</small>
+    </div>
+    <div class="admin-kpi-grid">
+      <div class="admin-kpi"><span class="small">Teman bergabung</span><strong id="referralCount">0</strong></div>
+      <div class="admin-kpi"><span class="small">Bonus terkumpul</span><strong id="referralBonusTotal">Rp0</strong></div>
+    </div>
+    <p class="small">Bonus pengajak sebesar 10% dari bagian platform untuk 3 transaksi valid pertama teman yang kamu ajak. Bonus masuk setelah komisi Shopee benar-benar diterima dan divalidasi. Cashback teman tetap 30% dan tidak dikurangi.</p>
+    <div class="hero-actions">
+      <button type="button" onclick="shareReferralWhatsApp()">Bagikan ke WhatsApp</button>
+      <button type="button" class="secondary" onclick="shareReferralLink()">Bagikan ke aplikasi lain</button>
+      <button type="button" class="secondary" onclick="copyReferralLink()">Salin link undangan</button>
+    </div>
   </div>
   </section>
 
@@ -1279,6 +1298,13 @@ function showAuth(type) {
   el("dashboard").classList.add("hidden");
 
   el("nameField").classList.toggle("hidden", type !== "signup");
+  el("referralCodeField").classList.toggle("hidden", type !== "signup");
+  if (type === "signup") {
+    const inviteCode = new URLSearchParams(window.location.search).get("ref");
+    if (inviteCode && el("referralCode") && !el("referralCode").value) {
+      el("referralCode").value = inviteCode.trim().toUpperCase().slice(0, 12);
+    }
+  }
   el("forgotLink").classList.toggle("hidden", type !== "login");
 
   el("authTitle").textContent =
@@ -1473,7 +1499,10 @@ el("authForm").addEventListener("submit", async event => {
       result = await db.auth.signUp({
         email,
         password,
-        options: { data: { full_name: fullName } }
+        options: { data: {
+          full_name: fullName,
+          referral_code: el("referralCode")?.value.trim().toUpperCase() || null
+        } }
       });
 
       if (result.error) throw result.error;
@@ -1878,6 +1907,7 @@ async function loadDashboard(user) {
     await loadMemberCommissions();
     await loadProducts();
     await loadWithdrawalHistory();
+    await loadReferralProgram();
     const requestedPage = new URLSearchParams(window.location.search).get("appPage");
     const allowedPages = ["home","catalog","products","history","wallet"];
     showDashboardPage(allowedPages.includes(requestedPage) ? requestedPage : "home");
@@ -1927,6 +1957,76 @@ async function loadMemberCommissions() {
     console.error("Gagal memuat riwayat komisi member:", error);
   }
 }
+
+async function loadReferralProgram() {
+  if (!db || !currentUser || document.body.classList.contains("admin-mode")) return;
+  try {
+    const [profileResult, referralResult, rewardResult] = await Promise.all([
+      db.from("profiles").select("referral_code").eq("id", currentUser.id).single(),
+      db.from("referrals").select("referred_user_id", { count: "exact", head: true }).eq("referrer_user_id", currentUser.id),
+      db.from("referral_rewards").select("reward_amount").eq("referrer_user_id", currentUser.id).limit(1000)
+    ]);
+    if (profileResult.error) throw profileResult.error;
+    if (referralResult.error) throw referralResult.error;
+    if (rewardResult.error) throw rewardResult.error;
+    const code = String(profileResult.data?.referral_code || "").toUpperCase();
+    if (!code) throw new Error("Kode ajakan belum tersedia.");
+    const inviteUrl = new URL(window.location.pathname, window.location.origin);
+    inviteUrl.searchParams.set("ref", code);
+    const totalBonus = (rewardResult.data || []).reduce((sum, row) => sum + Number(row.reward_amount || 0), 0);
+    el("referralCodeValue").textContent = code;
+    el("referralInviteUrl").textContent = inviteUrl.toString();
+    el("referralCount").textContent = String(referralResult.count || 0);
+    el("referralBonusTotal").textContent = money(totalBonus);
+  } catch (error) {
+    console.error("Gagal memuat program referral:", error);
+    if (el("referralCodeValue")) el("referralCodeValue").textContent = "Belum tersedia";
+    if (el("referralInviteUrl")) el("referralInviteUrl").textContent = "Coba perbarui halaman beberapa saat lagi.";
+  }
+}
+function getReferralShareDetails() {
+  const code = el("referralCodeValue")?.textContent?.trim();
+  if (!code || code === "Memuat..." || code === "Belum tersedia") return null;
+  const inviteUrl = new URL(window.location.pathname, window.location.origin);
+  inviteUrl.searchParams.set("ref", code);
+  return {
+    url: inviteUrl.toString(),
+    text: "Yuk coba FixKembalian! Kamu bisa mendapat cashback 30% dari komisi affiliate yang benar-benar diterima dan divalidasi (bukan 30% dari harga barang). Daftar lewat link undanganku:"
+  };
+}
+function shareReferralWhatsApp() {
+  const details = getReferralShareDetails();
+  if (!details) return message("Link undangan belum siap. Coba perbarui halaman.");
+  window.open("https://wa.me/?text=" + encodeURIComponent(details.text + " " + details.url), "_blank", "noopener,noreferrer");
+}
+async function shareReferralLink() {
+  const details = getReferralShareDetails();
+  if (!details) return message("Link undangan belum siap. Coba perbarui halaman.");
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: "Undangan FixKembalian", text: details.text, url: details.url });
+    } else {
+      await navigator.clipboard.writeText(details.text + " " + details.url);
+      message("Teks undangan berhasil disalin. Bagikan ke aplikasi sosial pilihanmu.");
+    }
+  } catch (error) {
+    if (error?.name !== "AbortError") message("Belum bisa membuka menu berbagi. Coba salin link undangan.");
+  }
+}
+async function copyReferralLink() {
+  const details = getReferralShareDetails();
+  if (!details) return message("Link undangan belum siap. Coba perbarui halaman.");
+  try {
+    await navigator.clipboard.writeText(details.url);
+    message("Link undangan berhasil disalin.");
+  } catch (error) {
+    message("Gagal menyalin link. Kamu bisa menyalin alamat undangan yang tampil di kartu.");
+  }
+}
+window.loadReferralProgram = loadReferralProgram;
+window.shareReferralWhatsApp = shareReferralWhatsApp;
+window.shareReferralLink = shareReferralLink;
+window.copyReferralLink = copyReferralLink;
 
 async function refreshMemberActivity() {
   const button = el("refreshMemberActivity");
