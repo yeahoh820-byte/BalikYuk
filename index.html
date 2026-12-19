@@ -574,6 +574,10 @@ html[data-theme="dark"] #page-admin #adminWithdrawals .item{background:#1b2921;b
     <button class="secondary" onclick="document.getElementById('withdrawalCard').scrollIntoView({behavior:'smooth'})">Lihat penarikan ↓</button>
     <button class="secondary" onclick="logout()">Keluar akun</button>
   </div>
+  <div class="card member-checkout-guidance" id="memberCheckoutGuidance">
+    <div class="member-guidance-icon">🛍️</div>
+    <div><strong>Baru selesai checkout?</strong><p>Transaksi mungkin belum langsung muncul. Kami menunggu laporan komisi dari Shopee. Cek menu Cashback untuk melihat status terbaru—saldo hanya bertambah setelah komisi disetujui.</p><button type="button" class="secondary" onclick="showDashboardPage('history')">Lihat status cashback →</button></div>
+  </div>
   <div class="card" id="programCard">
     <h2>Cashback FixKembalian</h2>
     <p>Belanja lewat FixKembalian dan nikmati cashback untuk transaksi yang memenuhi syarat.</p>
@@ -725,6 +729,13 @@ html[data-theme="dark"] #page-catalog .tag a{color:#83dfb0}
   </div>
   </section>
   <style id="member-cashback-status-styles">
+    .member-checkout-guidance{display:flex;align-items:flex-start;gap:12px;border-color:#b8e5cc;background:#f2fbf5}
+    .member-guidance-icon{font-size:25px;line-height:1.2}
+    .member-checkout-guidance strong{display:block}
+    .member-checkout-guidance p{font-size:12px;line-height:1.6;color:var(--muted,#64748b);margin:5px 0 10px}
+    .member-checkout-guidance button{width:auto}
+    html[data-theme="dark"] .member-checkout-guidance{background:#1d3528;border-color:#3e7657}
+    @media(max-width:520px){.member-checkout-guidance button{width:100%}}
     .member-history-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px}
     .member-history-heading h2{margin:0 0 5px}
     .member-history-heading .small{margin:0;line-height:1.55}
