@@ -84,13 +84,18 @@
     const normalized = headers.map(normalizeHeader);
     const result = {};
     for (const [key, names] of Object.entries(aliases)) {
-      let index = normalized.findIndex(header => names.includes(header));
-      if (index < 0) {
-        index = normalized.findIndex(header => names.some(alias =>
+      // Never auto-map estimated commission columns as actual received commission.
+      const candidates = normalized
+        .map((header, index) => ({ header, index }))
+        .filter(({ header }) => key !== "commissionAmount" ||
+          !/(^|_)(est|estimated|estimasi)(_|$)/.test(header));
+      let match = candidates.find(({ header }) => names.includes(header));
+      if (!match) {
+        match = candidates.find(({ header }) => names.some(alias =>
           header.startsWith(alias + "_") || header.endsWith("_" + alias)
         ));
       }
-      result[key] = index;
+      result[key] = match ? match.index : -1;
     }
     return result;
   }
