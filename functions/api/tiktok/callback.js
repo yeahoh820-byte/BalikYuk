@@ -65,8 +65,14 @@ export async function onRequestGet(context) {
     return response("Creator berhasil diotorisasi, tetapi scope belum lengkap. Aktifkan scope yang dibutuhkan lalu otorisasi ulang.", 403);
   }
 
+  try {
+    await saveCreatorTokens(context.env, data);
+  } catch {
+    return response("Creator terverifikasi, tetapi penyimpanan token aman belum tersedia. Tidak ada token yang dikirim ke browser.", 503);
+  }
+
   return response(
-    "Otorisasi Creator berhasil dan identitas TikTok sudah diverifikasi. Token belum disimpan; integrasi API belum diaktifkan sampai penyimpanan token terenkripsi dikonfigurasi.",
+    "Akun TikTok Creator berhasil dihubungkan. Token disimpan secara terenkripsi di server.",
     200
   );
 }
