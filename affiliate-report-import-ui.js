@@ -74,6 +74,10 @@
     if (subIdColumn < 0 || amountColumn < 0) {
       return setStatus("Pilih kolom Sub ID dan Komisi Aktual terlebih dahulu.");
     }
+    const amountHeader = parser.normalizeHeader(parsedFile.headers[amountColumn]);
+    if (amountHeader.startsWith("est_") || amountHeader.includes("estimated") || amountHeader.includes("estimasi")) {
+      return setStatus("Kolom estimasi tidak boleh diimport. Pilih kolom komisi aktual dari laporan Shopee yang sudah divalidasi.");
+    }
     if (orderColumn < 0 && externalColumn < 0) {
       return setStatus("Pilih minimal satu kolom identitas transaksi: Nomor Pesanan atau ID Pesanan Affiliate.");
     }
