@@ -434,6 +434,29 @@ html[data-theme="dark"] #page-admin #adminWithdrawals .item{background:#1b2921;b
 #page-admin .csv-tracking-warning{margin:10px 0 14px}
 #page-admin .csv-tracking-warning strong{display:block;margin-bottom:4px}
 
+
+/* Submission result modal */
+.submission-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px}
+.submission-modal.hidden{display:none!important}
+.submission-modal-backdrop{position:absolute;inset:0;background:rgba(8,22,15,.62);backdrop-filter:blur(5px)}
+.submission-modal-panel{position:relative;width:min(100%,420px);padding:28px 22px 22px;border:1px solid var(--line);border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 24px 80px rgba(0,0,0,.25);text-align:center;animation:fadeUp .18s ease}
+.submission-modal-close{position:absolute;right:13px;top:10px;width:34px;height:34px;padding:0;border-radius:50%;background:#f1f5f2;color:#52665a;font-size:24px;line-height:1;box-shadow:none}
+.submission-result-icon{width:54px;height:54px;display:grid;place-items:center;margin:0 auto 14px;border-radius:18px;background:#e3f7eb;color:#16834f;font-size:28px;font-weight:900}
+.submission-result-eyebrow{font-size:10px;letter-spacing:1.1px;font-weight:800;color:var(--muted);margin:0 0 7px}
+.submission-modal-panel h2{font-size:21px;line-height:1.2;margin:0 0 9px}
+.submission-modal-panel>p:not(.submission-result-eyebrow){font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 15px}
+.submission-result-status{padding:10px 12px;border-radius:12px;background:#fff6df;color:#76550d;font-size:12px;font-weight:750;margin:0 0 14px}
+.submission-result-status.ready{background:#e5f8ec;color:#176b3d}
+.submission-result-status.rejected{background:#ffedeb;color:#a2342d}
+.submission-modal-panel .buy-button{display:block;margin:0 0 10px;text-align:center;text-decoration:none}
+.submission-modal-panel #submissionResultHistory{width:100%;margin:0}
+html[data-theme="dark"] .submission-modal-panel{background:#1b2921;border-color:#405448;color:#e5eee8}
+html[data-theme="dark"] .submission-modal-close{background:#2b3b31;color:#d8e8dd}
+html[data-theme="dark"] .submission-result-status{background:#3b321d;color:#f0d99b}
+html[data-theme="dark"] .submission-result-status.ready{background:#1e3d2b;color:#a9e7bd}
+html[data-theme="dark"] .submission-result-status.rejected{background:#432725;color:#ffc0b8}
+html[data-theme="dark"] .submission-modal-panel>p:not(.submission-result-eyebrow){color:#b8c9be}
+
 </style>
 </head>
 <body>
@@ -734,12 +757,8 @@ html[data-theme="dark"] #page-catalog .tag a{color:#83dfb0}
   </section>
   <section class="app-page hidden" id="page-products">
   <div class="card" id="myProductsCard">
-    <h2>Daftar pengajuan produk</h2><p class="small">Pantau status pemeriksaan dan buka link affiliate yang sudah disetujui.</p>
-    <div class="product-filters" role="group" aria-label="Filter produk">
-      <button type="button" id="productActiveTab" class="product-filter active" onclick="setProductView('active')">Aktif</button>
-      <button type="button" id="productArchivedTab" class="product-filter" onclick="setProductView('archived')">Arsip</button>
-    </div>
-    <div id="productList">Memuat pengajuan...</div>
+    <h2>Riwayat pengajuan</h2><p class="small">Semua produk yang pernah kamu ajukan, beserta status dan link belanjanya.</p>
+    <div id="productList">Memuat riwayat...</div>
   </div>
   </section>
   <style id="member-cashback-status-styles">
@@ -912,6 +931,20 @@ html[data-theme="dark"] #page-catalog .tag a{color:#83dfb0}
 </section>
 
 <div id="message" class="notice hidden"></div>
+
+<div id="submissionResultModal" class="submission-modal hidden" role="dialog" aria-modal="true" aria-labelledby="submissionResultTitle">
+  <div class="submission-modal-backdrop" onclick="closeSubmissionResult()"></div>
+  <section class="submission-modal-panel">
+    <button type="button" class="submission-modal-close" aria-label="Tutup" onclick="closeSubmissionResult()">×</button>
+    <div id="submissionResultIcon" class="submission-result-icon">✓</div>
+    <p class="submission-result-eyebrow">STATUS PENGAJUAN</p>
+    <h2 id="submissionResultTitle">Pengajuan berhasil dikirim</h2>
+    <p id="submissionResultText">Pengajuan produkmu sudah tersimpan.</p>
+    <div id="submissionResultStatus" class="submission-result-status">Menunggu pemeriksaan</div>
+    <a id="submissionResultBuy" class="buy-button hidden" href="#" target="_blank" rel="noopener noreferrer">BELANJA SEKARANG ↗</a>
+    <button id="submissionResultHistory" type="button" class="secondary" onclick="closeSubmissionResult();showDashboardPage('products')">Lihat riwayat pengajuan</button>
+  </section>
+</div>
 <footer class="small">FixKembalian Beta · Cari produk dari berbagai marketplace, belanja lebih cermat, cashback balik ke lu! · Cashback mengikuti komisi aktual yang sudah tervalidasi · Butuh bantuan? <a href="mailto:fixkembalian@gmail.com">Hubungi FixKembalian Team</a>.</footer>
 </main>
 <script>
@@ -1527,6 +1560,66 @@ el("resetForm").addEventListener("submit", async event => {
 });
 
 
+// POPUP HASIL PENGAJUAN PRODUK
+function showSubmissionResult(submission, generationFailed = false) {
+  const modal = el("submissionResultModal");
+  const icon = el("submissionResultIcon");
+  const title = el("submissionResultTitle");
+  const copy = el("submissionResultText");
+  const status = el("submissionResultStatus");
+  const buy = el("submissionResultBuy");
+  const approvedLink = submission?.status === "approved" &&
+    submission?.affiliate_url &&
+    validateAffiliateUrl(submission.affiliate_url);
+
+  buy.classList.add("hidden");
+  buy.removeAttribute("href");
+  status.className = "submission-result-status";
+  icon.textContent = "✓";
+  title.textContent = "Pengajuan berhasil dikirim";
+  copy.textContent = "Pengajuan produkmu sudah tersimpan. Kamu tidak perlu mengirim ulang.";
+
+  if (approvedLink) {
+    icon.textContent = "🛍️";
+    title.textContent = "Link belanja siap!";
+    copy.textContent = "Produk sudah disetujui. Kamu bisa langsung melanjutkan belanja melalui link affiliate ini.";
+    status.textContent = "Disetujui · Link siap digunakan";
+    status.classList.add("ready");
+    buy.href = submission.affiliate_url;
+    buy.classList.remove("hidden");
+  } else if (submission?.status === "rejected") {
+    icon.textContent = "!";
+    title.textContent = "Pengajuan belum disetujui";
+    copy.textContent = submission.admin_note || "Pengajuan ini belum dapat digunakan untuk belanja cashback.";
+    status.textContent = "Tidak disetujui";
+    status.classList.add("rejected");
+  } else if (submission?.status === "approved") {
+    title.textContent = "Produk disetujui";
+    copy.textContent = "Produk sudah disetujui, tetapi link belanja belum tersedia. Silakan cek kembali riwayat pengajuan.";
+    status.textContent = "Link sedang disiapkan";
+  } else {
+    title.textContent = "Pengajuan berhasil dikirim";
+    copy.textContent = generationFailed
+      ? "Pengajuanmu sudah tersimpan, tetapi link otomatis belum berhasil disiapkan. Tidak perlu mengajukan ulang. Kamu bisa memantau statusnya di riwayat."
+      : "Pengajuanmu sudah tersimpan dan sedang diproses. Status terbaru bisa dilihat di riwayat pengajuan.";
+    status.textContent = "Menunggu pemeriksaan";
+  }
+
+  modal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  const closeButton = modal.querySelector(".submission-modal-close");
+  if (closeButton) closeButton.focus();
+}
+window.showSubmissionResult = showSubmissionResult;
+
+function closeSubmissionResult() {
+  const modal = el("submissionResultModal");
+  if (!modal) return;
+  modal.classList.add("hidden");
+  document.body.style.overflow = "";
+}
+window.closeSubmissionResult = closeSubmissionResult;
+
 // PENGAJUAN PRODUK USER
 el("productForm").addEventListener("submit", async event => {
   event.preventDefault();
@@ -1538,14 +1631,13 @@ el("productForm").addEventListener("submit", async event => {
   }
 
   const productUrl = el("productUrl").value.trim();
-
   if (!validateShopeeUrl(productUrl)) {
     message("Link tidak valid. Gunakan link HTTPS produk Shopee.");
     return;
   }
 
   el("productBtn").disabled = true;
-  el("productBtn").textContent = "Membuat link...";
+  el("productBtn").textContent = "Mengirim pengajuan...";
 
   try {
     const { data: submission, error: insertError } = await db
@@ -1561,136 +1653,96 @@ el("productForm").addEventListener("submit", async event => {
 
     if (insertError) throw insertError;
 
+    el("productUrl").value = "";
+    let generationFailed = false;
     const { data: generated, error: generateError } = await db.functions.invoke(
       "generate-affiliate-link",
       { body: { submissionId: submission.id } }
     );
+    if (generateError || !generated?.success) generationFailed = true;
 
-    el("productUrl").value = "";
+    let savedSubmission = null;
+    const { data: latestSubmission, error: latestError } = await db
+      .from("product_submissions")
+      .select("id,affiliate_url,status,admin_note")
+      .eq("id", submission.id)
+      .eq("user_id", currentUser.id)
+      .maybeSingle();
 
-    if (generateError || !generated?.success) {
-      const detail = generateError?.message || generated?.error || "Proses otomatis belum berhasil.";
-      await loadProducts();
-      message("Pengajuan tersimpan, tetapi link belum berhasil dibuat. Kamu tidak perlu mengajukan ulang. Tekan tombol Coba Lagi pada pengajuan tersebut. Detail: " + detail);
-      return;
-    }
+    if (!latestError) savedSubmission = latestSubmission;
+    if (!savedSubmission) savedSubmission = { id: submission.id, status: "pending" };
 
-    message("Link affiliate berhasil dibuat! Buka daftar pengajuan untuk mulai belanja.");
     await loadProducts();
+    showSubmissionResult(savedSubmission, generationFailed);
   } catch (error) {
-    message("Pengajuan gagal: " + error.message);
+    message("Pengajuan gagal disimpan: " + error.message);
   } finally {
     el("productBtn").disabled = false;
-    el("productBtn").textContent = "Ajukan & Buat Link Otomatis";
+    el("productBtn").textContent = "Ajukan produk";
   }
 });
 
 
-// FILTER PRODUK AKTIF / ARSIP
-let productView = "active";
-
-function setProductView(view) {
-  productView = view === "archived" ? "archived" : "active";
-  el("productActiveTab").classList.toggle("active", productView === "active");
-  el("productArchivedTab").classList.toggle("active", productView === "archived");
-  loadProducts();
-}
-window.setProductView = setProductView;
-
-// MEMUAT PRODUK MILIK BUYER
+// MEMUAT RIWAYAT SEMUA PENGAJUAN MILIK MEMBER
 async function loadProducts() {
   if (!db || !currentUser) return;
 
-  el("productList").textContent = "Memuat pengajuan...";
-
+  el("productList").textContent = "Memuat riwayat...";
   try {
     const { data, error } = await db
       .from("product_submissions")
-      .select("id,product_url,affiliate_url,status,admin_note,created_at,archived_at,hidden_at")
+      .select("id,product_url,affiliate_url,status,admin_note,created_at")
       .eq("user_id", currentUser.id)
       .order("created_at", { ascending: false });
 
     if (error) throw error;
-
-    const allItems = data || [];
-    const items = allItems.filter(item =>
-      !item.hidden_at && (productView === "archived" ? Boolean(item.archived_at) : !item.archived_at)
-    );
-
-    const activeTab = el("productActiveTab");
-    const archivedTab = el("productArchivedTab");
-    if (activeTab && archivedTab) {
-      activeTab.classList.toggle("active", productView === "active");
-      archivedTab.classList.toggle("active", productView === "archived");
-    }
-
+    const items = data || [];
     if (!items.length) {
-      el("productList").textContent = productView === "archived"
-        ? "Arsip masih kosong."
-        : "Belum ada produk aktif. Ajukan link produk Shopee pilihanmu.";
+      el("productList").innerHTML = '<div class="member-empty-state"><strong>Belum ada pengajuan</strong><p>Produk yang kamu ajukan dari Beranda akan muncul di sini.</p></div>';
       return;
     }
 
     const statusLabels = {
       pending: "Sedang diproses",
-      approved: "Link siap digunakan",
-      rejected: "Ditolak"
+      approved: "Disetujui",
+      rejected: "Tidak disetujui"
     };
 
     el("productList").innerHTML = items.map(item => {
-      const hasAffiliateLink =
-        item.status === "approved" &&
-        item.affiliate_url &&
-        validateAffiliateUrl(item.affiliate_url);
-
+      const hasAffiliateLink = item.status === "approved" &&
+        item.affiliate_url && validateAffiliateUrl(item.affiliate_url);
       const retryButton = item.status === "pending"
-        ? `<button class="secondary product-action" onclick="retryAffiliateGeneration('${item.id}')">Coba Lagi</button>`
+        ? `<button class="secondary product-action" onclick="retryAffiliateGeneration('${item.id}')">Coba siapkan link</button>`
         : "";
-      const archiveButton = ["approved", "rejected"].includes(item.status)
-        ? (item.archived_at
-            ? `<button class="secondary product-action" onclick="archiveProduct('${item.id}', false)">Kembalikan ke daftar aktif</button>`
-            : `<button class="secondary product-action" onclick="archiveProduct('${item.id}', true)">Arsipkan</button>`)
-        : "";
-      const actionButton = `${retryButton}${archiveButton}
-        <button class="danger product-action" onclick="hideProduct('${item.id}')">Hapus dari daftar</button>`;
-
       let statusNotice = "";
       if (item.status === "pending") {
-        statusNotice = '<div class="notice">Sistem sedang membuat link secara otomatis. Jika belum berhasil, tekan tombol Coba Lagi.</div>';
+        statusNotice = '<div class="notice">Pengajuan sedang diproses. Jika link otomatis belum tersedia, kamu bisa mencoba menyiapkannya kembali.</div>';
       } else if (item.status === "rejected") {
-        statusNotice = '<div class="notice rejected-notice">Pengajuan ini ditolak dan tidak dapat digunakan untuk belanja cashback.</div>';
+        statusNotice = '<div class="notice rejected-notice">Pengajuan ini tidak dapat digunakan untuk belanja cashback.</div>';
       } else if (item.status === "approved" && !hasAffiliateLink) {
-        statusNotice = '<div class="notice">Produk disetujui. Link belanja sedang disiapkan admin.</div>';
-      } else if (item.status === "approved" && hasAffiliateLink) {
+        statusNotice = '<div class="notice">Produk disetujui. Link belanja sedang disiapkan.</div>';
+      } else if (hasAffiliateLink) {
         statusNotice = '<div class="small product-tracking-note">Setelah checkout, tunggu pesanan selesai dan laporan komisi Shopee tersedia. Cashback belum langsung masuk saldo.</div>';
       }
 
       return `
-        <div class="item product-entry">
-          <a href="${escapeHTML(item.product_url)}"
-             target="_blank" rel="noopener noreferrer">
-            Lihat Produk Asli ↗
-          </a>
+        <article class="item product-entry">
           <div class="small">${new Date(item.created_at).toLocaleString("id-ID")}</div>
-          <div class="status">${statusLabels[item.status] || "Dalam Pemeriksaan"}</div>
+          <div class="status">${statusLabels[item.status] || "Dalam pemeriksaan"}</div>
+          <a href="${escapeHTML(item.product_url)}" target="_blank" rel="noopener noreferrer">Lihat produk asli ↗</a>
           ${hasAffiliateLink ? `
-            <a class="buy-button" href="${escapeHTML(item.affiliate_url)}"
-               target="_blank" rel="noopener noreferrer">
-              BELANJA SEKARANG ↗
-            </a>
+            <a class="buy-button" href="${escapeHTML(item.affiliate_url)}" target="_blank" rel="noopener noreferrer">BELANJA SEKARANG ↗</a>
           ` : statusNotice}
           ${item.admin_note ? `<p class="product-admin-note">${escapeHTML(item.admin_note)}</p>` : ""}
-          ${item.archived_at ? '<div class="small archive-label">Tersimpan di arsip</div>' : ""}
-          ${actionButton}
-        </div>
+          ${retryButton}
+        </article>
       `;
     }).join("");
-
   } catch (error) {
-    el("productList").textContent =
-      "Gagal memuat pengajuan: " + error.message;
+    el("productList").textContent = "Gagal memuat riwayat: " + error.message;
   }
 }
+
 
 // COBA ULANG GENERATE LINK UNTUK PENGAJUAN MILIK MEMBER
 async function retryAffiliateGeneration(id) {
