@@ -30,7 +30,7 @@ test("parses Indonesian Rupiah formats without silently rounding fractions", () 
   assert.equal(report.parseRupiah("Rp 12.500"), 12500);
   assert.equal(report.parseRupiah("12,500"), 12500);
   assert.equal(report.parseRupiah("12.500,00"), 12500);
-  assert.equal(report.parseRupiah("12,50"), 12); // decimal zeroes only are accepted as whole Rupiah
+  assert.throws(() => report.parseRupiah("12,50"), /pecahan/);
   assert.throws(() => report.parseRupiah("12.500,75"), /pecahan/);
   assert.throws(() => report.parseRupiah("-500"), /tidak valid/);
 });
