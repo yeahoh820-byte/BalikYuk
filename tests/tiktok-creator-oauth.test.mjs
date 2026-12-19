@@ -1,8 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  createState, verifyState, readCookie, stateCookie, clearStateCookie, STATE_COOKIE
-} from "../functions/api/tiktok/_oauth.js";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const helperPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../functions/api/tiktok/_oauth.js");
+const helperSource = fs.readFileSync(helperPath, "utf8");
+const oauth = await import("data:text/javascript;base64," + Buffer.from(helperSource).toString("base64"));
+const { createState, verifyState, readCookie, stateCookie, clearStateCookie, STATE_COOKIE } = oauth;
 
 const secret = "test-only-secret-that-is-not-a-real-app-secret";
 const now = 1_800_000_000_000;
@@ -26,7 +31,7 @@ test("rejects expired, malformed, and tampered OAuth state", async () => {
 test("state cookie is secure, HTTP-only, scoped and short-lived", async () => {
   const state = await createState(secret, now);
   const cookie = stateCookie(state);
-  assert.match(cookie, new RegExp("^" + STATE_COOKIE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "="));
+  assert.ok(cookie.startsWith(STATE_COOKIE + "="));
   assert.match(cookie, /HttpOnly/);
   assert.match(cookie, /Secure/);
   assert.match(cookie, /SameSite=Lax/);
