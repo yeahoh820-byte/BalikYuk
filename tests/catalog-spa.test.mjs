@@ -43,7 +43,7 @@ test('catalog script is isolated in an IIFE and inline scripts remain parseable'
   for (const [, , source] of inlineScripts) {
     assert.doesNotThrow(() => new Function(source));
   }
-  assert.match(html, /\(\(\) => \{\s*"use strict";\s*'use strict';[\s\S]*?syncSubcategories\(\);\s*render\(\);\s*\}\)\(\);/);
+  assert.match(html, /<script>\s*\(\(\) => \{\s*"use strict";\s*'use strict';[\s\S]*?syncSubcategories\(\);[\s\S]*?window\.loadOwnerWorkspace=loadOwnerWorkspace;[\s\S]*?\}\)\(\);\s*<\/script>/);
 });
 
 test('service worker cache version is bumped for the integrated catalog', () => {
